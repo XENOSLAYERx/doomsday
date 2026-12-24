@@ -1,0 +1,644 @@
+{
+ "format_version": "1.20.20",
+ "sound_definitions": {
+  "doom.doom.step": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/step1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/doom/step2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/doom/step3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.don": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/don",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.ray_loop": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/ray_loop",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.ray_start": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/ray_start",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.repulse": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/repulse",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.missile": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/missile",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.explode": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/explode",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.halt": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/halt",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.parry": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/parry",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.ward": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/ward",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.ward_hit": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/ward_hit",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.ward_break": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/ward_break",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.unmake": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/unmake",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.blink": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/blink",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.raise": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/raise",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.incursion": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/incursion",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.fly_loop": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/fly_loop",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.land": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/land",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.hurt": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/hurt",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.haaz.arrive": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/haaz/arrive",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.haaz.emerald": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/haaz/emerald",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.haaz.amethyst": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/haaz/amethyst",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.haaz.heliodor": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/haaz/heliodor",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.haaz.hurt": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/haaz/hurt",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.haaz.defeat": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/haaz/defeat",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.step": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/step1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/sentinel/step2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.servo": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/servo",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.charge": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/charge",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.blast": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/blast",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.stomp": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/stomp",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.wake": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/wake",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.hurt": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/hurt",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.destroy": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/destroy",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.thunder": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/thunder",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.hammer": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/hammer",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.optic": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/optic",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.fire": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/fire",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.force": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/force",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.magnet": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/magnet",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.card": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/card",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.whoosh": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/whoosh",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.punch": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/punch",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.shield": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/shield",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.claw": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/claw",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.arrive": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/arrive",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.hurt": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/hurt",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.ui.command": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/ui/command",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.ui.deny": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/ui/deny",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.ui.warn": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/ui/warn",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.ui.ready": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/ui/ready",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.ui.bell": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/ui/bell",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "music.doom.throne": {
+   "category": "music",
+   "sounds": [
+    {
+     "name": "sounds/doomsday/music/throne",
+     "stream": true,
+     "volume": 0.7,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "music.doom.invasion": {
+   "category": "music",
+   "sounds": [
+    {
+     "name": "sounds/doomsday/music/invasion",
+     "stream": true,
+     "volume": 0.7,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "music.doom.boss": {
+   "category": "music",
+   "sounds": [
+    {
+     "name": "sounds/doomsday/music/boss",
+     "stream": true,
+     "volume": 0.7,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "music.doom.final": {
+   "category": "music",
+   "sounds": [
+    {
+     "name": "sounds/doomsday/music/final",
+     "stream": true,
+     "volume": 0.7,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "music.doom.victory": {
+   "category": "music",
+   "sounds": [
+    {
+     "name": "sounds/doomsday/music/victory",
+     "stream": true,
+     "volume": 0.7,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "music.doom.defeat": {
+   "category": "music",
+   "sounds": [
+    {
+     "name": "sounds/doomsday/music/defeat",
+     "stream": true,
+     "volume": 0.7,
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

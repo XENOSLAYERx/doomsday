@@ -35,7 +35,7 @@
     ]
    },
    "render_controllers": [
-    "controller.render.doom.unit"
+    "controller.render.doom.armed"
    ],
    "spawn_egg": {
     "base_color": "#1b1d21",

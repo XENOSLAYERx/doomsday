@@ -1,0 +1,24 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "doom:chest",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "doom:chest",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.doom:chest"
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:wearable": {
+    "slot": "slot.armor.chest",
+    "protection": 5
+   },
+   "minecraft:rarity": "epic"
+  }
+ }
+}

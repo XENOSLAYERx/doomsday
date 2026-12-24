@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "doom:raise",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "doom:raise",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.doom:raise"
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:cooldown": {
+    "category": "doom_raise",
+    "duration": 0.05
+   },
+   "minecraft:interact_button": "Raise Sentinels",
+   "minecraft:allow_off_hand": false
+  }
+ }
+}

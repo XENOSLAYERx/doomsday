@@ -29,6 +29,34 @@
     "a": "q.property('doom:charged') ? 0.18 + 0.16 * math.sin(q.life_time * 900) : 0"
    }
   },
+  "controller.render.doom.armed": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": "1.0",
+    "g": "0.75",
+    "b": "0.35",
+    "a": "q.property('doom:charged') ? 0.18 + 0.16 * math.sin(q.life_time * 900) : 0"
+   },
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "mjolnir": "q.property('doom:armed')"
+    },
+    {
+     "stormbreaker": "q.property('doom:armed')"
+    }
+   ]
+  },
   "controller.render.doom.suit": {
    "geometry": "Geometry.default",
    "materials": [

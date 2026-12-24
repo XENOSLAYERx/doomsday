@@ -1,0 +1,165 @@
+{
+ "entity_sounds": {
+  "entities": {
+   "doom:steve_rogers": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:thor": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:cyclops": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:magneto": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:reed_richards": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:sue_storm": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:johnny_storm": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:ben_grimm": {
+    "volume": 1.0,
+    "pitch": [
+     0.6,
+     0.72
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:gambit": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:shuri": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:haazareth_emerald": {
+    "volume": 1.0,
+    "pitch": 1.05,
+    "events": {
+     "hurt": "doom.haaz.hurt",
+     "death": "doom.haaz.defeat"
+    }
+   },
+   "doom:haazareth_amethyst": {
+    "volume": 1.0,
+    "pitch": 0.85,
+    "events": {
+     "hurt": "doom.haaz.hurt",
+     "death": "doom.haaz.defeat"
+    }
+   },
+   "doom:haazareth_heliodor": {
+    "volume": 1.0,
+    "pitch": 0.95,
+    "events": {
+     "hurt": "doom.haaz.hurt",
+     "death": "doom.haaz.defeat"
+    }
+   },
+   "doom:sentinel": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.05
+    ],
+    "events": {
+     "hurt": "doom.sentinel.hurt"
+    }
+   },
+   "doom:latverian_guard": {
+    "volume": 0.8,
+    "pitch": [
+     0.95,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.doom.hurt",
+     "death": "doom.doom.hurt",
+     "step": {
+      "sound": "doom.doom.step",
+      "volume": 0.25
+     }
+    }
+   }
+  }
+ }
+}

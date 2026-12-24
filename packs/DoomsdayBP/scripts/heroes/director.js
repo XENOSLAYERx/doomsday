@@ -1,0 +1,263 @@
+import { WeatherType, world } from "@minecraft/server";
+import { COL, HUE } from "../config.js";
+import { get, patch, save } from "../core/store.js";
+import { V, after, alive, every, foes, free, ground, heal, hp, hurt, now, pick, players, rand, report, say } from "../core/util.js";
+import { anim, burst, impact, model, prop, shake, sound, telegraph } from "../core/fx.js";
+import { addDominion, note, st } from "../doom/state.js";
+import { dooms, isDoom } from "../doom/suit.js";
+import { denied, sovereign } from "../units/command.js";
+import { doomEntrance, play, reveal } from "../ui/cinema.js";
+import { keep } from "../world/latveria.js";
+import { ROSTER, heroes, spawnHero } from "./hero.js";
+import { goal, sky } from "./moves.js";
+
+/** Never more than four heroes on the field at once, and one boss bar. */
+export const ENCOUNTERS = {
+  scouts: { name: "Shadows at the Wall", tier: 1, blurb: "Gambit and Shuri slip in to sabotage your works. Hunt them before they finish.", waves: [{ team: ["gambit", "shuri"], role: "infiltrate" }], music: "invasion" },
+  x_men: { name: "The Dream Marches", tier: 2, blurb: "Cyclops and Gambit break the outposts while Magneto comes for your Sentinels.", waves: [{ team: ["cyclops", "gambit"], role: "outpost" }, { team: ["magneto"], boss: "magneto", role: "assault", keepGoing: true }], music: "invasion" },
+  first_family: { name: "First Family", tier: 2, blurb: "Reed, Sue, Johnny and Ben arrive as one team. Break their rhythm or be broken.", waves: [{ team: ["reed_richards", "johnny_storm"], role: "outpost" }, { team: ["ben_grimm", "sue_storm"], boss: "ben_grimm", role: "assault", keepGoing: true }], music: "boss" },
+  doomsday: { name: "DOOMSDAY", tier: 3, blurb: "Three acts. Steve's vanguard, Magneto at your mask, and Thor with nothing left to lose.", acts: true, music: "boss" },
+};
+const S = { on: undefined };
+/** @returns {any} */ export const battle = () => S.on;
+const audience = (b, r = 110) => players().filter((p) => p.dimension.id === b.dim.id && V.dist(p.location, b.center) < r);
+const music = (b, id) => { b.track = id; for (const p of audience(b)) try { p.playMusic("music.doom." + id, { loop: true, fade: 0.8 }); } catch { /* left */ } };
+const title = (b, t, sub, hold = 50) => { for (const p of audience(b)) p.onScreenDisplay.setTitle(t, { fadeInDuration: 6, stayDuration: hold, fadeOutDuration: 14, subtitle: sub }); };
+
+export function start(id, p, auto = false) {
+  const def = ENCOUNTERS[id];
+  if (!def) return "Unknown invasion";
+  if (S.on) return "The heroes are already here";
+  if (!auto) { const no = denied(p); if (no) return no; }
+  if (world.getDifficulty() === "Peaceful") return "Peaceful difficulty: the heroes stay home";
+  const k = keep(), dim = p.dimension, home = k && k.dim === dim.id && V.dist(k.center, p.location) < 120;
+  const b = { id, def, dim, home, center: home ? { ...k.gate } : { ...p.location }, team: [], squad: undefined, act: 0, began: now(), lives: 2 + dooms().length, over: false, hazards: 0, timers: 0, track: "" };
+  b.squad = { focus: undefined, focusUntil: 0, onCombo: (n) => { for (const q of audience(b)) q.onScreenDisplay.setActionBar(`§c§l${n}`); } };
+  S.on = b;
+  sound(dim, "doom.ui.bell", p.location, 2);
+  for (const q of audience(b)) say(q, `§6§l${def.name}§r§7 — ${def.blurb}`);
+  music(b, "invasion");
+  after(40, () => (def.acts ? act(b, 1) : wave(b, 0)));
+  return undefined;
+}
+function entry(b, i, n) {
+  const k = keep();
+  if (b.home && k.routes.length) { const r = k.routes[(b.act + (b.act > 0 ? 0 : Math.floor(i / 2))) % k.routes.length]; const g = ground(b.dim, V.add(r, { x: rand(-2.5, 2.5), y: 2, z: rand(-2.5, 2.5) }), 24, 4); if (g) return g; }
+  const p = sovereign() ?? dooms()[0], c = p?.location ?? b.center, base = p ? p.getRotation().y : 0;
+  for (let t = 0; t < 14; t++) {
+    const a = V.fromYaw(base + ((i - (n - 1) / 2) * 34 + (t % 2 ? 1 : -1) * t * 11)), g = ground(b.dim, V.mad(c, a, 17 - t * 0.6), 14, 9);
+    if (g && free(b.dim, g, 3)) return g;
+  }
+  return ground(b.dim, V.add(c, { x: 5, y: 0, z: 5 }), 20, 8) ?? { ...c };
+}
+function might() { const w = get("realm").wins, d = world.getDifficulty(); return (d === "Easy" ? 0.7 : d === "Hard" ? 1.2 : 0.95) * (1 + Math.min(0.3, w * 0.03)); }
+/** Extra Dooms make heroes tougher, never faster: patterns must stay learnable. */
+const tough = () => 1 + 0.35 * Math.max(0, dooms().length - 1);
+function enter(b, ids, o = {}) {
+  const out = [];
+  ids.forEach((id, i) => {
+    const at = entry(b, i, ids.length), h = spawnHero(id, b.dim, at, { squad: b.squad, might: might(), tough: tough(), boss: id === o.boss, yaw: 0 });
+    if (!h) return;
+    b.team.push(h); out.push(h);
+    h.onFall = () => { fell(b, h); o.onFall?.(h); };
+    h.onLow = (ph) => phase(b, h, ph);
+  });
+  return out;
+}
+function fell(b, h) {
+  const r = get("realm"); r.heroes[h.id] = (r.heroes[h.id] ?? 0) + 1; save("realm");
+  for (const p of audience(b)) { say(p, `§7${h.cfg.name}: §o"${h.cfg.exit}"`); if (isDoom(p)) addDominion(p, h.boss ? 30 : 12); }
+}
+const standing = (b) => b.team.filter((h) => h.e.isValid && !h.falling);
+
+// ---- standard invasions
+function wave(b, i) {
+  if (b.over) return;
+  const w = b.def.waves[i], team = enter(b, w.team, { boss: w.boss });
+  if (w.boss) { const h = team.find((x) => x.id === w.boss); if (h) introduce(b, h, ROSTER[w.boss].name.toUpperCase()); }
+  for (const h of team) assign(b, h, w.role);
+  let calm = 0;
+  every(20, () => {
+    if (b.over || S.on !== b) return false;
+    const left = standing(b);
+    const next = b.def.waves[i + 1];
+    if (next && (left.length <= 1 || now() - b.began > 1500 * (i + 1))) { wave(b, i + 1); return false; }
+    if (!left.length) { if (++calm > 2) { victory(b); return false; } } else calm = 0;
+    if (!next && now() - b.began > 9600) { withdraw(b, "The heroes break off the attack."); return false; }
+    return true;
+  });
+}
+/** Infiltrators and raiders work through real objectives; everyone else goes for Doom. */
+function assign(b, h, role) {
+  if (role === "assault") return;
+  const k = b.home ? keep() : undefined, zones = k ? Object.entries(k.zones).filter(([n]) => (role === "outpost" ? n.startsWith("tower") : ["foundry", "lab", "ritual"].includes(n)) && !get("keep").breached[n]) : [];
+  if (!zones.length) return;
+  const [n, z] = zones[(b.taken = (b.taken ?? -1) + 1) % zones.length], m = goal(b.dim, z.p);
+  h.setGoal({ mark: m, at: z.p, r: 3.2, limit: 900, keep: true, stubborn: false,
+    arrive: () => sabotage(b, h, n, z),
+    broken: () => { for (const p of audience(b)) note(p, `§a${h.cfg.name} is exposed`, 50); } });
+  if (role === "infiltrate") h.e.addEffect("speed", 400, { amplifier: 0, showParticles: false });
+}
+function sabotage(b, h, n, z) {
+  h.channel = true; let t = 0;
+  for (const p of audience(b)) { note(p, `§c${h.cfg.name} is sabotaging the ${z.name}!`, 90); p.playSound("doom.ui.warn"); }
+  every(10, () => {
+    if (b.over || !h.e.isValid || h.falling || !h.goal) return false; // hitting them breaks the goal
+    t += 10;
+    if (t % 30 === 10) anim(h.e, "hero.cast");
+    burst(b.dim, "spark", V.up(z.p, 1), { color: COL.danger, count: 8 });
+    if (t < 220) return true;
+    impact(b.dim, V.up(z.p, 1), COL.danger, 2.2); h.channel = false; h.dropGoal();
+    get("keep").breached[n] = true; save("keep");
+    for (const p of audience(b)) say(p, `§cThe ${z.name} is crippled.§7 ${z.cost ?? ""} Win the battle to restore it.`);
+    retreat(b, h);
+    return false;
+  });
+}
+function retreat(b, h) {
+  const at = entry(b, 0, 1);
+  h.setGoal({ mark: goal(b.dim, at), at, r: 4, limit: 400, stubborn: true, arrive: () => { say_(b, `§7${h.cfg.name} slips away.`); h.leave(1); } });
+}
+const say_ = (b, t) => { for (const p of audience(b)) say(p, t); };
+
+// ---- hero arrival cinematic
+function introduce(b, h, name, sub = "") {
+  h.stun = now() + 50;
+  for (const p of audience(b, 70)) reveal(p, h.e.location, p.location, { h: h.airborne ? 1.4 : 1.2, dist: h.id === "ben_grimm" ? 6 : 4.6, ticks: 46 });
+  sound(b.dim, "doom.hero.arrive", h.e.location, 1.6);
+  after(8, () => title(b, `§f§l${name}`, sub, 34));
+}
+
+// ---- DOOMSDAY: three acts. Each act changes team, movement, arena and pattern set.
+function act(b, n) {
+  if (b.over) return;
+  b.act = n;
+  const p = sovereign() ?? dooms()[0];
+  if (n === 1) {
+    if (p) doomEntrance(p);
+    title(b, "§4§lDOOMSDAY", "§7Act I — The Breach", 60);
+    after(96, () => {
+      if (b.over) return;
+      music(b, "boss");
+      const t = enter(b, ["steve_rogers", "cyclops", "ben_grimm"], { boss: "steve_rogers" }), cap = t.find((h) => h.id === "steve_rogers");
+      if (cap) introduce(b, cap, "STEVE ROGERS", "§7Worthy");
+      watch(b, () => { const c = t.find((h) => h.id === "steve_rogers"); return !c || c.falling || !c.e.isValid || hp(c.e).f < 0.3; }, () => { regroup(b, cap); after(50, () => act(b, 2)); });
+    });
+  } else if (n === 2) {
+    title(b, "§5§lACT II", "§7The Broken Crown", 50);
+    const left = standing(b).length;
+    const t = enter(b, left > 1 ? ["magneto", "johnny_storm"] : ["magneto", "johnny_storm", "sue_storm"], { boss: "magneto" }), m = t.find((h) => h.id === "magneto");
+    if (m) introduce(b, m, "MAGNETO", "§dYour armor is metal, Doom");
+    hazard(b, 2, 90, (c) => ({ r: 2.6, wind: 26, dmg: 9, hue: HUE.amethyst, fx: (g) => { impact(b.dim, V.up(g, 0.3), COL.magnet, 1.3, "doom.sentinel.hurt"); burst(b.dim, "shard", V.up(g, 1), { color: COL.steel, count: 14, size: 2 }); }, at: c }));
+    watch(b, () => !m || m.falling || !m.e.isValid, () => after(60, () => act(b, 3)));
+  } else {
+    b.dim.setWeather(WeatherType.Thunder, 6000);
+    music(b, "final"); title(b, "§e§lACT III", "§7Odin-Force", 50);
+    const back = (b.regrouped ?? 0) > 0 && standing(b).length < 3 ? ["thor", "steve_rogers"] : ["thor"], t = enter(b, back, { boss: "thor" }), th = t.find((h) => h.id === "thor"), cap = t.find((h) => h.id === "steve_rogers");
+    if (cap) { cap.e.getComponent("minecraft:health").setCurrentValue(hp(cap.e).max * 0.55); }
+    if (th) { th.armor *= 0.8; introduce(b, th, "THOR", "§7God of Thunder"); }
+    hazard(b, 3, 70, (c) => ({ r: 2.3, wind: 24, dmg: 10, hue: HUE.force, column: true, fx: (g) => sky(b.dim, g), at: c }));
+    watch(b, () => !th || th.falling || !th.e.isValid, () => { for (const h of standing(b)) h.leave(20); after(40, () => victory(b)); });
+  }
+}
+/** Boss phases rewrite behaviour: weapon, movement, team, arena. */
+function phase(b, h, n) {
+  if (b.over) return;
+  h.interrupt(46, true); sound(b.dim, "doom.hero.arrive", h.e.location, 1.4, 0.85);
+  for (const x of heroes()) if (x !== h) x.breath = now() + 50;
+  if (h.id === "thor" && n === 2) {
+    h.arm(false); h.lifted = true;
+    title(b, "§b§lSTORMBREAKER FALLS", "§7He fights on with bare hands", 40);
+    bolt3(b, h); if (standing(b).length < 3) after(70, () => !b.over && enter(b, ["shuri"]));
+  } else if (h.id === "thor") {
+    title(b, "§6§lODIN-FORCE", "§eHe has prayed. Something answered.", 46);
+    h.might *= 1.12; h.cd = { odin_nova: now() + 60 }; prop(h.e, "charged", true); shake(b.dim, h.e.location, 1, 60, 1); bolt3(b, h, COL.gold);
+    for (const p of audience(b, 60)) reveal(p, h.e.location, p.location, { ticks: 40, dist: 6 });
+    if (standing(b).length < 3) after(80, () => !b.over && enter(b, ["reed_richards"]));
+  } else if (h.id === "magneto") { title(b, n === 2 ? "§5§lIRON SKY" : "§5§lMASTER OF MAGNETISM", "", 34); h.cfg = { ...h.cfg, orbit: n === 2 ? [9, 7, 0.02] : [15, 8, 0.03] }; h.cd = { iron_grip: now() + 100 }; }
+  else if (h.id === "steve_rogers") { title(b, n === 2 ? "§f§lON YOUR LEFT" : "§f§lSTAND TOGETHER", "", 34); h.cd = { worthy_storm: h.cd.worthy_storm ?? 0 }; for (const x of standing(b)) heal(x.e, 14); }
+  else if (h.id === "ben_grimm") { title(b, "§6§lCLOBBERIN' TIME", "", 34); h.might *= 1.1; h.cd = {}; }
+}
+function bolt3(b, h, c = COL.storm) { for (let i = 0; i < 5; i++) after(4 + i * 6, () => h.e.isValid && sky(b.dim, V.add(h.e.location, { x: Math.sin(i * 1.26) * 5, y: -h.e.location.y + (ground(b.dim, h.e.location, 20, 1)?.y ?? h.e.location.y), z: Math.cos(i * 1.26) * 5 }), c)); }
+function regroup(b, h) {
+  if (!h || !h.e.isValid || h.falling) return;
+  b.regrouped = 1; h.interrupt(1, true); h.stun = 0; if (h.boss) { h.e.triggerEvent("doom:boss_off"); h.boss = false; }
+  say_(b, `§7${h.cfg.name}: §o"${h.cfg.exit}"`); retreat(b, h);
+}
+/** Arena hazard: the battlefield itself turns on Doom. Same warning rules as any attack. */
+function hazard(b, inAct, gap, make) {
+  every(gap, () => {
+    if (b.over || S.on !== b || b.act !== inAct) return false;
+    const ps = dooms().filter((p) => alive(p) && p.dimension.id === b.dim.id && V.dist(p.location, b.center) < 130);
+    for (const p of ps) {
+      const c = ground(b.dim, V.add(p.location, { x: rand(-7, 7), y: 0, z: rand(-7, 7) }), 24, 3);
+      if (!c) continue;
+      const z = make(c); telegraph(b.dim, c, z.r, z.wind + 1, z.hue);
+      after(z.wind, () => { if (b.over) return; z.fx(c); for (const f of foes(b.dim, c, z.r + (z.column ? 9 : 1), "hero")) if (V.flat(f.location, c) < z.r + 0.3) hurt(f, z.dmg * might(), undefined, { from: c, push: 0.6, lift: 0.3, heavy: true, kind: "hazard" }); });
+    }
+    return true;
+  });
+}
+function watch(b, test, then) { every(10, () => { if (b.over || S.on !== b) return false; if (!test()) return true; then(); return false; }); }
+
+// ---- endings
+function close(b) { b.over = true; S.on = undefined; if (b.def.acts) try { b.dim.setWeather(WeatherType.Clear); } catch { /* unloaded */ } }
+function victory(b) {
+  if (b.over) return;
+  close(b);
+  const r = get("realm"); r.wins++; save("realm"); patch("keep", { breached: {} });
+  for (const h of b.team) if (h.e.isValid && !h.falling) h.leave(6);
+  for (const p of audience(b)) {
+    p.playMusic("music.doom.victory", { fade: 0.4 });
+    const f = V.fromYaw(p.getRotation().y), o = p.location;
+    if (isDoom(p)) { anim(p, "player.victory"); play(p, [{ at: V.add(V.mad(o, f, 2.4), { x: 0, y: 0.5, z: 0 }), to: V.add(V.mad(o, f, 7.5), { x: 0, y: 4.4, z: 0 }), look: V.up(o, 1.4), ticks: b.def.acts ? 96 : 60 }]); heal(p, 100); st(p).power = 100; addDominion(p, 25); }
+    p.addExperience(b.def.tier * 120);
+  }
+  title(b, b.def.acts ? "§a§lDOOM REIGNS" : "§a§lLATVERIA STANDS", `§7${b.def.name} — victory ${r.wins}`, 80);
+  after(320, () => { if (!S.on) for (const p of players()) try { p.stopMusic(); } catch { /* left */ } });
+}
+function defeat(b) {
+  if (b.over) return;
+  close(b); patch("realm", { losses: get("realm").losses + 1 });
+  for (const p of audience(b, 200)) { p.playMusic("music.doom.defeat", { fade: 0.4 }); p.onScreenDisplay.setTitle("§4§lDOOM FALLS", { fadeInDuration: 10, stayDuration: 90, fadeOutDuration: 20, subtitle: "§7The heroes hold the field" }); }
+  b.team.filter((h) => h.e.isValid && !h.falling).forEach((h, i) => { h.interrupt(1, true); h.stun = now() + 200; after(10 + i * 8, () => h.e.isValid && anim(h.e, "hero.arrive")); h.leave(110 + i * 10); });
+  after(340, () => { if (!S.on) for (const p of players()) try { p.stopMusic(); } catch { /* left */ } });
+}
+function withdraw(b, why) { if (b.over) return; say_(b, "§7" + why); close(b); for (const h of b.team) if (h.e.isValid && !h.falling) h.leave(rand(4, 30)); for (const p of players()) try { p.stopMusic(); } catch { /* left */ } }
+export function cancel(p) { const no = denied(p); if (no) return no; if (!S.on) return "No battle to end"; withdraw(S.on, "You dismiss them. The field empties."); return undefined; }
+
+export function startDirector() {
+  world.afterEvents.entityDie.subscribe(({ deadEntity: p }) => {
+    const b = S.on;
+    if (!b || !p?.isValid || p.typeId !== "minecraft:player" || !isDoom(/** @type {any} */ (p))) return;
+    b.lives--;
+    if (b.lives <= 0) defeat(b); else say_(b, `§cDoom falls — §f${b.lives}§c return${b.lives > 1 ? "s" : ""} left.`);
+  });
+  world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => {
+    const b = S.on;
+    if (!b || initialSpawn || !isDoom(p)) return;
+    after(20, () => {
+      if (b.over || !p.isValid) return;
+      const c = standing(b)[0]?.e.location ?? b.center;
+      let to; for (let i = 0; i < 12 && !to; i++) { const g = ground(b.dim, V.mad(c, V.fromYaw(i * 30), 15), 12, 8); if (g && free(b.dim, g, 2)) to = g; }
+      if (!to) return;
+      p.teleport(to, { dimension: b.dim, facingLocation: c }); st(p).safe = now() + 60; st(p).power = 100;
+      model(b.dim, V.up(to, 1.1), 1, { hue: HUE.doom, radius: 1.2, ticks: 24 }); sound(b.dim, "doom.doom.blink", to, 1); note(p, "§aYou step back through the rune", 50);
+      if (b.track) p.playMusic("music.doom." + b.track, { loop: true, fade: 0.5 });
+    });
+  });
+  // Everyone walked away: do not leave a battle running in unloaded chunks.
+  every(100, () => { const b = S.on; if (b) { b.timers = audience(b, 180).some(isDoom) ? 0 : b.timers + 1; if (b.timers > 9) withdraw(b, "With no one to fight, the heroes return home."); } return true; });
+  let nextAt = 0;
+  every(200, () => {
+    const mode = get("realm").invasions, p = sovereign(), k = keep();
+    if (mode === "off" || S.on || !p || !k || p.dimension.id !== k.dim || V.dist(p.location, k.center) > 90 || world.getDifficulty() === "Peaceful") return true;
+    if (!nextAt) { nextAt = now() + rand(...(mode === "frequent" ? [4800, 7200] : [14400, 21600])); return true; }
+    if (now() < nextAt) return true;
+    nextAt = 0;
+    const w = get("realm").wins, id = w < 1 ? "scouts" : pick(["scouts", "x_men", "first_family"]);
+    sound(p.dimension, "doom.ui.bell", p.location, 2); note(p, "§6The watchtower bells ring. Heroes in Latveria.", 100);
+    after(200, () => { if (p.isValid && !S.on) { const no = start(id, p, true); if (no) report("auto invasion", no); } });
+    return true;
+  });
+}

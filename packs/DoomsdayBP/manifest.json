@@ -1,0 +1,65 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "pack.name",
+  "description": "pack.description",
+  "uuid": "6f0d1f5e-3f0a-4c1b-9a51-5a0d0f4c1962",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   10
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "0a7f7a36-6a0f-4f6c-8f42-98c1c8b1e2d1",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "b7f7c1a2-31c5-4b7a-8f0b-6b0cf0f65d10",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "c2b4a9d8-7f13-4f1c-a4f6-3f7c2b1e9a77",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.6.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.0.0"
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "Doomsday add-on contributors"
+  ],
+  "license": "Unofficial, non-commercial fan work. Original code and assets.",
+  "product_type": "addon"
+ }
+}

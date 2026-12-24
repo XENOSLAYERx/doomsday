@@ -1,0 +1,38 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "doom:mantle"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "GEG",
+   "IBI",
+   "GIG"
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:green_wool"
+   },
+   "E": {
+    "item": "minecraft:emerald"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "B": {
+    "item": "minecraft:book"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:emerald"
+   }
+  ],
+  "result": {
+   "item": "doom:mantle"
+  }
+ }
+}

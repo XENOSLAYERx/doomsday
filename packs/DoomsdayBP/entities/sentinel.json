@@ -1,0 +1,216 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "doom:sentinel",
+   "is_spawnable": true,
+   "is_summonable": true,
+   "properties": {
+    "doom:variant": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "doom:allegiance": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "doom:dormant": {
+     "type": "bool",
+     "default": true,
+     "client_sync": true
+    },
+    "doom:charged": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "doomsday",
+     "sentinel",
+     "mechanical"
+    ]
+   },
+   "minecraft:health": {
+    "value": 420,
+    "max": 420
+   },
+   "minecraft:collision_box": {
+    "width": 3.0,
+    "height": 9.0
+   },
+   "minecraft:physics": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:persistent": {},
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_water": true,
+    "breathes_lava": true
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:movement.basic": {},
+   "minecraft:movement": {
+    "value": 0.25
+   },
+   "minecraft:jump.static": {},
+   "minecraft:follow_range": {
+    "value": 48,
+    "max": 64
+   },
+   "minecraft:nameable": {
+    "allow_name_tag_renaming": false,
+    "always_show": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "contact",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fly_into_wall",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:variable_max_auto_step": {
+    "base_value": 2.1,
+    "controlled_value": 2.1,
+    "jump_prevented_value": 2.1
+   },
+   "minecraft:interact": {
+    "interactions": [
+     {
+      "interact_text": "Activate Sentinel",
+      "swing": true,
+      "cooldown": 0.5,
+      "on_interact": {
+       "event": "doom:touched",
+       "target": "self",
+       "filters": {
+        "all_of": [
+         {
+          "test": "bool_property",
+          "subject": "self",
+          "domain": "doom:dormant",
+          "value": true
+         },
+         {
+          "test": "has_tag",
+          "subject": "other",
+          "value": "doom_player"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "component_groups": {
+   "doom:standard": {
+    "minecraft:health": {
+     "value": 420,
+     "max": 420
+    }
+   },
+   "doom:damaged": {
+    "minecraft:health": {
+     "value": 240,
+     "max": 240
+    }
+   },
+   "doom:heavy": {
+    "minecraft:health": {
+     "value": 640,
+     "max": 640
+    }
+   }
+  },
+  "events": {
+   "doom:touched": {},
+   "doom:become_standard": {
+    "remove": {
+     "component_groups": [
+      "doom:damaged",
+      "doom:heavy"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "doom:standard"
+     ]
+    },
+    "set_property": {
+     "doom:variant": 0
+    }
+   },
+   "doom:become_damaged": {
+    "remove": {
+     "component_groups": [
+      "doom:standard",
+      "doom:heavy"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "doom:damaged"
+     ]
+    },
+    "set_property": {
+     "doom:variant": 1
+    }
+   },
+   "doom:become_heavy": {
+    "remove": {
+     "component_groups": [
+      "doom:standard",
+      "doom:damaged"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "doom:heavy"
+     ]
+    },
+    "set_property": {
+     "doom:variant": 2
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "doom:halt",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "doom:halt",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.doom:halt"
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:cooldown": {
+    "category": "doom_halt",
+    "duration": 0.05
+   },
+   "minecraft:interact_button": "Halt",
+   "minecraft:allow_off_hand": false
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "doom:latverian_guard",
+   "is_spawnable": true,
+   "is_summonable": true,
+   "properties": {
+    "doom:charged": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "doom:airborne": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "doomsday",
+     "guard",
+     "doom_side"
+    ]
+   },
+   "minecraft:health": {
+    "value": 48,
+    "max": 48
+   },
+   "minecraft:collision_box": {
+    "width": 0.6,
+    "height": 1.95
+   },
+   "minecraft:physics": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 0.3,
+    "max": 1
+   },
+   "minecraft:persistent": {},
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_water": true,
+    "breathes_lava": true
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:movement.basic": {},
+   "minecraft:movement": {
+    "value": 0.27
+   },
+   "minecraft:jump.static": {},
+   "minecraft:follow_range": {
+    "value": 48,
+    "max": 64
+   },
+   "minecraft:nameable": {
+    "allow_name_tag_renaming": false,
+    "always_show": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "contact",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fly_into_wall",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:navigation.walk": {
+    "can_path_over_water": true,
+    "avoid_damage_blocks": true,
+    "can_open_doors": true,
+    "can_pass_doors": true,
+    "can_open_iron_doors": true,
+    "avoid_water": false
+   },
+   "minecraft:annotation.open_door": {},
+   "minecraft:behavior.open_door": {
+    "priority": 5,
+    "close_door_after": true
+   },
+   "minecraft:behavior.float": {
+    "priority": 0
+   },
+   "minecraft:behavior.look_at_target": {
+    "priority": 6
+   },
+   "minecraft:behavior.random_look_around": {
+    "priority": 9
+   },
+   "minecraft:home": {},
+   "minecraft:behavior.go_home": {
+    "priority": 7,
+    "interval": 80,
+    "speed_multiplier": 1.0,
+    "goal_radius": 2.0
+   },
+   "minecraft:behavior.nearest_attackable_target": {
+    "priority": 2,
+    "must_see": true,
+    "reselect_targets": true,
+    "within_radius": 24,
+    "entity_types": [
+     {
+      "filters": {
+       "any_of": [
+        {
+         "test": "has_tag",
+         "subject": "other",
+         "value": "hero_side"
+        },
+        {
+         "test": "has_tag",
+         "subject": "other",
+         "value": "rogue_side"
+        },
+        {
+         "all_of": [
+          {
+           "test": "is_family",
+           "subject": "other",
+           "value": "monster"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "doom_side",
+           "operator": "!="
+          }
+         ]
+        }
+       ]
+      },
+      "max_dist": 24
+     }
+    ]
+   },
+   "minecraft:behavior.melee_box_attack": {
+    "priority": 4,
+    "track_target": true,
+    "speed_multiplier": 1.25,
+    "horizontal_reach": 0.1,
+    "cooldown_time": 3,
+    "random_stop_interval": 0
+   },
+   "minecraft:attack": {
+    "damage": 1
+   }
+  }
+ }
+}
