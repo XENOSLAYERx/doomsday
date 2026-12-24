@@ -1,0 +1,44 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:projectile",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/projectiles"
+   },
+   "geometry": {
+    "missile": "geometry.doom.p_missile",
+    "mjolnir": "geometry.doom.p_mjolnir",
+    "shield": "geometry.doom.p_shield",
+    "card": "geometry.doom.p_card",
+    "fireball": "geometry.doom.p_fireball",
+    "debris": "geometry.doom.p_debris",
+    "plasma": "geometry.doom.p_plasma"
+   },
+   "animations": {
+    "aim": "animation.doom.fx.aim",
+    "spin": "animation.doom.fx.spin_y",
+    "tumble": "animation.doom.fx.tumble"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "spin": "q.property('doom:kind') == 2"
+     },
+     {
+      "tumble": "q.property('doom:kind') == 1 || q.property('doom:kind') == 5"
+     },
+     {
+      "aim": "q.property('doom:kind') == 0 || q.property('doom:kind') == 3 || q.property('doom:kind') == 4 || q.property('doom:kind') == 6"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.projectile"
+   ]
+  }
+ }
+}

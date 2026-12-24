@@ -1,0 +1,46 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:sue_storm",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hero_sue_storm"
+   },
+   "geometry": {
+    "default": "geometry.doom.sue_storm"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "cape": "animation.doom.hero.cape",
+    "hover": "animation.doom.hero.hover"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:airborne')"
+     },
+     "look",
+     "cape",
+     {
+      "move": "!q.property('doom:airborne')"
+     },
+     {
+      "hover": "q.property('doom:airborne')"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#3a78b5",
+    "overlay_color": "#e0c27a"
+   }
+  }
+ }
+}

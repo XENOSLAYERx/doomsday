@@ -1,0 +1,44 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:sentinel",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/sentinel",
+    "damaged": "textures/entity/sentinel_damaged",
+    "heavy": "textures/entity/sentinel_heavy"
+   },
+   "geometry": {
+    "default": "geometry.doom.sentinel"
+   },
+   "animations": {
+    "idle": "animation.doom.sentinel.idle",
+    "walk": "animation.doom.sentinel.walk",
+    "dormant": "animation.doom.sentinel.dormant"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:dormant')"
+     },
+     {
+      "walk": "!q.property('doom:dormant')"
+     },
+     {
+      "dormant": "q.property('doom:dormant')"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.sentinel"
+   ],
+   "spawn_egg": {
+    "base_color": "#5b2f73",
+    "overlay_color": "#a9b0b6"
+   }
+  }
+ }
+}

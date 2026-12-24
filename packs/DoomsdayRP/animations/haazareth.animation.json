@@ -1,0 +1,1133 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.doom.haazareth.idle_emerald": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "position": [
+      0,
+      "math.sin(q.life_time * 70 + 0) * 1.1 + 2.5",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      "2 + math.sin(q.life_time * 21) * 1.5",
+      "math.sin(q.life_time * 17) * 5",
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      -24,
+      22,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -24,
+      -22,
+      0
+     ]
+    },
+    "rightFore": {
+     "rotation": [
+      -52,
+      30,
+      0
+     ]
+    },
+    "leftFore": {
+     "rotation": [
+      -52,
+      -30,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "24 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "math.sin(q.life_time * 33) * 1.2"
+     ]
+    },
+    "skirt_f": {
+     "rotation": [
+      "math.sin(q.life_time * 62) * 2.2 + 20 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_f2": {
+     "rotation": [
+      "math.sin(q.life_time * 62 - 60) * 4 + 16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_b": {
+     "rotation": [
+      "math.sin(q.life_time * 58) * 2 + 26 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_b2": {
+     "rotation": [
+      "math.sin(q.life_time * 58 - 60) * 4.5 + 24 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_r": {
+     "rotation": [
+      "16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "math.sin(q.life_time * 49) * 2"
+     ]
+    },
+    "skirt_l": {
+     "rotation": [
+      "16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "-math.sin(q.life_time * 49) * 2"
+     ]
+    },
+    "cloak_a": {
+     "rotation": [
+      "4 + 20 * math.clamp(q.modified_move_speed, 0, 1.2) + math.sin(q.life_time * 52) * 1.8",
+      0,
+      0
+     ]
+    },
+    "cloak_b": {
+     "rotation": [
+      "3 + 18 * math.clamp(q.modified_move_speed, 0, 1.2) + math.sin(q.life_time * 52 - 70) * 4",
+      0,
+      0
+     ]
+    },
+    "rightFocus": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    },
+    "leftFocus": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    }
+   }
+  },
+  "animation.doom.haazareth.idle_amethyst": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "position": [
+      0,
+      "math.sin(q.life_time * 70 + 120) * 1.1 + 2.5",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      "4",
+      "math.sin(q.life_time * 23) * 9",
+      "math.sin(q.life_time * 31) * 9"
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "-14 + math.sin(q.life_time * 66) * 4",
+      0,
+      22
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "-14 + math.cos(q.life_time * 66) * 4",
+      0,
+      -22
+     ]
+    },
+    "rightFore": {
+     "rotation": [
+      "-58 + math.sin(q.life_time * 91) * 9",
+      0,
+      0
+     ]
+    },
+    "leftFore": {
+     "rotation": [
+      "-58 + math.cos(q.life_time * 91) * 9",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "24 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "math.sin(q.life_time * 33) * 1.2"
+     ]
+    },
+    "skirt_f": {
+     "rotation": [
+      "math.sin(q.life_time * 62) * 2.2 + 20 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_f2": {
+     "rotation": [
+      "math.sin(q.life_time * 62 - 60) * 4 + 16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_b": {
+     "rotation": [
+      "math.sin(q.life_time * 58) * 2 + 26 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_b2": {
+     "rotation": [
+      "math.sin(q.life_time * 58 - 60) * 4.5 + 24 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_r": {
+     "rotation": [
+      "16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "math.sin(q.life_time * 49) * 2"
+     ]
+    },
+    "skirt_l": {
+     "rotation": [
+      "16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "-math.sin(q.life_time * 49) * 2"
+     ]
+    },
+    "cloak_a": {
+     "rotation": [
+      "4 + 20 * math.clamp(q.modified_move_speed, 0, 1.2) + math.sin(q.life_time * 52) * 1.8",
+      0,
+      0
+     ]
+    },
+    "cloak_b": {
+     "rotation": [
+      "3 + 18 * math.clamp(q.modified_move_speed, 0, 1.2) + math.sin(q.life_time * 52 - 70) * 4",
+      0,
+      0
+     ]
+    },
+    "rightFocus": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    },
+    "leftFocus": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    },
+    "rightSpec": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    },
+    "leftSpec": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    }
+   }
+  },
+  "animation.doom.haazareth.idle_heliodor": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "position": [
+      0,
+      "math.sin(q.life_time * 70 + 240) * 1.1 + 2.5",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      "-4",
+      "math.sin(q.life_time * 15) * 6",
+      0
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "-38 + math.sin(q.life_time * 44) * 3",
+      0,
+      14
+     ]
+    },
+    "rightFore": {
+     "rotation": [
+      -96,
+      0,
+      0
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      -6,
+      0,
+      -10
+     ]
+    },
+    "leftFore": {
+     "rotation": [
+      -22,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "24 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "math.sin(q.life_time * 33) * 1.2"
+     ]
+    },
+    "skirt_f": {
+     "rotation": [
+      "math.sin(q.life_time * 62) * 2.2 + 20 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_f2": {
+     "rotation": [
+      "math.sin(q.life_time * 62 - 60) * 4 + 16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_b": {
+     "rotation": [
+      "math.sin(q.life_time * 58) * 2 + 26 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_b2": {
+     "rotation": [
+      "math.sin(q.life_time * 58 - 60) * 4.5 + 24 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    },
+    "skirt_r": {
+     "rotation": [
+      "16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "math.sin(q.life_time * 49) * 2"
+     ]
+    },
+    "skirt_l": {
+     "rotation": [
+      "16 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "-math.sin(q.life_time * 49) * 2"
+     ]
+    },
+    "cloak_a": {
+     "rotation": [
+      "4 + 20 * math.clamp(q.modified_move_speed, 0, 1.2) + math.sin(q.life_time * 52) * 1.8",
+      0,
+      0
+     ]
+    },
+    "cloak_b": {
+     "rotation": [
+      "3 + 18 * math.clamp(q.modified_move_speed, 0, 1.2) + math.sin(q.life_time * 52 - 70) * 4",
+      0,
+      0
+     ]
+    },
+    "rightFocus": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    },
+    "leftFocus": {
+     "scale": "q.property('doom:charged') ? 1 + math.sin(q.life_time * 500) * .12 : 0"
+    }
+   }
+  },
+  "animation.doom.haazareth.cast": {
+   "animation_length": 1.1,
+   "bones": {
+    "rightArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": [
+       -10,
+       0,
+       50
+      ],
+      "0.55": [
+       -44,
+       -10,
+       16
+      ],
+      "0.85": [
+       -42,
+       -10,
+       16
+      ],
+      "1.1": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "rightFore": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": [
+       -10,
+       0,
+       0
+      ],
+      "0.55": [
+       58,
+       0,
+       0
+      ],
+      "0.85": [
+       58,
+       0,
+       0
+      ],
+      "1.1": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": [
+       -10,
+       -12,
+       0
+      ],
+      "0.55": [
+       12,
+       10,
+       0
+      ],
+      "1.1": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.doom.haazareth.channel": {
+   "animation_length": 2.4,
+   "bones": {
+    "rightArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -30,
+       -40,
+       96
+      ],
+      "2.0": [
+       -34,
+       -40,
+       104
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leftArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -30,
+       40,
+       -96
+      ],
+      "2.0": [
+       -34,
+       40,
+       -104
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "rightFore": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       30,
+       0,
+       0
+      ],
+      "2.0": [
+       30,
+       0,
+       0
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leftFore": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       30,
+       0,
+       0
+      ],
+      "2.0": [
+       30,
+       0,
+       0
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -8,
+       0,
+       0
+      ],
+      "2.0": [
+       -9,
+       0,
+       0
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -5,
+       0,
+       0
+      ],
+      "2.0": [
+       -5,
+       0,
+       0
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "root": {
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       4,
+       0
+      ],
+      "2.0": [
+       0,
+       5,
+       0
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.doom.haazareth.spectral": {
+   "animation_length": 1.6,
+   "bones": {
+    "rightSpec": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       70
+      ],
+      "0.35": [
+       0,
+       -30,
+       20
+      ],
+      "0.6": [
+       0,
+       -100,
+       -6
+      ],
+      "1.2": [
+       0,
+       -90,
+       0
+      ],
+      "1.6": [
+       0,
+       0,
+       70
+      ]
+     }
+    },
+    "leftSpec": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -70
+      ],
+      "0.35": [
+       0,
+       30,
+       -20
+      ],
+      "0.6": [
+       0,
+       100,
+       6
+      ],
+      "1.2": [
+       0,
+       90,
+       0
+      ],
+      "1.6": [
+       0,
+       0,
+       -70
+      ]
+     }
+    },
+    "rightSpec2": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": [
+       0,
+       60,
+       0
+      ],
+      "0.6": [
+       0,
+       -8,
+       0
+      ],
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leftSpec2": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": [
+       0,
+       -60,
+       0
+      ],
+      "0.6": [
+       0,
+       8,
+       0
+      ],
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": [
+       -14,
+       0,
+       0
+      ],
+      "0.6": [
+       18,
+       0,
+       0
+      ],
+      "1.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.doom.haazareth.hit": {
+   "animation_length": 0.4,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.08": [
+       -20,
+       10,
+       0
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.08": [
+       -24,
+       -10,
+       0
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "rightArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.08": [
+       20,
+       0,
+       26
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leftArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.08": [
+       20,
+       0,
+       -26
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.doom.haazareth.defeat": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 1.8,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -26,
+       0,
+       0
+      ],
+      "1.2": [
+       40,
+       0,
+       0
+      ],
+      "1.8": [
+       60,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -30,
+       0,
+       0
+      ],
+      "1.2": [
+       36,
+       0,
+       0
+      ]
+     }
+    },
+    "root": {
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       5,
+       0
+      ],
+      "1.8": [
+       0,
+       -16,
+       0
+      ]
+     },
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "1.1": [
+       1,
+       1,
+       1
+      ],
+      "1.8": [
+       0.05,
+       1.5,
+       0.05
+      ]
+     }
+    },
+    "rightArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -60,
+       0,
+       60
+      ],
+      "1.8": [
+       20,
+       0,
+       10
+      ]
+     }
+    },
+    "leftArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -60,
+       0,
+       -60
+      ],
+      "1.8": [
+       20,
+       0,
+       -10
+      ]
+     }
+    }
+   }
+  },
+  "animation.doom.haazareth.arrive": {
+   "animation_length": 1.4,
+   "bones": {
+    "root": {
+     "scale": {
+      "0.0": [
+       0.05,
+       1.6,
+       0.05
+      ],
+      "0.5": [
+       1.1,
+       1.05,
+       1.1
+      ],
+      "0.7": [
+       1,
+       1,
+       1
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       -10,
+       0
+      ],
+      "0.7": [
+       0,
+       3,
+       0
+      ],
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       40,
+       0,
+       0
+      ],
+      "0.9": [
+       30,
+       0,
+       0
+      ],
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "rightArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       60
+      ],
+      "0.8": [
+       0,
+       0,
+       40
+      ],
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leftArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -60
+      ],
+      "0.8": [
+       0,
+       0,
+       -40
+      ],
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.doom.haazareth.bow": {
+   "animation_length": 2.0,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": [
+       34,
+       0,
+       0
+      ],
+      "1.4": [
+       34,
+       0,
+       0
+      ],
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": [
+       20,
+       0,
+       0
+      ],
+      "1.4": [
+       20,
+       0,
+       0
+      ],
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "rightArm": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": [
+       -20,
+       40,
+       0
+      ],
+      "1.4": [
+       -20,
+       40,
+       0
+      ],
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

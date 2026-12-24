@@ -1,0 +1,64 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:fx",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "doom": "textures/entity/fx_doom",
+    "amethyst": "textures/entity/fx_amethyst",
+    "heliodor": "textures/entity/fx_heliodor",
+    "danger": "textures/entity/fx_danger",
+    "force": "textures/entity/fx_force",
+    "incursion": "textures/entity/fx_incursion"
+   },
+   "geometry": {
+    "telegraph": "geometry.doom.fx_telegraph",
+    "portal": "geometry.doom.fx_portal",
+    "dome": "geometry.doom.fx_dome",
+    "incursion": "geometry.doom.fx_incursion",
+    "sigil": "geometry.doom.fx_sigil",
+    "beam": "geometry.doom.fx_beam"
+   },
+   "animations": {
+    "scale": "animation.doom.fx.scale",
+    "telegraph": "animation.doom.fx.telegraph",
+    "sigil": "animation.doom.fx.sigil",
+    "portal": "animation.doom.fx.portal",
+    "dome": "animation.doom.fx.dome",
+    "incursion": "animation.doom.fx.incursion",
+    "beam": "animation.doom.fx.beam"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "scale": "q.property('doom:kind') != 5"
+     },
+     {
+      "telegraph": "q.property('doom:kind') == 0"
+     },
+     {
+      "portal": "q.property('doom:kind') == 1"
+     },
+     {
+      "dome": "q.property('doom:kind') == 2"
+     },
+     {
+      "incursion": "q.property('doom:kind') == 3"
+     },
+     {
+      "sigil": "q.property('doom:kind') == 4"
+     },
+     {
+      "beam": "q.property('doom:kind') == 5"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.fx"
+   ]
+  }
+ }
+}

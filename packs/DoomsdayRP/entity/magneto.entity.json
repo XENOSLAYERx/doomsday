@@ -1,0 +1,48 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:magneto",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hero_magneto"
+   },
+   "geometry": {
+    "default": "geometry.doom.magneto"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "cape": "animation.doom.hero.cape",
+    "hover": "animation.doom.hero.hover",
+    "scrap": "animation.doom.hero.scrap"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:airborne')"
+     },
+     "look",
+     "cape",
+     {
+      "move": "!q.property('doom:airborne')"
+     },
+     {
+      "hover": "q.property('doom:airborne')"
+     },
+     "scrap"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#7c1420",
+    "overlay_color": "#5b2f73"
+   }
+  }
+ }
+}

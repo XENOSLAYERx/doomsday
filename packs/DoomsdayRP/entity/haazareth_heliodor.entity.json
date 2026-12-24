@@ -1,0 +1,34 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:haazareth_heliodor",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/haazareth_heliodor"
+   },
+   "geometry": {
+    "default": "geometry.doom.haazareth_heliodor"
+   },
+   "animations": {
+    "idle": "animation.doom.haazareth.idle_heliodor",
+    "look": "animation.doom.hero.look"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "look"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.basic"
+   ],
+   "spawn_egg": {
+    "base_color": "#a4561f",
+    "overlay_color": "#c98f45"
+   }
+  }
+ }
+}

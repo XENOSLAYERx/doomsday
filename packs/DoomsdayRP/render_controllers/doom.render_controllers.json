@@ -1,0 +1,188 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.doom.basic": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.doom.unit": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": "1.0",
+    "g": "0.75",
+    "b": "0.35",
+    "a": "q.property('doom:charged') ? 0.18 + 0.16 * math.sin(q.life_time * 900) : 0"
+   }
+  },
+  "controller.render.doom.suit": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.doom.suit_arms": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": "!c.is_first_person"
+    },
+    {
+     "rightArm": true
+    },
+    {
+     "leftArm": true
+    }
+   ]
+  },
+  "controller.render.doom.suit_hidden_fp": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "part_visibility": [
+    {
+     "*": "!c.is_first_person"
+    }
+   ]
+  },
+  "controller.render.doom.sentinel": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skins[q.property('doom:variant')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.skins": [
+      "Texture.default",
+      "Texture.damaged",
+      "Texture.heavy"
+     ]
+    }
+   },
+   "overlay_color": {
+    "r": "1.0",
+    "g": "0.75",
+    "b": "0.35",
+    "a": "q.property('doom:charged') ? 0.18 + 0.16 * math.sin(q.life_time * 900) : 0"
+   },
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "wreck": "q.property('doom:variant') == 1"
+    },
+    {
+     "eyes_green": "q.property('doom:allegiance') == 0 && !q.property('doom:dormant')"
+    },
+    {
+     "eyes_off": "q.property('doom:dormant')"
+    },
+    {
+     "leftFore": "q.property('doom:variant') != 1"
+    },
+    {
+     "leftHand": "q.property('doom:variant') != 1"
+    },
+    {
+     "leftFingers": "q.property('doom:variant') != 1"
+    }
+   ]
+  },
+  "controller.render.doom.fx": {
+   "geometry": "Array.kinds[q.property('doom:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.hues[q.property('doom:hue')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.hues": [
+      "Texture.doom",
+      "Texture.amethyst",
+      "Texture.heliodor",
+      "Texture.danger",
+      "Texture.force",
+      "Texture.incursion"
+     ]
+    },
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.telegraph",
+      "Geometry.portal",
+      "Geometry.dome",
+      "Geometry.incursion",
+      "Geometry.sigil",
+      "Geometry.beam"
+     ]
+    }
+   }
+  },
+  "controller.render.doom.projectile": {
+   "geometry": "Array.kinds[q.property('doom:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "arrays": {
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.missile",
+      "Geometry.mjolnir",
+      "Geometry.shield",
+      "Geometry.card",
+      "Geometry.fireball",
+      "Geometry.debris",
+      "Geometry.plasma"
+     ]
+    }
+   }
+  }
+ }
+}

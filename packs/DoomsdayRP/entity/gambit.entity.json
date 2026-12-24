@@ -1,0 +1,46 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:gambit",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hero_gambit"
+   },
+   "geometry": {
+    "default": "geometry.doom.gambit"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "air": "animation.doom.hero.air",
+    "cape": "animation.doom.hero.cape"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:airborne')"
+     },
+     "look",
+     "cape",
+     {
+      "move": "!q.property('doom:airborne')"
+     },
+     {
+      "air": "q.property('doom:airborne')"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#5b3d28",
+    "overlay_color": "#ff4fa0"
+   }
+  }
+ }
+}

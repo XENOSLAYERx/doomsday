@@ -1,0 +1,48 @@
+{
+ "resource_pack_name": "doomsday",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "doom:emerald_ray": {
+   "textures": "textures/items/emerald_ray"
+  },
+  "doom:repulse": {
+   "textures": "textures/items/repulse"
+  },
+  "doom:missiles": {
+   "textures": "textures/items/missiles"
+  },
+  "doom:halt": {
+   "textures": "textures/items/halt"
+  },
+  "doom:ward": {
+   "textures": "textures/items/ward"
+  },
+  "doom:unmake": {
+   "textures": "textures/items/unmake"
+  },
+  "doom:rune_step": {
+   "textures": "textures/items/rune_step"
+  },
+  "doom:raise": {
+   "textures": "textures/items/raise"
+  },
+  "doom:grimoire": {
+   "textures": "textures/items/grimoire"
+  },
+  "doom:helm": {
+   "textures": "textures/items/helm"
+  },
+  "doom:chest": {
+   "textures": "textures/items/chest"
+  },
+  "doom:legs": {
+   "textures": "textures/items/legs"
+  },
+  "doom:boots": {
+   "textures": "textures/items/boots"
+  },
+  "doom:mantle": {
+   "textures": "textures/items/mantle"
+  }
+ }
+}

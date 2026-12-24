@@ -1,0 +1,38 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:latverian_guard",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/latverian_guard"
+   },
+   "geometry": {
+    "default": "geometry.doom.latverian_guard"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "stance": "animation.doom.guard.stance"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "look",
+     "move",
+     "stance"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#2b4a35",
+    "overlay_color": "#5a646a"
+   }
+  }
+ }
+}

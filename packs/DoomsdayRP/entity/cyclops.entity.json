@@ -1,0 +1,48 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:cyclops",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hero_cyclops"
+   },
+   "geometry": {
+    "default": "geometry.doom.cyclops"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "air": "animation.doom.hero.air",
+    "cape": "animation.doom.hero.cape",
+    "visor": "animation.doom.hero.visor"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:airborne')"
+     },
+     "look",
+     "cape",
+     {
+      "move": "!q.property('doom:airborne')"
+     },
+     {
+      "air": "q.property('doom:airborne')"
+     },
+     "visor"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#1f3f7d",
+    "overlay_color": "#e0b02f"
+   }
+  }
+ }
+}

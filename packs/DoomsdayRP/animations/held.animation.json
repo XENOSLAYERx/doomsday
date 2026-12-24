@@ -1,0 +1,66 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.doom.held.first": {
+   "loop": true,
+   "bones": {
+    "focus": {
+     "position": [
+      0,
+      -4,
+      3
+     ],
+     "rotation": [
+      20,
+      -30,
+      0
+     ],
+     "scale": 0.8
+    },
+    "orb": {
+     "rotation": [
+      "q.life_time * 90",
+      "q.life_time * 130",
+      0
+     ],
+     "scale": "1 + math.sin(q.life_time * 220) * .06"
+    },
+    "halo": {
+     "rotation": [
+      0,
+      "q.life_time * -160",
+      0
+     ]
+    }
+   }
+  },
+  "animation.doom.held.third": {
+   "loop": true,
+   "bones": {
+    "focus": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "scale": 0.7
+    },
+    "orb": {
+     "rotation": [
+      "q.life_time * 90",
+      "q.life_time * 130",
+      0
+     ],
+     "scale": "1 + math.sin(q.life_time * 220) * .06"
+    },
+    "halo": {
+     "rotation": [
+      0,
+      "q.life_time * -160",
+      0
+     ]
+    }
+   }
+  }
+ }
+}

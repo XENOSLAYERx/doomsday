@@ -1,0 +1,59 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.doom.suit.cloak": {
+   "loop": true,
+   "bones": {
+    "cloak_a": {
+     "rotation": [
+      "3 + 26 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .55 + math.sin(q.life_time * 55) * 1.6 + (q.is_sneaking ? 14 : 0)",
+      "math.sin(q.life_time * 38) * 1.2",
+      0
+     ]
+    },
+    "cloak_b": {
+     "rotation": [
+      "2 + 14 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .3 + math.sin(q.life_time * 55 - 50) * (2.4 + 5 * math.clamp(q.modified_move_speed, 0, 1.2))",
+      0,
+      0
+     ]
+    },
+    "cloak_c": {
+     "rotation": [
+      "2 + 12 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .25 + math.sin(q.life_time * 55 - 110) * (3.4 + 9 * math.clamp(q.modified_move_speed, 0, 1.2))",
+      0,
+      "math.sin(q.life_time * 41) * 1.5"
+     ]
+    },
+    "cloak_r": {
+     "rotation": [
+      "8 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "-1.5 - math.sin(q.life_time * 60) * 1.2"
+     ]
+    },
+    "cloak_l": {
+     "rotation": [
+      "8 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      "1.5 + math.sin(q.life_time * 60) * 1.2"
+     ]
+    },
+    "skirt_f": {
+     "rotation": [
+      "-math.abs(math.cos(q.modified_distance_moved * 38.17)) * 38 * math.clamp(q.modified_move_speed, 0, 1.2) - (q.is_riding ? 78 : 0)",
+      0,
+      0
+     ]
+    },
+    "skirt_b": {
+     "rotation": [
+      "math.abs(math.cos(q.modified_distance_moved * 38.17)) * 34 * math.clamp(q.modified_move_speed, 0, 1.2)",
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

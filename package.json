@@ -1,0 +1,12 @@
+{
+  "name": "doomsday-bedrock-addon-tools",
+  "private": true,
+  "description": "Build, preview and test tooling for the Doomsday Bedrock add-on (not shipped in the .mcaddon)",
+  "type": "module",
+  "devDependencies": {
+    "@minecraft/server": "2.6.0",
+    "@minecraft/server-ui": "2.0.0",
+    "three": "^0.180.0",
+    "typescript": "^5.9.0"
+  }
+}

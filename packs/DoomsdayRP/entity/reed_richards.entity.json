@@ -1,0 +1,46 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:reed_richards",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hero_reed_richards"
+   },
+   "geometry": {
+    "default": "geometry.doom.reed_richards"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "air": "animation.doom.hero.air",
+    "cape": "animation.doom.hero.cape"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:airborne')"
+     },
+     "look",
+     "cape",
+     {
+      "move": "!q.property('doom:airborne')"
+     },
+     {
+      "air": "q.property('doom:airborne')"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#dfe5ea",
+    "overlay_color": "#2c5d92"
+   }
+  }
+ }
+}

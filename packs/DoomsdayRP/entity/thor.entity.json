@@ -1,0 +1,48 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:thor",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/hero_thor"
+   },
+   "geometry": {
+    "default": "geometry.doom.thor"
+   },
+   "animations": {
+    "idle": "animation.doom.hero.idle",
+    "look": "animation.doom.hero.look",
+    "move": "animation.doom.hero.move",
+    "cape": "animation.doom.hero.cape",
+    "hover": "animation.doom.hero.hover",
+    "odin": "animation.doom.hero.odin"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "idle": "!q.property('doom:airborne')"
+     },
+     "look",
+     "cape",
+     {
+      "move": "!q.property('doom:airborne')"
+     },
+     {
+      "hover": "q.property('doom:airborne')"
+     },
+     "odin"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#8e1a22",
+    "overlay_color": "#b7c0ca"
+   }
+  }
+ }
+}

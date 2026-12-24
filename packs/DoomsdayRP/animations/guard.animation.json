@@ -1,0 +1,31 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.doom.guard.stance": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "rotation": [
+      -30,
+      0,
+      4
+     ]
+    },
+    "rightFore": {
+     "rotation": [
+      -34,
+      0,
+      0
+     ]
+    },
+    "rightHand": {
+     "rotation": [
+      64,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}
