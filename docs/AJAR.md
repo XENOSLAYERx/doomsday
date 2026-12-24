@@ -2,7 +2,7 @@
 
 You are **the Doorwright**. You hang doors in thin air, step through them, drop enemies through them, and knock on them to call someone from another world. A separate add-on from Doomsday: install it alone or next to it.
 
-**Download:** [`dist/Ajar-1.0.0.mcaddon`](../dist/Ajar-1.0.0.mcaddon), Minecraft Bedrock 1.26.10 or newer. Install it like any add-on: see [INSTALL.md](INSTALL.md).
+**Shelved.** This add-on is not part of the release. Its source is kept, and `python3 tools/build.py --ajar` builds and packages it.
 
 *Every character, line and power here is original.*
 
@@ -62,3 +62,12 @@ No cheats needed: `/ajar:doorwright <take|leave>`, `/ajar:keyring`, `/ajar:knock
 ## Removing it
 
 **Key Ring > Settings > Hand back the keys**, then deactivate both packs. Ajar never changes blocks.
+
+## Known limitations
+
+- A door is a model with a flat, starry "far side". You cannot see the real place behind it: Bedrock has no way to draw one place inside another.
+- Doorstep moves its Doorwright, other players and guests. Animals and items do not walk through by themselves.
+- The Answering Door returns blows that have a known attacker. Fire, falling and poison still hurt.
+- Powers do not aim at other players. With PvP on, players can still hit each other by hand.
+- Guests need open ground beside you. In narrow tunnels the knock is refused and costs nothing.
+- Used together, both add-ons can run a battle at the same time. The server test kept full speed with both, but on a phone that is a lot to draw; fight one at a time.

@@ -37,6 +37,6 @@ export async function sky_laws() {
   await ask("sky ticks 200"); await open(p, "hold"); await until(async () => (await sky()).ending, 700, 10); check("too slow: the worlds meet anyway", !!(await quiet()) && (await sky()).laws.merged === 1); await wait(170);
   const press = async (...b) => { cmd(p, "scriptevent doom:debug press " + b.join(" ")); };
   check("the laws are offered", (await ask("pages")).some((x) => x.title === "Laws of the World"));
-  await press("2", "5", "2", "0", "3", "x"); cmd(p, "doom:grimoire"); await wait(30); const g = (await sky()).laws; check("a law can be chosen in the menu", g.hour === "night" && Math.abs(world.getTimeOfDay() - 18000) < 60, [g, world.getTimeOfDay(), await ask("pages")]);
+  await press("2", "6", "2", "0", "3", "x"); cmd(p, "doom:grimoire"); await wait(30); const g = (await sky()).laws; check("a law can be chosen in the menu", g.hour === "night" && Math.abs(world.getTimeOfDay() - 18000) < 60, [g, world.getTimeOfDay(), await ask("pages")]);
   await report();
 }

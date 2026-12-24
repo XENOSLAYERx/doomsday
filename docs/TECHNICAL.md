@@ -14,7 +14,7 @@
 | `scripts/heroes/strikes.js` | Attack building blocks used by both add-ons |
 | `scripts/world` | Doomstadt placement, garrison, throne, the Convergence |
 | `scripts/ui` | Grimoire, status bar, cinematics, Codex |
-| `packs/AjarBP`, `packs/AjarRP` | The second add-on, Ajar |
+| `packs/AjarBP`, `packs/AjarRP` | Ajar, a shelved second add-on. Not in the release; build it with `--ajar` |
 | `tools/gen` | Python generators for every model, texture, animation, sound and structure |
 | `tests` | Dev-only harness for Bedrock Dedicated Server. Never shipped |
 

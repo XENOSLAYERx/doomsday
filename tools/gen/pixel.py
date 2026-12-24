@@ -96,7 +96,7 @@ def strip(g, d, w, pal, top=None, bottom=None):
     assert g.w == 2 * (d + w), (g.w, d, w)
     h = g.h
     out = {"east": paint(g.cut(0, 0, d, h), pal), "north": paint(g.cut(d, 0, w, h), pal), "west": paint(g.cut(d + w, 0, d, h), pal), "south": paint(g.cut(2 * d + w, 0, w, h), pal)}
-    first = lambda row: max(set(row) - {"."} or {"."}, key=row.count)
+    first = lambda row: max([c for c in dict.fromkeys(row) if c != "."] or ["."], key=row.count)  # ties go to the first colour, so builds repeat exactly
     out["up"] = paint(top, pal) if top else solid(first(g.r[0]), pal) if first(g.r[0]) != "." else None
     out["down"] = paint(bottom, pal) if bottom else solid(first(g.r[-1]), pal) if first(g.r[-1]) != "." else None
     return {k: v for k, v in out.items() if v}

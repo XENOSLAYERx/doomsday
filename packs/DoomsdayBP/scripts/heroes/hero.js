@@ -132,9 +132,9 @@ export class Hero extends Unit {
     if (d > hi || !see) { this.pursue(true); this.unstick(x); return; }
     this.pursue(false); this.jam = 0;
     if (!e.isOnGround) return;
-    if (t % 50 === 0 && Math.random() < 0.5) this.strafe *= -1;
-    const f = V.dirFlat(e.location, x.location), s = V.right(f), back = d < lo ? -0.16 : 0;
-    const v = { x: s.x * 0.11 * this.strafe + f.x * back, y: undefined, z: s.z * 0.11 * this.strafe + f.z * back };
+    if (t % 50 === 0 && Math.random() < (this.cfg.ring ? 0.2 : 0.5)) this.strafe *= -1;
+    const f = V.dirFlat(e.location, x.location), s = V.right(f), back = d < lo ? -0.16 : 0, sp = this.cfg.ring ? 0.18 : 0.11; // those who fight from range circle; they do not stand and trade
+    const v = { x: s.x * sp * this.strafe + f.x * back, y: undefined, z: s.z * sp * this.strafe + f.z * back };
     if (t % 6 === 0) { const q = V.mad(e.location, V.norm({ x: v.x, y: 0, z: v.z }), 1.3); this.edge = !free(e.dimension, q, 2) || !ground(e.dimension, q, 4, 1); if (this.edge) this.strafe *= -1; }
     if (!this.edge) steer(e, v, 0.5);
   }

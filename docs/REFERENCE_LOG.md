@@ -152,6 +152,5 @@ Original to this add-on. Not from the film, the comics or any other work.
 | Quellan | `doom:quellan` | A glassy giant who holds himself together by staying calm. The less of him is left, the harder he hits. | 20 cubes; 128x64 |
 | Brasswick | `doom:brasswick` | Lamplighter of a drowned lighthouse. Lamp sweep, foghorn, breakwater. | 23 cubes; 128x128 |
 | Saffra Wren | `doom:saffra_wren` | A messenger who flies a kite between worlds. Rings, wind and dives. | 24 cubes; 128x64 |
-| Ajar: the Doorwright, Bellwether and her other selves, Pell Quarry, Mother Tansy | `ajar:*`, a separate add-on | Everything in it. See [AJAR.md](AJAR.md). | Eight characters of 26 to 45 cubes, one door model |
 
 All warning shapes are shown at every quality profile.

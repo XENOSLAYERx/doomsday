@@ -42,7 +42,6 @@ ORIG = [
  ("Quellan", "`doom:quellan`", "A glassy giant who holds himself together by staying calm. The less of him is left, the harder he hits.", cost(["geometry.doom.quellan"], "hero_quellan")),
  ("Brasswick", "`doom:brasswick`", "Lamplighter of a drowned lighthouse. Lamp sweep, foghorn, breakwater.", cost(["geometry.doom.brasswick"], "hero_brasswick")),
  ("Saffra Wren", "`doom:saffra_wren`", "A messenger who flies a kite between worlds. Rings, wind and dives.", cost(["geometry.doom.saffra_wren"], "hero_saffra_wren")),
- ("Ajar: the Doorwright, Bellwether and her other selves, Pell Quarry, Mother Tansy", "`ajar:*`, a separate add-on", "Everything in it. See [AJAR.md](AJAR.md).", "Eight characters of 26 to 45 cubes, one door model"),
 ]
 HERO = [
  ("Steve Rogers", "steve_rogers", "Black T-shirt with Mjolnir on his poster.", "Shield (comics); rally, hammerfall, shield rush, Stand Together, punch strings", "Movie-confirmed / Comic reference", "posters"),

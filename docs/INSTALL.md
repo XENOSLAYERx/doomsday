@@ -4,11 +4,11 @@
 
 ## Phone or tablet
 
-1. Download `Doomsday-1.2.0.mcaddon`, `Ajar-1.0.0.mcaddon`, or both, from the `dist` folder. On GitHub, open the file and tap the download icon.
+1. Download `Doomsday-1.2.0.mcaddon` from the `dist` folder. On GitHub, open the file and tap the download icon.
 2. **Android:** open the file from Downloads or the Files app and choose Minecraft. **iPhone and iPad:** open it in Files, tap Share, then Minecraft.
 3. Wait for both "Import Successful" messages: one for the behavior pack, one for the resource pack.
-4. Create a world, or edit one **after making a copy of it**. Under **Behavior Packs > Available**, activate *Doomsday*, *Ajar*, or both. The resource pack is added with it; check that it appears under **Resource Packs**.
-5. Enter the world. The Mantle of Doom (Doomsday) or the Latchkey (Ajar) arrives after a few seconds.
+4. Create a world, or edit one **after making a copy of it**. Under **Behavior Packs > Available**, activate *Doomsday*. The resource pack is added with it; check that it appears under **Resource Packs**.
+5. Enter the world. The Mantle of Doom arrives after a few seconds.
 
 **Updating from 1.0.0 or 1.1.0:** delete both old Doomsday packs first (Settings > Storage), then import the new file and activate it in the world again. Your progress is stored in the world and stays. Otherwise the game may keep showing the old models.
 
@@ -34,15 +34,11 @@ Double-click the `.mcaddon` file and continue from step 3.
 
 All of these work without cheats: `/doom:become`, `/doom:remove`, `/doom:grimoire`, `/doom:haazareth <summon|follow|guard|attack|hold|return>`, `/doom:sentinels <same>`, `/doom:raise <standard|damaged|heavy>`, `/doom:allegiance <doom|hostile|neutral>`, `/doom:invasion <scouts|x_men|first_family|doomsday|keepers|stop>`, `/doom:latveria`, `/doom:convergence <hold|merge|stop>`, `/doom:form <sovereign|tide|ash|loom>`, `/doom:profile <auto|performance|balanced|high|cinematic>`, `/doom:status`.
 
-The Mantle can also be crafted: green wool, iron, one emerald and one book. Ajar's commands and recipe are in [AJAR.md](AJAR.md).
+The Mantle can also be crafted: green wool, iron, one emerald and one book.
 
 ## Removing it
 
 Take off the armor first (Grimoire > Settings), then deactivate both packs. Doomstadt is built from vanilla blocks and stays. The add-on's items and creatures disappear.
-
-## Both add-ons together
-
-They share no names or saved data, so the order of activation does not matter. Details are in [AJAR.md](AJAR.md#with-doomsday).
 
 ## If something goes wrong
 

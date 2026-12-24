@@ -4,9 +4,7 @@ A Minecraft Bedrock add-on, built for phones first, in which you play Doctor Doo
 
 **Download:** [`dist/Doomsday-1.2.0.mcaddon`](dist/Doomsday-1.2.0.mcaddon) (Minecraft Bedrock 1.26.10 or newer). No experiments and no cheats are needed. See [docs/INSTALL.md](docs/INSTALL.md).
 
-**Also here: [Ajar](docs/AJAR.md)**, a separate add-on with door powers, summonable variants and a team of Earth's defenders to fight: [`dist/Ajar-1.0.0.mcaddon`](dist/Ajar-1.0.0.mcaddon). Use either one alone or both in one world.
-
-> The game logic was tested on a real Bedrock server with simulated players. The newest parts (version 1.2.0 and all of Ajar) have **not** been seen on a phone yet. Read [docs/TEST_REPORT.md](docs/TEST_REPORT.md) and [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) before you rely on them.
+> The game logic was tested on a real Bedrock server with simulated players. What is new in version 1.2.0 has **not** been seen on a phone yet. Read [docs/TEST_REPORT.md](docs/TEST_REPORT.md) and [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) before you rely on it.
 
 ![Offline renders of the models: Doom, the Haazareth, Sentinels, Doomstadt and the heroes](docs/preview.jpg)
 

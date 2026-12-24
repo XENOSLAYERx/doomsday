@@ -21,7 +21,7 @@ const HUNT = { emerald: { a: -70, r: 8.5, y: 1.2 }, amethyst: { a: 20, r: 5, y: 
  * attend: at his side. circle: a slow orbit. ritual: triangle and sigil, restores power and Dominion. watch: they fan out and look for enemies. weave: small magics.
  */
 const DUTY = { attend: 150, circle: 200, ritual: 104, watch: 190, weave: 130 };
-const coven = { duty: "attend", until: 0, from: 0, last: "attend" };
+const coven = { duty: "attend", until: 0, from: 0, recent: ["weave"] };
 /** Set by the keep while Doom sits on his throne: three standing marks on the stair. */
 export const staging = { on: false, dim: "", marks: {} };
 export const witch = (name) => { for (const b of brains.values()) if (b.name === name && b.e.isValid) return b; return undefined; };
@@ -31,7 +31,7 @@ const rite = { ready: 0, on: false }, rescue = { ready: 0 };
 
 class Witch extends Unit {
   constructor(e, name) {
-    super(e, "doom");
+    super(e, "doom"); this.spent = {};
     this.name = name; this.cfg = TRIO[name]; this.armor = WITCH.damageTaken; this.breath = 0; this.flit = 0; /** @type {any} */ this.debt = undefined; this.turn = Math.random() < 0.5 ? 1 : -1;
     e.addTag(SIDE.doom);
   }
@@ -121,13 +121,14 @@ class Witch extends Unit {
     if (t > rite.ready && tryRite(x)) return;
     if (!sight(dim, chest(this.e), chest(x))) { if (t % 40 === 0) this.blinkTo(undefined, V.up(V.mad(x.location, V.dirFlat(x.location, this.e.location), 6), 1)); return; }
     const grouped = foes(dim, x.location, 5, "doom").length > 1;
-    // First ready spell wins; the order is the witch's temperament.
+    // Of the spells that are ready, she casts the one she has left alone longest, so the whole book gets used. Ties follow the order here.
     const book = {
       emerald: [["mire", () => grouped || hp(x).max >= 200], ["gate", () => d < 26 && x.typeId !== "minecraft:player"], ["volley", () => d < 30], ["arcs", () => true]],
       amethyst: [["grasp", () => d < 18 && hp(x).max >= 60], ["spikes", () => d < 24 && x.isOnGround], ["arms", () => d < 20], ["hurl", () => d < 30]],
       heliodor: [["sunfall", () => grouped || hp(x).max >= 200], ["suns", () => true], ["flare", () => d < 30]],
     }[this.name];
-    for (const [n, ok] of book) if (this.ready(n) && ok()) { tally(`${this.name}.${n}`); this[n](x); this.breath = this.until + rand(4, 14); return; }
+    const spent = this.spent; book.sort((a, b) => (spent[a[0]] ?? 0) - (spent[b[0]] ?? 0));
+    for (const [n, ok] of book) if (this.ready(n) && ok()) { spent[n] = t; tally(`${this.name}.${n}`); this[n](x); this.breath = this.until + rand(4, 14); return; }
   }
   protect(p, t) {
     const s = st(p);
@@ -310,6 +311,7 @@ export function summonTrio(p, quiet = false) {
   const g = get("trio");
   if (g.out && trio().length) { note(p, "§7The Haazareth already attend you"); return false; }
   Object.assign(g, { out: true, order: "follow", anchor: undefined }); save("trio");
+  Object.assign(coven, { duty: "attend", from: now(), until: now() + 130, recent: ["weave"] }); // they gather around Doom before anyone wanders off
   arrive(p, quiet);
   return true;
 }
@@ -357,8 +359,8 @@ export function startTrio() {
   every(4, () => { // the coven's shared idle duty
     const t = now(), p = sovereign();
     if (!p || t < coven.until) return true;
-    const calm = trio().every((b) => !b.target), tired = st(p).power < 60 || hp(p).f < 0.8, next = !calm || coven.duty !== "attend" ? "attend" : tired && coven.last !== "ritual" ? "ritual" : pick(["circle", "ritual", "watch", "weave"].filter((d) => d !== coven.last)); // a spent Doom is tended first
-    if (next !== "attend") coven.last = next;
+    const calm = trio().every((b) => !b.target), tired = st(p).power < 60 || hp(p).f < 0.8, next = !calm || coven.duty !== "attend" ? "attend" : tired && coven.recent.at(-1) !== "ritual" ? "ritual" : pick(["circle", "ritual", "watch", "weave"].filter((d) => !coven.recent.includes(d))); // a spent Doom is tended first
+    if (next !== "attend") coven.recent = [coven.recent.at(-1), next]; // neither of the last two again, so no coven stands in one spot for long
     coven.duty = next; coven.from = t; coven.until = t + DUTY[next];
     for (const b of trio()) if (!b.busy && !b.target) prop(b.e, "charged", false);
     return true;
