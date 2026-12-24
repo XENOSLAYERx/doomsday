@@ -2,10 +2,12 @@
 import os
 from core import RP, BP, write_json
 from client import ABILITIES, FX, HUE_ORDER, NAMES
+import forms
 from misc import PROJ
 from vehicles import KINDS
+from worlds import WORLDS
 
-VERSION = [1, 1, 0]
+VERSION = [1, 2, 0]
 ENGINE = [1, 26, 10]
 UUID = dict(bp="6f0d1f5e-3f0a-4c1b-9a51-5a0d0f4c1962", bpd="0a7f7a36-6a0f-4f6c-8f42-98c1c8b1e2d1", bps="b7f7c1a2-31c5-4b7a-8f0b-6b0cf0f65d10", rp="c2b4a9d8-7f13-4f1c-a4f6-3f7c2b1e9a77", rpm="e5a1c7f0-2d64-4a39-bb1e-1f8e6d5c4b3a")
 tag = lambda v, op=None: {"test": "has_tag", "subject": "other", "value": v, **({"operator": op} if op else {})}
@@ -41,7 +43,8 @@ POSE = dict(act=INT(255), mood=INT(2))
 # built-in hit, because every real attack is a telegraphed scripted move.
 CHASE = {"priority": 4, "track_target": True, "speed_multiplier": 1.25, "horizontal_reach": 0.1, "cooldown_time": 3, "random_stop_interval": 0}
 # speed is the vanilla movement value; combat numbers live in scripts/config.js so designers tune one file.
-HERO = dict(steve_rogers=(420, .28, .6, 1.95), thor=(560, .275, .7, 2.0), cyclops=(280, .27, .6, 1.95), magneto=(440, .25, .6, 1.95), reed_richards=(290, .28, .6, 1.95), sue_storm=(280, .27, .6, 1.85), johnny_storm=(280, .28, .6, 1.9), ben_grimm=(520, .23, 1.0, 2.2), gambit=(280, .28, .6, 1.95), shuri=(300, .3, .6, 1.85))
+HERO = dict(steve_rogers=(420, .28, .6, 1.95), thor=(560, .275, .7, 2.0), cyclops=(280, .27, .6, 1.95), magneto=(440, .25, .6, 1.95), reed_richards=(290, .28, .6, 1.95), sue_storm=(280, .27, .6, 1.85), johnny_storm=(280, .28, .6, 1.9), ben_grimm=(520, .23, 1.0, 2.2), gambit=(280, .28, .6, 1.95), shuri=(300, .3, .6, 1.85),
+            quellan=(600, .25, .8, 2.1), brasswick=(380, .24, .7, 2.3), saffra_wren=(280, .3, .6, 1.9))
 
 
 def entities():
@@ -59,7 +62,7 @@ def entities():
     for h, (hp_, sp, w, ht) in HERO.items():
         hunt["minecraft:behavior.nearest_attackable_target"]["entity_types"] = ([{"priority": 0, "filters": {"all_of": [tag("doom_side"), prefer[h]]}, "max_dist": 26}] if h in prefer else []) + [
             {"priority": 1, "filters": tag("doom_side"), "max_dist": 48}, {"priority": 2, "filters": tag("hero_goal"), "max_dist": 64}]
-        entity(h, body(hp_, w, ht, ["hero", "hero_side"], 1 if h in ("ben_grimm", "thor") else .75, **{"minecraft:movement": {"value": sp}, "minecraft:attack": {"damage": 1}, "minecraft:fire_immune": {}, **WALK, **hunt}), dict(charged=BOOL, airborne=BOOL, armed={"type": "bool", "default": True}, **POSE),
+        entity(h, body(hp_, w, ht, ["hero", "hero_side"], 1 if h in ("ben_grimm", "thor", "quellan") else .75, **{"minecraft:movement": {"value": sp}, "minecraft:attack": {"damage": 1}, "minecraft:fire_immune": {}, **WALK, **hunt}), dict(charged=BOOL, airborne=BOOL, armed={"type": "bool", "default": True}, **POSE),
                {"doom:quiet": {"minecraft:behavior.nearest_attackable_target": {"priority": 2, "must_see": False, "reselect_targets": True, "within_radius": 64, "scan_interval": 10, "entity_types": [{"filters": tag("hero_goal"), "max_dist": 64}]}},
                 "doom:chase": {"minecraft:behavior.melee_box_attack": CHASE}, "doom:ground": {"minecraft:physics": {}}, "doom:air": {"minecraft:physics": {"has_gravity": False}},
                 "doom:boss": {"minecraft:boss": {"hud_range": 72, "name": NAMES[h], "should_darken_sky": False}}},
@@ -74,6 +77,11 @@ def entities():
     fl = lambda lo, hi, d=0.: {"type": "float", "range": [float(lo), float(hi)], "default": float(d)}
     entity("fx", {"minecraft:type_family": {"family": ["doomsday", "inanimate"]}, "minecraft:collision_box": {"width": .02, "height": .02}, "minecraft:health": {"value": 1, "max": 1}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, **still},
            dict(kind={"type": "int", "range": [0, len(FX) - 1], "default": 0}, hue={"type": "int", "range": [0, len(HUE_ORDER) - 1], "default": 0}, radius=fl(0, 40), length=fl(0, 80, 1), yaw=fl(-180, 180), pitch=fl(-90, 90)))
+    entity("world", {"minecraft:type_family": {"family": ["doomsday", "inanimate"]}, "minecraft:collision_box": {"width": .1, "height": .1}, "minecraft:health": {"value": 1, "max": 1}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:fire_immune": {}, **still},
+           dict(kind=INT(len(WORLDS) - 1), radius=fl(0, 40, 1)))
+    entity("anchor", {**body(260, 2.4, 3.6, ["anchor"], 1, **{"minecraft:fire_immune": {}})}, dict(charge=fl(0, 1), charged=BOOL, mood=INT(2)))
+    entity("shardling", body(26, .9, .9, ["shardling", "rogue_side"], .2, **{"minecraft:movement": {"value": .3}, **WALK, "minecraft:attack": {"damage": 1}, "minecraft:behavior.melee_box_attack": CHASE,
+        "minecraft:behavior.nearest_attackable_target": {"priority": 2, "must_see": False, "reselect_targets": True, "within_radius": 40, "scan_interval": 10, "entity_types": [{"filters": {"any_of": [tag("doom_side"), fam("player")]}, "max_dist": 40}]}}), dict(charged=BOOL, mood=INT(2)), egg=True)
     # Heroes ride the open car in on real seats; jets carry theirs out of sight. Scaled up so a two-block hero can use the ramp.
     seats = [{"position": [x, 1.1, z], "min_rider_count": 0, "max_rider_count": 4, "lock_rider_rotation": 0} for x, z in ((-.7, 1.4), (.7, 1.4), (-.7, -.9), (.7, -.9))]
     entity("vehicle", {"minecraft:type_family": {"family": ["doomsday", "inanimate"]}, "minecraft:scale": {"value": 1.8}, "minecraft:rideable": {"seat_count": 4, "family_types": ["hero"], "pull_in_entities": False, "seats": seats}, "minecraft:collision_box": {"width": .1, "height": .1}, "minecraft:health": {"value": 1, "max": 1}, "minecraft:physics": {"has_gravity": False, "has_collision": False}, "minecraft:fire_immune": {}, **still},
@@ -95,6 +103,9 @@ def items():
     item("mantle", {"minecraft:interact_button": cast["mantle"], "minecraft:rarity": "epic"})
     for n, slot, p in (("helm", "head", 1), ("chest", "chest", 5), ("legs", "legs", 3), ("boots", "feet", 1)):
         item(n, {"minecraft:wearable": {"slot": f"slot.armor.{slot}", "protection": p}, "minecraft:rarity": "epic"}, hidden=True)
+    for f in forms.FORMS:
+        for n, slot, p in (("helm", "head", 1), ("chest", "chest", 5), ("legs", "legs", 3), ("boots", "feet", 1)):
+            item(f"{f}_{n}", {"minecraft:wearable": {"slot": f"slot.armor.{slot}", "protection": p}, "minecraft:rarity": "epic"}, hidden=True)
     write_json(os.path.join(BP, "recipes/mantle.json"), {"format_version": "1.20.10", "minecraft:recipe_shaped": {"description": {"identifier": "doom:mantle"}, "tags": ["crafting_table"], "pattern": ["GEG", "IBI", "GIG"],
                "key": {"G": {"item": "minecraft:green_wool"}, "E": {"item": "minecraft:emerald"}, "I": {"item": "minecraft:iron_ingot"}, "B": {"item": "minecraft:book"}}, "unlock": [{"item": "minecraft:emerald"}], "result": {"item": "doom:mantle"}}})
 

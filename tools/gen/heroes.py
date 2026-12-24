@@ -282,6 +282,8 @@ def shuri():
 
 
 ROSTER = dict(steve_rogers=steve, thor=thor, cyclops=cyclops, magneto=magneto, reed_richards=reed, sue_storm=sue, johnny_storm=johnny, ben_grimm=ben, gambit=gambit, shuri=shuri)
+import newheroes
+ROSTER.update(newheroes.NEW)          # originals, drawn in their own file
 HIDE = ["odinforce", "visor"] + [f"scrap{i}" for i in range(6)]
 
 

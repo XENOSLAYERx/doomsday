@@ -16,7 +16,8 @@
     "card": "geometry.doom.p_card",
     "fireball": "geometry.doom.p_fireball",
     "debris": "geometry.doom.p_debris",
-    "plasma": "geometry.doom.p_plasma"
+    "plasma": "geometry.doom.p_plasma",
+    "ring": "geometry.doom.p_ring"
    },
    "animations": {
     "aim": "animation.doom.fx.aim",

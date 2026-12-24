@@ -6,6 +6,7 @@ const DEFAULTS = {
   realm: { sovereign: undefined, sovereignName: "", lockUntil: 0, allegiance: 0, invasions: "occasional", wins: 0, losses: 0, heroes: {} },
   trio: { out: false, order: "follow", anchor: undefined, dim: undefined, down: {} },
   sentinels: { order: "follow", anchor: undefined, dim: undefined },
+  cosmos: { hour: "natural", haze: "none", gravity: "natural", beasts: "natural", held: 0, merged: 0 },
   keep: { built: false, building: undefined, origin: undefined, dim: "minecraft:overworld", breached: {}, version: 1 },
 };
 const cache = {};

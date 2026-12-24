@@ -6,7 +6,7 @@ from paint import rgb, mix
 from pixel import *
 import heroes as H
 
-PROJ = ["missile", "mjolnir", "shield", "card", "fireball", "debris", "plasma"]
+PROJ = ["missile", "mjolnir", "shield", "card", "fireball", "debris", "plasma", "ring"]
 
 
 def guard():
@@ -38,6 +38,8 @@ def projectiles():
     b, T = R("fireball"), dict(tag="fireball"); B(b, (-2, 2, -3), (4, 4, 4), "w", p, **T); B(b, (-3, 1, -2), (6, 6, 5), "O", p, **T); B(b, (-2, 2, 3), (4, 4, 4), "o", p, **T); B(b, (-1, 3, 7), (2, 2, 3), "o", p, **T)
     b, T = R("debris"), dict(tag="debris"); B(b, (-3, 1, -3), (6, 6, 6), "i", p, rot=(20, 30, 10), **T); B(b, (-5, 3, -1), (10, 2, 2), "g", p, rot=(0, 25, 38), **T); B(b, (-1, -1, 1), (2, 9, 2), "j", p, rot=(28, 0, 14), **T)
     b, T = R("plasma"), dict(tag="plasma"); B(b, (-3, 1, -4), (6, 6, 8), "w", p, **T); B(b, (-4, 0, -3), (8, 8, 6), "O", p, **T); B(b, (-3, 1, 3), (6, 6, 4), "o", p, **T)
+    b, T = R("ring"), dict(tag="ring")
+    for o, s, c in (((-4, 3.5, -4), (8, 1, 1), "a"), ((-4, 3.5, 3), (8, 1, 1), "a"), ((-4, 3.5, -3), (1, 1, 6), "a"), ((3, 3.5, -3), (1, 1, 6), "a"), ((-5, 3.6, -1), (1, .8, 2), "r"), ((4, 3.6, -1), (1, .8, 2), "r")): B(b, o, s, c, p, **T)
     b = R("shield"); H.shield(m, None, (0, 4, 0), "shield", tag="shield", flat=True)
     m.bake(); m.save("models/entity/projectiles.geo.json", "textures/entity/projectiles.png", [(f"geometry.doom.p_{t}", t) for t in PROJ])
 

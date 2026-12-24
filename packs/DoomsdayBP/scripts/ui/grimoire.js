@@ -1,7 +1,9 @@
 import { anim } from "../core/fx.js";
 import { FormCancelationReason, ActionFormData, MessageFormData, ModalFormData } from "@minecraft/server-ui";
 import { system } from "@minecraft/server";
-import { QUALITY_ORDER, SENTINEL } from "../config.js";
+import { FORM, QUALITY_ORDER, SENTINEL } from "../config.js";
+import { form, formOf } from "../doom/forms.js";
+import { wear } from "../doom/formpowers.js";
 import { get, patch, pref, setPref } from "../core/store.js";
 import { hp, report, say } from "../core/util.js";
 import { pages, pressed } from "../core/debug.js";
@@ -16,6 +18,7 @@ import { activeOurs, alignAll, raise, sentinels } from "../units/sentinel.js";
 import { ENCOUNTERS, battle, cancel, start } from "../heroes/director.js";
 import { ROSTER } from "../heroes/hero.js";
 import { abandon, found, garrison, goThrone, keep } from "../world/latveria.js";
+import { LAWS, abandonSky, begin, canReshape, convergence, decree, setReshape } from "../world/convergence.js";
 import { CODEX } from "./codex.js";
 
 /** Menus are lists of big buttons: one thumb, no scrolling on the pages used in a fight. */
@@ -42,7 +45,7 @@ export function openGrimoire(p, target = aim(p, 48, 0.94).target) {
   return menu(p, "Grimoire of Doom", body, [
     ["The Haazareth", () => trioMenu(p, target), icon("ward")],
     ["Sentinels", () => sentinelMenu(p, target), icon("raise")],
-    [b ? "§cWar Council" : "War Council", () => warMenu(p), icon("emerald_ray")],
+    [b ? "§cWar Council" : convergence() ? "§5War Council" : "War Council", () => warMenu(p), icon("emerald_ray")],
     ["Latveria", () => keepMenu(p), icon("mantle")],
     [st(p).flying ? "Land" : "Take flight", () => toggleFlight(p), icon("rune_step")],
     ["Codex", () => codex(p), icon("grimoire")],
@@ -80,10 +83,13 @@ function call(p, variant) {
 function warMenu(p) {
   const b = battle(), mode = get("realm").invasions;
   if (b) return menu(p, "War Council", `§c${b.def.name}\n§7Returns left: §f${b.lives}\n§7Heroes standing: §f${b.team.filter((h) => h.e.isValid && !h.falling).map((h) => h.cfg.name).join(", ") || "none"}`, [["Call off the battle", () => cancel(p)], back(p)]);
+  if (convergence()) return skyMenu(p);
   const fallen = Object.entries(get("realm").heroes).map(([k, n]) => `${ROSTER[k]?.name}: ${n}`).join(", ");
   return menu(p, "War Council", `§7Open the gates to a battle now, or let the heroes choose their moment.\n§8Driven off so far: ${fallen || "none"}`, [
     ...Object.entries(ENCOUNTERS).map(([id, e]) => [`${id === "doomsday" ? "§4§l" : ""}${e.name}`, () => confirm(p, e.name, e.blurb, "Let them come", () => start(id, p))]),
     [`Invasions: §f${mode}`, () => { const n = { off: "occasional", occasional: "frequent", frequent: "off" }[mode]; const no = denied(p); if (no) return no; patch("realm", { invasions: n }); return warMenu(p); }],
+    ["§5The Sky", () => skyMenu(p), icon("unmake")],
+    ["§3Armory", () => armory(p), icon("tide_helm")],
     back(p),
   ]);
 }
@@ -99,6 +105,25 @@ function keepMenu(p) {
     back(p),
   ]);
 }
+function armory(p) {
+  return menu(p, "Armory", `§7Worn: §f${form(p).name}\n\n§7Armor of rulers from other worlds. Each changes your colors and two of your powers.`, [
+    ...Object.entries(FORM).filter(([k]) => k !== formOf(p)).map(([k, f]) => [f.name[0].toUpperCase() + f.name.slice(1), () => confirm(p, f.name[0].toUpperCase() + f.name.slice(1), `${f.blurb}\n\n§7${f.gift}`, "Put it on", () => wear(p, k)), icon(k === "sovereign" ? "helm" : k + "_helm")]), back(p)]);
+}
+function skyMenu(p) {
+  const c = get("cosmos"), on = convergence();
+  if (on) return menu(p, "The Sky", `§7Worlds: §f${Math.round(on.k * 100)}%§7 of the way here\n§7Anchors: §f${on.done}/${on.anchors.length}`, [["Turn the worlds aside", () => abandonSky(p)], back(p)]);
+  return menu(p, "The Sky", `§7Other worlds can be called close enough to touch. Nothing you have built is harmed.\n§7Turned away: §f${c.held}§7   Joined: §f${c.merged}`, [
+    ["Hold the sky", () => confirm(p, "Hold the sky", "Worlds will fall toward this one. Charge three anchors before they arrive.", "Begin", () => begin(p, "hold"))],
+    ["Let the worlds meet", () => confirm(p, "Let the worlds meet", "Break the three anchors that keep the worlds apart. When they meet, you decide what the world becomes.", "Begin", () => begin(p, "merge"))],
+    canReshape() && ["Rewrite the laws", () => lawMenu(p)], back(p)]);
+}
+function lawMenu(p) {
+  const c = get("cosmos"), own = (f) => () => { const no = denied(p); return no ?? f(); };
+  return menu(p, "Laws of the World", Object.entries(LAWS).map(([k, l]) => `§7${l.name}: §f${l.pick[c[k]]}`).join("\n"), [
+    ...Object.entries(LAWS).map(([k, l]) => [l.name, () => menu(p, l.name, `§7Now: §f${l.pick[c[k]]}`, [...Object.entries(l.pick).map(([v, t]) => [t, own(() => { const no = decree(k, v); if (no) return no; system.runTimeout(() => void lawMenu(p), 12); return undefined; })]), ["§8Back", () => lawMenu(p)]])]),
+    ["Put everything back", own(() => { for (const k of Object.keys(LAWS)) if (get("cosmos")[k] !== Object.keys(LAWS[k].pick)[0]) decree(k, Object.keys(LAWS[k].pick)[0]); return undefined; })], back(p)]);
+}
+setReshape((p) => void lawMenu(p));
 function codex(p) { return menu(p, "Codex", "§7What is from the film, what is from the comics, and what this add-on made up.", [...CODEX.map((c) => [c.title, () => menu(p, c.title, c.text, [["§8Back", () => codex(p)]])]), back(p)]); }
 async function settings(p) {
   const q = ["auto", ...QUALITY_ORDER], cur = String(pref(p, "quality", "auto")), s = status();

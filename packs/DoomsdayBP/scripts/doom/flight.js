@@ -1,5 +1,6 @@
 import { ButtonState, InputButton, system, world } from "@minecraft/server";
-import { COL, DOOM } from "../config.js";
+import { form } from "./forms.js";
+import { DOOM } from "../config.js";
 import { V, alive, benign, now, report } from "../core/util.js";
 import { anim, burst, slam, sound } from "../core/fx.js";
 import { note, st } from "./state.js";
@@ -55,7 +56,7 @@ function steerFlight(p, s) {
   const want = { x: fwd.x + side.x, y, z: fwd.z + side.z }, v = p.getVelocity(), hover = Math.sin(now() * 0.12) * 0.012;
   p.applyImpulse({ x: (want.x - v.x) * 0.22, y: (want.y + hover - v.y) * 0.3 + 0.078, z: (want.z - v.z) * 0.22 });
   if (now() % 38 === 0 || !s.pose) { anim(p, "player.fly", 0.2); s.pose = 1; }
-  if (now() % 2 === 0) for (const k of [-0.18, 0.18]) burst(p.dimension, "trail", V.mad(V.up(p.location, 0.05), r, k), { color: COL.doom, count: 1, size: 0.8 });
+  if (now() % 2 === 0) for (const k of [-0.18, 0.18]) burst(p.dimension, "trail", V.mad(V.up(p.location, 0.05), r, k), { color: form(p).col, count: 1, size: 0.8 });
   if (now() % 32 === 0) sound(p.dimension, "doom.doom.fly_loop", p.location, 0.35, 0.95 + 0.15 * boost);
 }
 function land(p, s) {
@@ -63,6 +64,6 @@ function land(p, s) {
   s.dive = 0;
   if (drop < 3 || now() - s.diveAt > 200) return;
   anim(p, "player.land");
-  slam(p.dimension, p.location, COL.doom, Math.min(5, 1.5 + drop * 0.12));
+  slam(p.dimension, p.location, form(p).col, Math.min(5, 1.5 + drop * 0.12));
   sound(p.dimension, "doom.doom.land", p.location, 1);
 }

@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:anchor",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/anchor"
+   },
+   "geometry": {
+    "default": "geometry.doom.anchor"
+   },
+   "animations": {
+    "stand": "animation.doom.anchor.stand"
+   },
+   "scripts": {
+    "animate": [
+     "stand"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.basic"
+   ]
+  }
+ }
+}

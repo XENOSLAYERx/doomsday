@@ -6,7 +6,9 @@ import * as units from "./units.js";
 import * as heroes from "./heroes.js";
 import * as battles from "./battles.js";
 import * as keep from "./keep.js";
-const S = { ...doom, ...units, ...heroes, ...battles, ...keep };
+import * as sky from "./sky.js";
+import * as forms from "./forms.js";
+const S = { ...doom, ...units, ...heroes, ...battles, ...keep, ...sky, ...forms };
 world.afterEvents.worldLoad.subscribe(async () => {
   await system.waitTicks(40);
   try { world.gameRules.doMobSpawning = false; world.gameRules.showDeathMessages = false; world.gameRules.sendCommandFeedback = false; world.gameRules.doDayLightCycle = false; world.gameRules.commandBlockOutput = false; } catch (e) { log("rules", e.message); }

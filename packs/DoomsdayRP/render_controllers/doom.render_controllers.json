@@ -178,6 +178,36 @@
    },
    "ignore_lighting": true
   },
+  "controller.render.doom.world": {
+   "geometry": "Array.kinds[q.property('doom:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skins[q.property('doom:kind')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.skins": [
+      "Texture.verdant",
+      "Texture.cinder",
+      "Texture.glass",
+      "Texture.hollow"
+     ]
+    },
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.verdant",
+      "Geometry.cinder",
+      "Geometry.glass",
+      "Geometry.hollow"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  },
   "controller.render.doom.projectile": {
    "geometry": "Array.kinds[q.property('doom:kind')]",
    "materials": [
@@ -197,7 +227,8 @@
       "Geometry.card",
       "Geometry.fireball",
       "Geometry.debris",
-      "Geometry.plasma"
+      "Geometry.plasma",
+      "Geometry.ring"
      ]
     }
    }

@@ -16,7 +16,7 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
   b.p[+m[1]] = m[3];
   if (b.p.filter((x) => x !== undefined).length === b.n) { b.v = JSON.parse(b.p.join("")); }
 });
-export async function ask(topic) { delete boxes[topic]; system.sendScriptEvent("doom:debug", topic); await until(() => boxes[topic]?.v !== undefined, 20, 1); return boxes[topic]?.v; }
+export async function ask(msg) { const topic = msg.split(" ")[0]; delete boxes[topic]; system.sendScriptEvent("doom:debug", msg); await until(() => boxes[topic]?.v !== undefined, 20, 1); return boxes[topic]?.v; }
 export const set = (k, v) => system.sendScriptEvent("doom:debug", `set ${k} ${v}`);
 export const near = (type, loc, r = 80) => dim().getEntities({ type, location: loc, maxDistance: r });
 export const count = (type) => dim().getEntities({ type }).length;

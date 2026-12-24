@@ -14,4 +14,5 @@ async function duel(ids) {
 }
 export const heroes_a = () => duel(["steve_rogers", "thor", "cyclops", "magneto"]);
 export const heroes_b = () => duel(["reed_richards", "sue_storm", "johnny_storm"]);
+export const heroes_d = () => duel(["quellan", "brasswick", "saffra_wren"]);
 export const heroes_c = () => duel(["ben_grimm", "gambit", "shuri"]);

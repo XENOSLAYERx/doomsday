@@ -194,14 +194,17 @@ fly("magneto", 26, "RA 8 0 34; LA 8 0 -34; RL 6 0 3; LL 22 0 -3; RF -26; LF -26;
 fly("johnny", 64, "RA 26 0 18; LA 26 0 -18; RL 10 0 3; LL 18 0 -3; RF -10; LF -10; RS 10; LS 22")
 fly("thor", 48, "RA -20 0 20; LA 14 0 -18; RL 8 0 2; LL 22 0 -2; RF -30; LF -20; RS 8; LS 30")
 fly("sue", 30, "RA 6 0 24; LA 6 0 -24; RL 6 0 2; LL 16 0 -2; RF -30; LF -30; RS 8; LS 22")
+fly("saffra", 52, "RA 4 0 62; LA 4 0 -62; RL 12 0 3; LL 24 0 -3; RF -16; LF -16; RS 14; LS 36")
 B = dict(BD=(0, 1.6, 90, 0), RA=(0, 3, 90, 20), LA=(0, 3, 90, 60), WP=(1, .3, 90, 0)); C = dict(BD=(0, 1, 70, 0), RA=((0, 2, 70, 0), (2, 1, 50, 0)), LA=((0, 2, 70, 90), (2, 1, 50, 90)), HD=(1, 7, 19, 0))
 CALM = dict(steve_rogers="RA -4 0 5; RF -14; LA -8 0 -10; LF -40; RL 0 0 4; LL 0 0 -4", thor="RA 6 0 8; RF -10; LA -30 24 -6; LF -84; RL -4 0 5; LL 6 0 -5", cyclops="RA -44 -34; RF -72 -10; LA -40 34; LF -78 10; RL 0 0 4; LL 0 0 -4", magneto="RA -10 0 10; RF -34; LA 10 0 -10; LF -20; RL 0 0 2; LL 4 0 -2",
             reed_richards="RA -62 -30; RF -84; LA -38 34; LF -70; RL -2 0 3; LL 4 0 -3; HD 6", sue_storm="RA 16 0 34; RF -72 -40; LA 16 0 -34; LF -72 40; RL -4 0 4; LL 4 0 -3", johnny_storm="RA -6 0 10; RF -20; LA -6 0 -10; LF -20; RL 0 0 4; LL 0 0 -4", ben_grimm="RA -46 -30; RF -66; LA -42 30; LF -70; RL 0 0 6; LL 0 0 -6",
-            gambit="RA -34 0 16; RF -24; LA -30; LF -74; RL 6 0 6; LL -8 0 -3; BD -2 0 4", shuri="RA 22 0 14; RF -20; LA 22 0 -14; LF -20; RL 0 0 3; LL 0 0 -3")
+            gambit="RA -34 0 16; RF -24; LA -30; LF -74; RL 6 0 6; LL -8 0 -3; BD -2 0 4", shuri="RA 22 0 14; RF -20; LA 22 0 -14; LF -20; RL 0 0 3; LL 0 0 -3",
+            quellan="RA 0 0 9; RF -8; LA 0 0 -9; LF -8; RL 0 0 3; LL 0 0 -3; HD 4", brasswick="RA -38 0 10; RF -30; LA -14 0 -12; LF -40; RL 0 0 4; LL 0 0 -4", saffra_wren="RA 10 0 26; RF -70; LA 10 0 -26; LF -70; RL -6 0 6; LL 8 0 -3")
 FIGHT = dict(steve_rogers="BD 10 20; HD -6 -20; LA -72 30; LF -34; RA 16 0 28; RF -58; RL 18 0 5; RS 18; LL -28 0 -4; LS 24; WP 0 -1 0", thor="BD 8 -14; HD -6 14; RA 10 0 30; RF -30; LA -56 10; LF -66; RL 18 0 6; RS 20; LL -26 0 -4; LS 22; WP 0 -1 0", cyclops="BD 4 -12; HD 0 12; RA -14 0 14; RF -44; LA 6 0 -14; LF -36; RL 14 0 4; RS 12; LL -16 0 -4; LS 14",
              magneto="BD 0 -10; HD 0 10; RA -70 0 14; RF -20; LA -10 0 -24; LF -50; RL 10 0 3; LL -10 0 -3", reed_richards="BD 6 -10; HD -4 10; RA -46 0 16; RF -40; LA -66 0 -8; LF -30; RL 14 0 5; RS 14; LL -20 0 -4; LS 18", sue_storm="BD 4 -8; HD -2 8; RA -60 10 20; RF -50; LA -70 -10 -14; LF -40; RL 12 0 4; RS 10; LL -14 0 -3; LS 12",
              johnny_storm="BD 6 -10; HD -4 10; RA -40 0 24; RF -70; LA -56 0 -14; LF -60; RL 14 0 4; LL -18 0 -4; LS 18", ben_grimm="BD 14 -10; HD -10 10; RA -44 0 26; RF -74; LA -56 0 -22; LF -70; RL 14 0 8; RS 14; LL -20 0 -8; LS 18; WP 0 -.6 0", gambit="BD 6 16; HD -4 -16; RA -56 0 40; RF -20; LA -40 0 -10; LF -84; RL 18 0 6; RS 18; LL -24 0 -3; LS 22; WP 0 -.8 0",
-             shuri="BD 32 -12; HD -28 12; RA -34 0 44; RF -84; LA -40 0 -40; LF -84; RL 34 0 8; RS 44; LL -54 0 -6; LS 58; WP 0 -3 0")
+             shuri="BD 32 -12; HD -28 12; RA -34 0 44; RF -84; LA -40 0 -40; LF -84; RL 34 0 8; RS 44; LL -54 0 -6; LS 58; WP 0 -3 0",
+             quellan="BD 8 0; HD -8; RA -20 0 34; RF -40; LA -20 0 -34; LF -40; RL 14 0 8; RS 16; LL -18 0 -8; LS 18; WP 0 -.6 0", brasswick="BD 6 22; HD -4 -22; LA -78 24; LF -30; RA -30 0 26; RF -40; RL 16 0 5; RS 16; LL -22 0 -4; LS 20; WP 0 -.8 0", saffra_wren="BD 14 -14; HD -10 14; RA -50 0 50; RF -50; LA -60 0 -36; LF -60; RL 20 0 5; RS 24; LL -30 0 -4; LS 34; WP 0 -1.2 0")
 for k in CALM: loop(f"{H}.calm_{k}", CALM[k], **C); loop(f"{H}.fight_{k}", FIGHT[k], **B)
 
 h = lambda n, *a, **k: act(H, n, *a, **k)
@@ -249,7 +252,10 @@ SIG = dict(steve_rogers=[(0, ""), (8, "BD 10 24; LA -80 40; LF -40; RA 30 0 30")
            johnny_storm=[(0, ""), (8, "BD 18; RA -30 0 -10; LA -30 0 10; RF -80; LF -80; HD 16"), (13, "BD -18; HD -26; RA 10 0 80; LA 10 0 -80; UP 0 5 0; RL 10; LL 20; LS 30", "!"), (34, "~ UP 0 7 0"), (46, "")],
            ben_grimm=[(0, ""), (8, "RA -60 -50; RF -70; LA -76 34; LF -50; BD 10"), (11, "~ RA -66 -10 20; RF -84"), (14, "~ RA -62 -52; RF -66", "!"), (20, "~ RA -66 -10 20; RF -84"), (23, "~ RA -62 -52; RF -66", "!"), (34, "~ HD -8; BD 6"), (46, "")],
            gambit=[(0, ""), (8, "RA -90 0 40; RF -20; LA -60; LF -90; HD 6"), (12, "~ RH 0 0 180", "!"), (16, "~ RH 0 0 360", "!"), (22, "RA -30 0 24; LA -84 0 -10; LF -30; HD -4 -8; BD -4 -8; RL 6 0 6"), (36, "~ LA -88 0 -14"), (48, "")],
-           shuri=[(0, ""), (8, "RA -60 0 40; RF -60; LA -60 0 -40; LF -60; BD 8"), (13, "RA -74 -44; RF -50; LA -74 44; LF -50; HD -6; BD -4", "!"), (36, "~ HD -8"), (46, "")])
+           shuri=[(0, ""), (8, "RA -60 0 40; RF -60; LA -60 0 -40; LF -60; BD 8"), (13, "RA -74 -44; RF -50; LA -74 44; LF -50; HD -6; BD -4", "!"), (36, "~ HD -8"), (46, "")],
+           quellan=[(0, ""), (12, "HD 24; BD 10; RA -30 -30; RF -90; LA -30 30; LF -90"), (22, "HD -10; BD -8; RA -10 0 50; LA -10 0 -50; UP 0 3 0", "!"), (38, "~ UP 0 4 0"), (48, "")],
+           brasswick=[(0, ""), (9, "RA -150 0 16; RF -10; HD -14; LA 10 0 -24"), (20, "~ RT 0 40"), (32, "~ RT 0 -40"), (48, "")],
+           saffra_wren=[(0, ""), (8, "BD 24; RA 20 0 40; LA 20 0 -40; UP 0 -2 0; LL -40; LS 50; RL 10; RS 40"), (13, "RT 0 180; UP 0 9 0; RA -20 0 88; LA -20 0 -88", "!"), (20, "RT 0 360; UP 0 0 0; RA -84 0 12; LA 20 0 -30", "!"), (34, "RT 0 360; RA -88 0 14; LA 20 0 -30"), (48, "RT 0 360")])
 for k, v in SIG.items(): h("sig_" + k, v, as_="sig")
 ACTS[H]["sig"] = (ACTS[H]["sig"][0], 48)
 
@@ -260,6 +266,9 @@ for k, segs in dict(thor="abc", magneto="abc", reed_richards="a", gambit="ab").i
             tail["tail_" + s] = dict(r=[f"math.clamp({sg} * math.cos({hp}), -.4, 1) * 34 * v.run + 8 * v.air", 0, f"{2 * sg} + math.sin(q.life_time * 50) * 1.5"])
             if k == "gambit": tail["tail2_" + s] = dict(r=[f"14 * v.run + math.sin(q.life_time * 60 - 40) * 3", 0, 0])
     live(f"{H}.cloth_{k}", **{f"cape_{c}": dict(r=[f"{(5, 3, 2)[i]} + {(34, 14, 10)[i]} * math.max(v.run, v.air * {fs}) + math.clamp(-q.vertical_speed * 3, -8, 50) * {(.6, .25, .15)[i]} + math.sin(q.life_time * 60 - {i * 55}) * ({2 + i} + {5 + 2 * i} * v.run)", 0, 0]) for i, c in enumerate(segs)}, **tail)
+live(H + ".panes", **{f"pane{i}": dict(p=[f"{(-1, 1)[i % 2]} * (1 - q.health / q.max_health) * {5 + i} + math.sin(q.life_time * {60 + i * 9}) * (.3 + (1 - q.health / q.max_health))", f"(1 - q.health / q.max_health) * {4 + i % 3 * 2} + math.cos(q.life_time * {50 + i * 7}) * .5", f"(1 - q.health / q.max_health) * {(2, 2, 3, 3, 5, 5)[i]}"], r=[f"math.sin(q.life_time * {70 + i * 11}) * (3 + 16 * (1 - q.health / q.max_health))", 0, f"v.glow * {(20, -20)[i % 2]}"]) for i in range(6)})
+live(H + ".kite", kite_r=dict(r=[0, f"-12 - 34 * (1 - v.air) + math.sin(q.life_time * 300) * 6 * v.air", "-14 * v.air"], s="1 + v.air * .5"), kite_l=dict(r=[0, f"12 + 34 * (1 - v.air) - math.sin(q.life_time * 300) * 6 * v.air", "14 * v.air"], s="1 + v.air * .5"), cape_a=dict(r=[f"8 + 60 * math.max(v.run, v.air * {fs}) + math.sin(q.life_time * 200) * 6", 0, 0]), cape_b=dict(r=["6 + math.sin(q.life_time * 200 - 60) * 12", 0, 0]))
+live(H + ".coat", cape_a=dict(r=[f"6 * v.run + math.sin(q.life_time * 50) * 1.2", 0, 0]), lantern=dict(r=["math.sin(q.life_time * 80) * 2", 0, 0]))
 live(H + ".scrap", **{f"scrap{i}": dict(r=[0, f"q.life_time * {90 + i * 11}", 0], p=[0, f"math.sin(q.life_time * {100 + i * 13}) * 2", 0], s="v.glow") for i in range(6)})
 live(H + ".odin", odinforce=dict(r=[0, "q.life_time * 140", 0], s="v.glow * (1 + math.sin(q.life_time * 400) * .1)"))
 live(H + ".flames", **{f"flame{i}": dict(r=[f"math.sin(q.life_time * {500 + i * 60}) * 9", 0, f"math.cos(q.life_time * {430 + i * 70}) * 8"], s=[1, f"1 + math.sin(q.life_time * {620 + i * 90}) * .25 + .8 * v.glow", 1]) for i in range(6)})

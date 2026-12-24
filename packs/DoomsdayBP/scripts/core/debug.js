@@ -9,6 +9,8 @@ import { st } from "../doom/state.js";
 import { isDoom } from "../doom/suit.js";
 import { toggleFlight } from "../doom/flight.js";
 import { battle } from "../heroes/director.js";
+import { convergence } from "../world/convergence.js";
+import { CONVERGE } from "../config.js";
 
 const counts = {};
 /** Queued menu answers (button index, or "x" to close). Lets tests/ walk every page on a server, where no one can tap. */
@@ -35,6 +37,7 @@ export function startDebug() {
     else if (topic === "press") { presses.push(...ev.message.split(" ").slice(1)); return; }
     else if (topic === "pages") { out = pages.splice(0); presses.length = 0; }
     else if (topic === "units") out = [...brains.values()].filter((b) => b.e.isValid).map((b) => `${b.e.typeId.slice(5)}:${b.side[0]}${b.falling ? "!" : ""}${b.target ? ">" + b.target.typeId.split(":")[1].slice(0, 12) : ""}`);
+    else if (topic === "sky") { const c = convergence(); out = { on: !!c, k: c && r1(c.k * 100), done: c?.done, anchors: c?.anchors.length, ending: c?.ending, laws: get("cosmos") }; if (key in CONVERGE) CONVERGE[key] = Number(value); }
     else if (topic === "errors") out = failures().map(([m, n]) => `${n}x ${m.slice(0, 300)}`);
     else if (topic === "set") { for (const p of players()) if (isDoom(p) && (key === "power" || key === "dominion")) st(p)[key] = Number(value); else if (isDoom(p) && key === "fly") toggleFlight(p, value === "1"); return; }
     else return;

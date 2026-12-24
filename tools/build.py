@@ -38,6 +38,6 @@ def pack():
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
     if "--pack-only" not in sys.argv:
-        gen(["doom", "witches", "sentinel", "heroes", "vehicles", "misc", "anims", "latveria"])
+        gen(["doom", "witches", "sentinel", "heroes", "vehicles", "worlds", "forms", "misc", "anims", "latveria"])
         gen(["client", "behavior"] + ([] if "--no-audio" in sys.argv else ["sound"]))
     pack()

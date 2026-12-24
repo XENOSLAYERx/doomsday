@@ -1,6 +1,6 @@
 import { world } from "@minecraft/server";
 import { ask, become, check, cmd, count, dim, dist, hp, log, player, report, set, tough, until, wait } from "./lib.js";
-const HERO = ["steve_rogers", "thor", "cyclops", "magneto", "reed_richards", "sue_storm", "johnny_storm", "ben_grimm", "gambit", "shuri"];
+const HERO = ["steve_rogers", "thor", "cyclops", "magneto", "reed_richards", "sue_storm", "johnny_storm", "ben_grimm", "gambit", "shuri", "quellan", "brasswick", "saffra_wren"];
 const hero = (n) => dim().getEntities({ type: "doom:" + n })[0];
 const team = () => HERO.map(hero).filter(Boolean);
 const state = () => ask("state");
@@ -42,6 +42,20 @@ export async function combos() {
     p.teleport(o); const l = [a, b].map((n, i) => dim().spawnEntity("doom:" + n, { x: o.x + i * 3 - 1.5, y: o.y, z: o.z + 13 })); const seen = await until(async () => (await ask("moves"))?.[mv], 340, 10); check(mv + " happens in a fight", !!seen); await wait(40); for (const e of l) if (e.isValid) e.remove(); await wait(10);
   }
   await report();
+}
+/** The two team attacks of the original heroes. */
+export async function combos_b() {
+  const p = await player("Victor", 0, 0), o = { ...p.location }; await become(p); tough(p); p.addEffect("resistance", 99999, { amplifier: 4, showParticles: false });
+  for (const [a, b, mv] of [["quellan", "brasswick", "quellan.harbour_light"], ["saffra_wren", "brasswick", "saffra_wren.lantern_kite"]]) {
+    p.teleport(o); const l = [a, b].map((n, i) => dim().spawnEntity("doom:" + n, { x: o.x + i * 3 - 1.5, y: o.y, z: o.z + 13 })); const seen = await until(async () => (await ask("moves"))?.[mv], 500, 10); check(mv + " happens in a fight", !!seen); await wait(40); for (const e of l) if (e.isValid) e.remove(); await wait(10);
+  }
+  await report();
+}
+export async function battle_keepers() {
+  await begin("keepers"); await landed(); check("the keeper and the courier come first", !!hero("brasswick") && !!hero("saffra_wren") && !hero("quellan"), team().map((e) => e.typeId));
+  await wait(120); await grind("brasswick"); await grind("saffra_wren"); await landed("quellan"); check("Quellan answers", !!hero("quellan"));
+  await wait(60); const ph = await grind("quellan", 0.25, 0.1); check("Quellan opens in three phases", ph === 3, ph); const seen = await until(async () => (await ask("moves"))?.["quellan.the_breaking"], 400, 10); check("in his last phase he lets go", !!seen, await ask("moves"));
+  await grind("quellan"); await until(() => !team().length, 240); await wait(90); check("victory", (await state()).wins === 1); await report();
 }
 export async function battle_scouts() {
   const p = await begin("scouts"); await landed(); check("two infiltrators arrive", team().length === 2, team().map((e) => e.typeId));

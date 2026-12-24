@@ -1,0 +1,106 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "doom:anchor",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "doom:charge": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "doom:charged": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "doom:mood": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "doomsday",
+     "anchor"
+    ]
+   },
+   "minecraft:health": {
+    "value": 260,
+    "max": 260
+   },
+   "minecraft:collision_box": {
+    "width": 2.4,
+    "height": 3.6
+   },
+   "minecraft:physics": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:persistent": {},
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_water": true,
+    "breathes_lava": true
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:movement.basic": {},
+   "minecraft:movement": {
+    "value": 0.25
+   },
+   "minecraft:jump.static": {},
+   "minecraft:follow_range": {
+    "value": 48,
+    "max": 64
+   },
+   "minecraft:nameable": {
+    "allow_name_tag_renaming": false,
+    "always_show": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "contact",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fly_into_wall",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:fire_immune": {}
+  }
+ }
+}

@@ -3,6 +3,7 @@ export const VOICE = {
   doom: { name: "§a§lDoom", pitch: 1, snd: "doom.doom.voice" },
   steve_rogers: { name: "§9§lSteve Rogers", pitch: 1 }, thor: { name: "§b§lThor", pitch: 0.84 }, cyclops: { name: "§c§lCyclops", pitch: 1.04 }, magneto: { name: "§5§lMagneto", pitch: 0.8 },
   reed_richards: { name: "§3§lReed Richards", pitch: 1.02 }, sue_storm: { name: "§b§lSue Storm", pitch: 1.62 }, johnny_storm: { name: "§6§lJohnny Storm", pitch: 1.18 }, ben_grimm: { name: "§6§lBen Grimm", pitch: 0.64 },
+  quellan: { name: "§b§lQuellan", pitch: 0.72 }, brasswick: { name: "§6§lBrasswick", pitch: 0.58 }, saffra_wren: { name: "§e§lSaffra Wren", pitch: 1.5 },
   gambit: { name: "§d§lGambit", pitch: 0.94 }, shuri: { name: "§5§lShuri", pitch: 1.56 },
 };
 /** Arrival exchanges. Each entry is one variant: [speaker, line, gesture]. "doom" is spoken by the player's Doom. */
@@ -27,6 +28,14 @@ export const TALK = {
     [["ben_grimm", "Hey, tin face! You an' me!", "defy"], ["doom", "I break stones, Grimm.", "speak"], ["sue_storm", "Not this one.", "talk"]],
     [["sue_storm", "You don't touch my family.", "defy"], ["doom", "Then stop putting them in my way.", "speak"], ["ben_grimm", "Aw, now I'm mad.", "talk"]],
   ],
+  keepers: [
+    [["saffra_wren", "Letter for the man in the castle. It says stop.", "talk"], ["doom", "I do not take post from children.", "speak"], ["brasswick", "Then take it from me.", "defy"]],
+    [["brasswick", "I keep a light for the lost. You make too many of them.", "talk"], ["doom", "Then you will not want for work.", "speak"], ["saffra_wren", "He's worse than you said, Brass.", "point"]],
+  ],
+  quellan: [
+    [["quellan", "I am calm. Please help me stay calm.", "talk"], ["doom", "I would rather see what is underneath.", "speak"], ["quellan", "No. You would not.", "defy"]],
+    [["quellan", "Every crack in me is someone I could not save.", "talk"], ["doom", "Then you are nearly dust.", "speak"]],
+  ],
   doomsday: [
     [["steve_rogers", "It ends here, Doom. Stand down.", "talk"], ["doom", "Doom does not stand down. Doom stands above.", "speak"], ["steve_rogers", "Then we do this together.", "defy"]],
     [["steve_rogers", "Last chance to walk away.", "talk"], ["doom", "Walk where? It is all mine.", "speak"], ["cyclops", "Told you he'd say that.", "talk"]],
@@ -48,6 +57,9 @@ export const BARK = {
   sue_storm: { hit: ["Stay back!", "That's enough."], low: ["I'm fine. Keep going!"], ally: ["No! Get behind me!"], go: ["Boxing him in!", "Breathe this."] },
   johnny_storm: { hit: ["Burn, baby!", "Too slow, metal man!"], low: ["Okay. Ow."], ally: ["Hey! That's my friend!"], go: ["Coming in hot!", "Going nova!"] },
   ben_grimm: { hit: ["Clobberin' time!", "Felt that one?"], low: ["I've had worse Mondays."], ally: ["You're gonna pay for that!"], go: ["Heads up!", "Incoming!"] },
+  quellan: { hit: ["Forgive me.", "Stay down. Please."], low: ["I can hear it breaking."], ally: ["Not again. Not again!"], go: ["Stand clear of me!", "It wants out."] },
+  brasswick: { hit: ["Mind the rocks.", "That's the storm glass, son."], low: ["Lamp's guttering. Not out."], ally: ["Man overboard!"], go: ["All hands!", "Look at the light!"] },
+  saffra_wren: { hit: ["Special delivery!", "Return to sender!"], low: ["Torn, not grounded."], ally: ["I'm coming, hold on!"], go: ["Wind's up!", "Catch this!"] },
   gambit: { hit: ["Pick a card.", "House always wins."], low: ["Bad hand, that's all."], ally: ["That one's comin' back to you."], go: ["All in!", "Watch the ace."] },
   shuri: { hit: ["Too heavy, too slow.", "Again."], low: ["The suit has taken worse."], ally: ["Fall back, I have him!"], go: ["My turn.", "Give me a lift!"] },
   doom: { parry: ["You dare?", "Pathetic."], unmake: ["Your power ends where I say.", "Be ordinary."], incursion: ["Witness the end of your world."], down: ["One less.", "Kneel.", "Doom remains."], storm: ["The sky obeys Doom!"], grip: ["Look at me.", "Silence."] },

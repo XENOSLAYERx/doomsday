@@ -1,12 +1,12 @@
 import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, system, world } from "@minecraft/server";
-import { ABILITY, DOOM } from "./config.js";
+import { ABILITY, DOOM, FORM } from "./config.js";
 import { after, alive, failures, now, players, report, say } from "./core/util.js";
 import { startDebug } from "./core/debug.js";
 import { sweepOrphans } from "./core/fx.js";
 import { startProjectiles } from "./core/projectiles.js";
 import { forget, setQuality, startGovernor, status } from "./core/quality.js";
 import { startCombat } from "./core/combat.js";
-import { cast, incursion, known, startAbilities } from "./doom/abilities.js";
+import { setImmune, cast, incursion, known, startAbilities } from "./doom/abilities.js";
 import { startFlight } from "./doom/flight.js";
 import { forgetState, note, saveDominion, st } from "./doom/state.js";
 import { doff, don, dooms, isDoom, startSuit } from "./doom/suit.js";
@@ -17,13 +17,16 @@ import { alignAll, raise, startSentinels } from "./units/sentinel.js";
 import { ENCOUNTERS, cancel, start, startDirector } from "./heroes/director.js";
 import { startHeroes } from "./heroes/hero.js";
 import { crippled, found, startLatveria } from "./world/latveria.js";
+import { abandonSky, begin, startConvergence } from "./world/convergence.js";
+import { startShardlings } from "./units/shardling.js";
+import { startForms, shrug, wear } from "./doom/formpowers.js";
 import { openGrimoire } from "./ui/grimoire.js";
 import { dropHud, hud, startHud } from "./ui/hud.js";
 import { restoreInput } from "./ui/cinema.js";
 
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
   const E = (n, v) => r.registerEnum("doom:" + n, v);
-  E("order", [...ORDERS, "summon"]); E("allegiance", ["doom", "hostile", "neutral"]); E("invasion", [...Object.keys(ENCOUNTERS), "stop"]); E("variant", ["standard", "damaged", "heavy"]); E("profile", ["auto", "performance", "balanced", "high", "cinematic"]);
+  E("order", [...ORDERS, "summon"]); E("allegiance", ["doom", "hostile", "neutral"]); E("invasion", [...Object.keys(ENCOUNTERS), "stop"]); E("variant", ["standard", "damaged", "heavy"]); E("sky", ["hold", "merge", "stop"]); E("form", Object.keys(FORM)); E("profile", ["auto", "performance", "balanced", "high", "cinematic"]);
   const add = (name, description, param, run) => r.registerCommand({ name: "doom:" + name, description, permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false, ...(param ? { mandatoryParameters: [{ type: CustomCommandParamType.Enum, name: "doom:" + param }] } : {}) }, (o, a) => {
     const p = /** @type {any} */ (o.sourceEntity ?? o.initiator);
     if (p?.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure, message: "Run this as a player." };
@@ -39,15 +42,17 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
   add("raise", "Raise a Sentinel of the chosen model", "variant", need((p, a) => raise(p, ["standard", "damaged", "heavy"].indexOf(a))));
   add("allegiance", "Set Sentinel allegiance", "allegiance", need((p, a) => void alignAll(p, ["doom", "hostile", "neutral"].indexOf(a))));
   add("invasion", "Start or stop a hero invasion", "invasion", need((p, a) => (a === "stop" ? cancel(p) : start(a, p))));
+  add("convergence", "Call other worlds into the sky", "sky", need((p, a) => (a === "stop" ? abandonSky(p) : begin(p, a))));
+  add("form", "Change to another ruler's armor", "form", need((p, a) => wear(p, a)));
   add("latveria", "Found Doomstadt to the north", undefined, need((p) => found(p)));
   add("profile", "Choose a visual profile", "profile", (p, a) => { setQuality(p, a); });
   add("status", "Show add-on diagnostics", undefined, (p) => { const s = status(); say(p, `§7TPS ${s.tps}, load step ${s.penalty}, errors ${failures().length}`); for (const [m, n] of failures().slice(-4)) say(p, `§8${n}x ${m.split("\n")[0]}`); });
 });
 
 world.afterEvents.worldLoad.subscribe(() => {
-  startGovernor(); startTrio(); startSentinels(); startHeroes(); startLatveria(); startUnits();
+  startGovernor(); startTrio(); startSentinels(); startHeroes(); startLatveria(); startShardlings(); startConvergence(); startUnits();
   startCombat(); startProjectiles(); startAbilities(); startSuit(); startFlight(); startDirector();
-  startDebug(); startHud(); after(20, sweepOrphans);
+  startForms(); setImmune(shrug); startDebug(); startHud(); after(20, sweepOrphans);
   for (const p of players()) restoreInput(p);
 
   world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {

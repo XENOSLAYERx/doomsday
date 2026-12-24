@@ -75,6 +75,23 @@ function rush(h, x, o) {
     for (const f of foes(dim, h.e.location, o.r, h.side)) if (!hitSet.has(f.id)) { hitSet.add(f.id); if (hurt(f, o.damage * h.might, h.e, { push: 2.2, lift: 0.5, heavy: true, kind: "rush" })) impact(dim, chest(f), o.color, 1, o.sound); }
   });
 }
+/** A fan of straight lances from one point. Each path is drawn thin first and burns afterwards, so the gaps can be read and used. */
+function lances(h, k, x, o) {
+  const dim = D(h), hues = [HUE.force, HUE.danger, HUE.heliodor, HUE.amethyst, HUE.doom], set = [];
+  h.step(k, o.start, () => {
+    const a = o.from(), d = V.norm(V.sub(alive(x) ? chest(x) : V.mad(a, V.fromYaw(h.e.getRotation().y), 8), a)), s = V.right(V.norm({ x: d.x, y: 0, z: d.z })); h.locked = true;
+    for (let i = 0; i < o.count; i++) { const v = V.norm(V.mad(d, s, (i - (o.count - 1) / 2) * o.spread)), b = V.mad(a, v, reach(dim, a, v, 32)), m = h.hold(beam(dim, HUE.danger, 0.06)); m.aim(a, b); set.push({ a, b, m, hue: hues[i % hues.length] }); }
+    sound(dim, "doom.ui.warn", a, 1.2, 1.3);
+  });
+  h.step(k, o.start + o.windup, () => {
+    const hit = new Set(); sound(dim, "doom.hero.optic", o.from(), 1.2, 1.5);
+    for (const l of set) {
+      l.m.end(); const m = h.hold(beam(dim, l.hue, 0.34)); m.aim(l.a, l.b); h.step(k, o.start + o.windup + 6, () => m.end()); burst(dim, "spark", l.b, { color: COL.white, count: 8 });
+      for (const f of near(dim, V.lerp(l.a, l.b, 0.5), V.dist(l.a, l.b) / 2 + 2, (y) => y.id !== h.e.id && h.isFoe(y))) if (!hit.has(f.id) && segDist(chest(f), l.a, l.b) < 1) { hit.add(f.id); hurt(f, o.damage * h.might, h.e, { push: 0.9, lift: 0.25, heavy: true, kind: "beam" }); }
+    }
+  });
+  h.step(k, o.start + o.windup + 8, () => { h.locked = false; });
+}
 function lockBeam(h, x, o) {
   const dim = D(h), k = h.begin(o.windup + o.ticks + 8), warn = h.hold(beam(dim, HUE.danger, 0.06));
   anim(h.e, "hero.beam"); let q = chest(x);
@@ -82,13 +99,13 @@ function lockBeam(h, x, o) {
   const trace = (to) => { const a = eye(), d = V.norm(V.sub(to, a)); return { a, b: V.mad(a, d, reach(dim, a, d, 38)) }; };
   for (let i = 1; i < o.windup; i++) h.step(k, i, () => { if (alive(x) && i < o.windup - 5) q = chest(x); const r = trace(q); warn.aim(r.a, r.b); });
   let hot, side;
-  h.step(k, o.windup, () => { warn.end(); hot = h.hold(beam(dim, HUE.danger, o.width)); sound(dim, "doom.hero.optic", h.e.location, 1); side = V.right(V.dirFlat(h.e.location, q)); });
+  h.step(k, o.windup, () => { warn.end(); hot = h.hold(beam(dim, o.hue ?? HUE.danger, o.width)); sound(dim, o.sound ?? "doom.hero.optic", h.e.location, 1); side = V.right(V.dirFlat(h.e.location, q)); });
   const hits = new Map();
   for (let i = 0; i < o.ticks; i++) h.step(k, o.windup + i, () => {
     const p = o.sweep ? V.mad(q, side, -o.sweep + (2 * o.sweep * i) / o.ticks) : q, r = trace(p);
     hot?.aim(r.a, r.b);
-    if (i % 2 === 0) burst(dim, "spark", r.b, { color: COL.optic, count: 6 });
-    for (const f of near(dim, V.lerp(r.a, r.b, 0.5), V.dist(r.a, r.b) / 2 + 2, (y) => y.id !== h.e.id && h.isFoe(y))) if (segDist(chest(f), r.a, r.b) < o.width + 0.75 && now() - (hits.get(f.id) ?? -99) > 11) { hits.set(f.id, now()); hurt(f, o.damage * h.might, h.e, { push: o.push ?? 0.9, lift: 0.2, heavy: true, kind: "beam" }); }
+    if (i % 2 === 0) burst(dim, "spark", r.b, { color: o.color ?? COL.optic, count: 6 });
+    for (const f of near(dim, V.lerp(r.a, r.b, 0.5), V.dist(r.a, r.b) / 2 + 2, (y) => y.id !== h.e.id && h.isFoe(y))) if (segDist(chest(f), r.a, r.b) < o.width + 0.75 && now() - (hits.get(f.id) ?? -99) > 11) { hits.set(f.id, now()); if (hurt(f, o.damage * h.might, h.e, { push: o.push ?? 0.9, lift: 0.2, heavy: true, kind: "beam" })) o.hit?.(f); }
   });
   h.step(k, o.windup + o.ticks, () => hot?.end());
 }
@@ -253,6 +270,56 @@ export const MOVES = {
   // Steve braces, she runs up the shield and comes down on Doom.
   launch_pad: { range: [6, 24], cd: 400, heavy: true, combo: "Launch Pad", when: (h) => !!h.friend("steve_rogers", 12), go: (h, x) => { const s = h.friend("steve_rogers", 12); enlist(s, 30); anim(s.e, "hero.boost"); sound(D(h), "doom.hero.shield", s.e.location, 1, 1.2); leap(h, x, { anim: "pounce", r: 4, damage: 20, height: 9, wait: 14, air: 17, total: 52, color: COL.panther, sound: "doom.hero.claw" }); } },
   kinetic_burst: { range: [0, 6.5], cd: 60, heavy: true, when: (h) => h.stored > 45, go: (h) => { const k = h.begin(34); anim(h.e, "hero.slam"); prop(h.e, "charged", true); const s = Math.min(h.stored, 110); h.stored = 0; zone(h, k, () => h.e.location, 5.8, 1, 16, { damage: 9 + s * 0.13, hue: HUE.amethyst, push: 2.2, lift: 0.5, fx: (d, g) => { prop(h.e, "charged", false); ring(d, V.up(g, 0.5), COL.panther, 5.8, 9, true); impact(d, V.up(g, 1), COL.panther, 1.8, "doom.doom.repulse"); } }); } },
+  // ------------------------------------------------------------ Quellan: sea-glass over a coral core. Every wound opens him wider.
+  still_palm: { range: [0, 3.6], cd: 36, go: (h, x) => string(h, x, h.phase > 1 ? [{ anim: "punch", damage: 8 }, { anim: "hook", damage: 9 }, { anim: "uppercut", damage: 10 }, { anim: "slam", damage: 13 }] : [{ anim: "punch", damage: 8 }, { anim: "slam", damage: 12 }], { color: COL.glass, reach: 4, gap: h.phase > 2 ? 11 : 14, pitch: 0.7 }) },
+  // Three tones, each wider than the last. The gaps between them are the way out.
+  resonance: { range: [0, 9], cd: 130, heavy: true, go: (h) => { const k = h.begin(62); anim(h.e, "hero.burst"); [3.2, 5.6, 8.2].forEach((r, i) => zone(h, k, () => h.e.location, r, 2 + i * 13, 18, { damage: 10 + i * 2, push: 1.2, lift: 0.35, fx: (d, g) => { ring(d, V.up(g, 0.4), i % 2 ? COL.coral : COL.glass, r, 9, true); sound(d, "doom.ui.bell", g, 1.3, 0.6 + i * 0.22); } })); } },
+  // His own panes, thrown up and called down.
+  glassfall: { range: [4, 34], cd: 165, go: (h, x) => { const k = h.begin(58); anim(h.e, "hero.summon"); prop(h.e, "charged", true); for (let i = 0; i < 4 + h.phase; i++) zone(h, k, () => (alive(x) ? V.add(x.location, i % 2 ? { x: rand(-4, 4), y: 0, z: rand(-4, 4) } : V.mul(x.getVelocity(), 6)) : undefined), 2.3, 6 + i * 6, 17, { damage: 11, column: 12, push: 0.6, fx: (d, g) => { burst(d, "shard", V.up(g, 0.5), { color: COL.glass, count: 16, size: 2, critical: true }); sound(d, "doom.hero.shield", g, 0.8, 1.7); } }); h.step(k, 54, () => prop(h.e, "charged", false)); } },
+  // He goes to pieces and is whole again somewhere closer.
+  shatterstep: { range: [6, 26], cd: 140, heavy: true, go: (h, x) => {
+    const k = h.begin(36), dim = D(h), side = V.mad(x.location, V.right(V.dirFlat(h.e.location, x.location)), Math.random() < 0.5 ? 2.2 : -2.2), to = ground(dim, side, 12, 2) ?? { ...x.location };
+    anim(h.e, "hero.guard"); burst(dim, "shard", chest(h.e), { color: COL.glass, count: 24, size: 2.4, critical: true }); sound(dim, "doom.hero.shield", h.e.location, 1, 1.5);
+    h.step(k, 5, () => h.e.addEffect("invisibility", 16, { showParticles: false }));
+    zone(h, k, to, 3.6, 3, 18, { damage: 15, push: 1.2, lift: 0.5, fx: (d, g) => { h.e.removeEffect("invisibility"); h.e.tryTeleport(g, { checkForBlocks: true }); anim(h.e, "hero.slam"); burst(d, "implode", V.up(g, 1.2), { color: COL.glass, count: 20, size: 3, critical: true }); slam(d, g, COL.coral, 3.6); } });
+  } },
+  // White light in, colours out: a fan of lances with safe ground between them.
+  prism: { range: [5, 30], cd: 150, sight: true, go: (h, x) => { const n = 1 + h.phase * 2, k = h.begin(46); anim(h.e, "hero.beam"); lances(h, k, x, { count: n, spread: 0.24, start: 3, windup: 21, damage: 12, from: () => chest(h.e) }); } },
+  // Last phase: he lets go. Four marked rings, inside out, then he has to put himself back together.
+  the_breaking: { range: [0, 28], cd: 340, heavy: true, when: (h) => h.phase > 2, go: (h) => {
+    const k = h.begin(118), dim = D(h), c = { ...h.e.location }; anim(h.e, "hero.ascend"); prop(h.e, "charged", true); sound(dim, "doom.hero.arrive", c, 1.5, 0.6);
+    for (let i = 2; i < 26; i += 4) h.step(k, i, () => { burst(dim, "implode", V.up(c, 1.4), { color: i % 8 ? COL.coral : COL.glass, count: 16, size: 6, critical: true }); shake(dim, c, 0.2, 26, 0.2); });
+    zone(h, k, c, 6, 2, 30, { damage: 22, push: 2, lift: 0.7, column: 6, fx: (d, g) => { slam(d, g, COL.coral, 6); impact(d, V.up(g, 1), COL.coral, 2.4, "doom.doom.crash"); } });
+    for (let w = 1; w < 4; w++) for (let i = 0; i < 6; i++) { const a = i * 1.047 + w * 0.52, r = 3 + w * 4.4; zone(h, k, { x: c.x + Math.sin(a) * r, y: c.y, z: c.z + Math.cos(a) * r }, 2.5, 14 + w * 12, 20, { damage: 14, push: 0.9, column: 8, fx: (d, g) => { bolt(d, V.up(c, 1.6), g, COL.coral, 0.3, 4, true); burst(d, "shard", V.up(g, 0.4), { color: COL.glass, count: 14, size: 2.4, critical: true }); } }); }
+    h.step(k, 84, () => { prop(h.e, "charged", false); anim(h.e, "hero.stagger"); }); // spent: the opening
+  } },
+  // Brasswick puts his lamp through Quellan and the room fills with colour.
+  harbour_light: { range: [5, 28], cd: 430, heavy: true, sight: true, combo: "Harbour Light", when: (h) => !!h.friend("brasswick", 26), go: (h, x) => {
+    const b = h.friend("brasswick", 26), k = h.begin(66), dim = D(h), m = h.hold(beam(dim, HUE.heliodor, 0.2)); enlist(b, 62); anim(b.e, "hero.beam"); anim(h.e, "hero.channel"); prop(h.e, "charged", true); sound(dim, "doom.ui.bell", b.e.location, 1.4, 0.6);
+    for (let i = 1; i < 46; i++) h.step(k, i, () => { if (b.e.isValid) { face(b.e, h.e.location); m.aim(V.up(b.e.location, 1.7), chest(h.e)); } });
+    lances(h, k, x, { count: 7, spread: 0.3, start: 8, windup: 32, damage: 17, from: () => chest(h.e) }); h.step(k, 47, () => { m.end(); prop(h.e, "charged", false); });
+  } },
+  // ------------------------------------------------------------ Brasswick: keeper of a light that walks
+  lamp_sweep: { range: [4, 26], cd: 175, heavy: true, sight: true, go: (h, x) => lockBeam(h, x, { windup: 24, ticks: 28, width: 0.55, damage: 11, sweep: 7, hue: HUE.heliodor, color: COL.lamp, sound: "doom.ui.bell", hit: (f) => f.addEffect("slowness", 40, { amplifier: 1, showParticles: false }) }) },
+  foghorn: { range: [0, 7], cd: 120, heavy: true, go: (h) => { const k = h.begin(34); anim(h.e, "hero.cast"); zone(h, k, () => V.mad(h.e.location, V.fromYaw(h.e.getRotation().y), 3), 5, 1, 18, { damage: 11, push: 2.8, lift: 0.4, fx: (d, g) => { sound(d, "doom.sentinel.roar", g, 1.4, 1.5); for (let i = 1; i < 4; i++) ring(d, V.up(g, i * 0.5), COL.lamp, i * 1.7, 8, true); } }); } },
+  // The door comes down between him and trouble. Go around it, or break his footing.
+  breakwater: { range: [0, 30], cd: 260, when: (h) => hp(h.e).f < 0.85 && (h.block ?? 0) < now(), go: (h) => { const k = h.begin(20), dim = D(h); anim(h.e, "hero.guard"); h.step(k, 5, () => { h.block = now() + 70; const m = model(dim, h.e.location, KIND.dome, { hue: HUE.heliodor, radius: 1.8, critical: true }); sound(dim, "doom.hero.shield", h.e.location, 1.2, 0.6); every(1, () => { if (!h.e.isValid || h.falling || h.stunned || now() > h.block) { m?.end(); h.block = Math.min(h.block, now()); return false; } m?.move(h.e.location); return true; }); }); } },
+  // Three false harbour lights. Whoever follows them is hauled onto the rocks.
+  wreck_light: { range: [6, 32], cd: 190, go: (h, x) => { const k = h.begin(56), c = { ...x.location }, a0 = rand(0, 6.28); anim(h.e, "hero.summon"); for (let i = 0; i < 3; i++) zone(h, k, () => ({ x: c.x + Math.sin(a0 + i * 2.09) * 3.2, y: c.y, z: c.z + Math.cos(a0 + i * 2.09) * 3.2 }), 3, 4 + i * 7, 22, { damage: 12, push: -0.7, lift: 0.55, column: 4, hue: HUE.heliodor, fx: (d, g) => { glow(d, V.up(g, 1), COL.lamp, 3, 10, true); burst(d, "implode", V.up(g, 0.8), { color: COL.tide, count: 18, size: 3, critical: true }); sound(d, "doom.hero.force", g, 1, 0.7); } }); } },
+  bring_them_home: { range: [0, 60], cd: 440, when: (h) => !!ally(h, 26, (b) => hp(b.e).f < 0.6) || hp(h.e).f < 0.4, go: (h) => { const k = h.begin(40), dim = D(h); anim(h.e, "hero.rally"); const m = h.hold(model(dim, V.up(h.e.location, 0.08), KIND.sigil, { hue: HUE.heliodor, radius: 9, critical: true })); for (let i = 1; i < 4; i++) h.step(k, i * 11, () => { ring(dim, V.up(h.e.location, 0.3), COL.lamp, 9, 10); sound(dim, "doom.ui.bell", h.e.location, 1.1, 1); for (const b of h.team()) if (V.dist(b.e.location, h.e.location) < 11) { heal(b.e, hp(b.e).max * 0.045); glow(dim, chest(b.e), COL.lamp, 1.4, 9); } }); h.step(k, 38, () => m?.end()); } },
+  // ------------------------------------------------------------ Saffra Wren: a kite, two ring blades and bad weather
+  ring_toss: { range: [3, 30], cd: 62, sight: true, go: (h, x) => { const k = h.begin(28), dim = D(h); anim(h.e, "hero.cards"); [12, 18].forEach((s, i) => h.step(k, s, () => { if (!alive(x)) return; const a = V.up(h.e.location, 1.4), d = V.norm(V.sub(V.add(chest(x), V.mul(x.getVelocity(), 5)), a)); fire(h.e, "ring", a, V.mul(V.norm(V.mad(d, V.right(d), i ? -0.22 : 0.22)), 1.15), { side: h.side, damage: 8 * h.might, color: COL.saffron, life: 50, target: x, turn: 0.07, sound: "doom.hero.shield" }); sound(dim, "doom.hero.whoosh", a, 0.9, 1.6); })); } },
+  kite_dive: { range: [5, 30], cd: 125, heavy: true, go: (h, x) => leap(h, x, { anim: "pounce", r: 3.2, damage: 14, height: 3, air: 15, wait: 9, color: COL.saffron, sound: "doom.hero.whoosh", fx: (d, g) => ring(d, V.up(g, 0.6), COL.saffron, 4.4, 9, true) }) },
+  // A wall of wind walks across the field from her side to theirs.
+  crosswind: { range: [4, 30], cd: 170, go: (h, x) => { const k = h.begin(50), o = { ...h.e.location }, d = V.dirFlat(o, x.location), l = V.flat(o, x.location), g0 = { ...x.location }; anim(h.e, "hero.cast"); for (let i = 0; i < 4; i++) zone(h, k, V.mad(g0, d, (i - 2) * Math.min(4, l / 2.2)), 2.9, 3 + i * 5, 16, { damage: 8, push: 2.4, lift: 0.5, column: 7, hue: HUE.force, fx: (dm, g) => { for (let j = 0; j < 3; j++) ring(dm, V.up(g, 0.4 + j * 1.3), COL.white, 1.6 + j * 0.6, 9); burst(dm, "dust", g, { count: 14, size: 3 }); sound(dm, "doom.hero.whoosh", g, 1.3, 0.7); } }); } },
+  updraft: { range: [3, 28], cd: 200, heavy: true, go: (h, x) => { const k = h.begin(44), dim = D(h); anim(h.e, "hero.summon"); zone(h, k, () => (alive(x) ? x.location : undefined), 3.2, 2, 20, { damage: 9, push: 0.1, lift: 1.1, column: 6, hue: HUE.force, fx: (d, g) => { for (let j = 0; j < 5; j++) ring(d, V.up(g, j * 1.2), COL.saffron, 3 - j * 0.35, 10, true); sound(d, "doom.hero.arrive", g, 1, 1.7); } }); h.step(k, 34, () => { if (!alive(x)) return; const a = V.up(h.e.location, 1.4); for (const s of [-0.3, 0, 0.3]) fire(h.e, "ring", a, V.mul(V.norm(V.mad(V.norm(V.sub(chest(x), a)), V.right(V.dirFlat(a, x.location)), s)), 1.3), { side: h.side, damage: 7 * h.might, color: COL.saffron, life: 45, sound: "doom.hero.shield" }); sound(dim, "doom.hero.whoosh", a, 1, 1.5); }); } },
+  // She flies his lantern over the battlefield on a string.
+  lantern_kite: { range: [5, 30], cd: 450, heavy: true, combo: "Lantern Kite", when: (h) => !!h.friend("brasswick", 30), go: (h, x) => {
+    const b = h.friend("brasswick", 30), k = h.begin(84), dim = D(h), c = { ...x.location }; enlist(b, 40); anim(b.e, "hero.boost"); anim(h.e, "hero.ascend"); sound(dim, "doom.ui.bell", b.e.location, 1.3, 1.2);
+    const at = (i) => ({ x: c.x + Math.sin(i * 0.8) * (1 + i * 0.75), y: c.y, z: c.z + Math.cos(i * 0.8) * (1 + i * 0.75) }), m = h.hold(beam(dim, HUE.heliodor, 0.34));
+    for (let i = 0; i < 9; i++) zone(h, k, at(i), 2.6, 8 + i * 5, 20, { damage: 13, column: 12, hue: HUE.heliodor, push: 0.7, fx: (d, g) => { m.aim(V.up(g, 11), g); glow(d, V.up(g, 11), COL.lamp, 3, 8, true); impact(d, V.up(g, 0.4), COL.lamp, 1.3, "doom.hero.fire"); } });
+    h.step(k, 78, () => m.end());
+  } },
 };
 
 /** Sue's air-tight bubble. Unmaking, enough damage to Sue, or Emerald and Heliodor can break it. */

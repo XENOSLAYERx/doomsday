@@ -1,0 +1,123 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.doom.form.tide_chest": {
+   "loop": true,
+   "bones": {
+    "cloak_r": {
+     "rotation": [
+      "5 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 60 + 0) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 40) * 1.5"
+     ]
+    },
+    "cloak_a": {
+     "rotation": [
+      "5 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 73 + 50) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 49) * 1.5"
+     ]
+    },
+    "cloak_l": {
+     "rotation": [
+      "5 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 86 + 100) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 58) * 1.5"
+     ]
+    }
+   }
+  },
+  "animation.doom.form.loom_chest": {
+   "loop": true,
+   "bones": {
+    "cloak_r": {
+     "rotation": [
+      "3 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 60 + 0) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 40) * 1.5"
+     ]
+    },
+    "cloak_a": {
+     "rotation": [
+      "3 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 73 + 50) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 49) * 1.5"
+     ]
+    },
+    "cloak_b": {
+     "rotation": [
+      "3 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 86 + 100) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 58) * 1.5"
+     ]
+    },
+    "cloak_l": {
+     "rotation": [
+      "3 + 34 * math.clamp(q.modified_move_speed * 1.2, 0, 1) + math.sin(q.life_time * 99 + 150) * (2.5 + 4 * math.clamp(q.modified_move_speed * 1.2, 0, 1)) + math.clamp(-q.vertical_speed * 3, -6, 40)",
+      0,
+      "math.sin(q.life_time * 67) * 1.5"
+     ]
+    },
+    "skirt_f": {
+     "rotation": [
+      "-3 - 30 * math.clamp(q.modified_move_speed * 1.2, 0, 1) * math.abs(math.cos(q.modified_distance_moved * 38))",
+      0,
+      0
+     ]
+    },
+    "skirt_b": {
+     "rotation": [
+      "3 + 30 * math.clamp(q.modified_move_speed * 1.2, 0, 1)",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.doom.form.ash_chest": {
+   "loop": true,
+   "bones": {
+    "body": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.doom.form.tide_helm": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "scale": 1
+    }
+   }
+  },
+  "animation.doom.form.loom_helm": {
+   "loop": true,
+   "bones": {
+    "head": {
+     "scale": 1
+    }
+   }
+  },
+  "animation.doom.form.ash_helm": {
+   "loop": true,
+   "bones": {
+    "hood": {
+     "rotation": [
+      0,
+      "q.life_time * 50",
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(q.life_time * 90) * .6",
+      0
+     ]
+    }
+   }
+  }
+ }
+}

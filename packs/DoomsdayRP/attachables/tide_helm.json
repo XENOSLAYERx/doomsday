@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "doom:tide_helm",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/form_tide",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.doom.tide_helm"
+   },
+   "scripts": {
+    "parent_setup": "variable.helmet_layer_visible = 0.0;",
+    "animate": [
+     "move"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.suit"
+   ],
+   "animations": {
+    "move": "animation.doom.form.tide_helm"
+   }
+  }
+ }
+}

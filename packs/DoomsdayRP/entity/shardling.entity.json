@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:shardling",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/shardling"
+   },
+   "geometry": {
+    "default": "geometry.doom.shardling"
+   },
+   "animations": {
+    "move": "animation.doom.shardling.move"
+   },
+   "scripts": {
+    "animate": [
+     "move"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#4a4456",
+    "overlay_color": "#7fe0d0"
+   }
+  }
+ }
+}

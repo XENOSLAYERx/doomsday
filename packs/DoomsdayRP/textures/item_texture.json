@@ -43,6 +43,42 @@
   },
   "doom:mantle": {
    "textures": "textures/items/mantle"
+  },
+  "doom:tide_helm": {
+   "textures": "textures/items/tide_helm"
+  },
+  "doom:tide_chest": {
+   "textures": "textures/items/tide_chest"
+  },
+  "doom:tide_legs": {
+   "textures": "textures/items/tide_legs"
+  },
+  "doom:tide_boots": {
+   "textures": "textures/items/tide_boots"
+  },
+  "doom:ash_helm": {
+   "textures": "textures/items/ash_helm"
+  },
+  "doom:ash_chest": {
+   "textures": "textures/items/ash_chest"
+  },
+  "doom:ash_legs": {
+   "textures": "textures/items/ash_legs"
+  },
+  "doom:ash_boots": {
+   "textures": "textures/items/ash_boots"
+  },
+  "doom:loom_helm": {
+   "textures": "textures/items/loom_helm"
+  },
+  "doom:loom_chest": {
+   "textures": "textures/items/loom_chest"
+  },
+  "doom:loom_legs": {
+   "textures": "textures/items/loom_legs"
+  },
+  "doom:loom_boots": {
+   "textures": "textures/items/loom_boots"
   }
  }
 }

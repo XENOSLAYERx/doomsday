@@ -5,14 +5,15 @@ from PIL import Image, ImageDraw
 from core import *
 from paint import *
 from heroes import ROSTER
+import forms
 from misc import PROJ, HUES
 from pixel import Grid, tone
-import anims, held, vehicles
+import anims, held, vehicles, worlds
 
 AN = "animation.doom."
 FX = ["telegraph", "portal", "dome", "incursion", "sigil", "beam"]
 HUE_ORDER = list(HUES)
-NAMES = dict(steve_rogers="Steve Rogers", thor="Thor", cyclops="Cyclops", magneto="Magneto", reed_richards="Reed Richards", sue_storm="Sue Storm", johnny_storm="Johnny Storm", ben_grimm="Ben Grimm", gambit="Gambit", shuri="Shuri, the Black Panther")
+NAMES = dict(steve_rogers="Steve Rogers", thor="Thor", cyclops="Cyclops", magneto="Magneto", reed_richards="Reed Richards", sue_storm="Sue Storm", johnny_storm="Johnny Storm", ben_grimm="Ben Grimm", gambit="Gambit", shuri="Shuri, the Black Panther", quellan="Quellan", brasswick="Brasswick", saffra_wren="Saffra Wren")
 FLYERS = {"thor", "magneto", "sue_storm", "johnny_storm"}
 ABILITIES = ["emerald_ray", "repulse", "missiles", "halt", "ward", "unmake", "rune_step", "raise"]
 
@@ -50,6 +51,7 @@ def controllers():
             {"leftFore": "q.property('doom:variant') != 1"}, {"leftHand": "q.property('doom:variant') != 1"}, {"leftFingers": "q.property('doom:variant') != 1"}]),
         "controller.render.doom.fx": base(arrays={"textures": {"Array.hues": ["Texture." + h for h in HUE_ORDER]}, "geometries": {"Array.kinds": ["Geometry." + k for k in FX]}},
                                           geometry="Array.kinds[q.property('doom:kind')]", textures=["Array.hues[q.property('doom:hue')]"], ignore_lighting=True),
+        "controller.render.doom.world": base(arrays={"textures": {"Array.skins": ["Texture." + k for k in worlds.WORLDS]}, "geometries": {"Array.kinds": ["Geometry." + k for k in worlds.WORLDS]}}, geometry="Array.kinds[q.property('doom:kind')]", textures=["Array.skins[q.property('doom:kind')]"], ignore_lighting=True),
         "controller.render.doom.projectile": base(arrays={"geometries": {"Array.kinds": ["Geometry." + k for k in PROJ]}}, geometry="Array.kinds[q.property('doom:kind')]"),
     }
     write_json(os.path.join(RP, "render_controllers/doom.render_controllers.json"), {"format_version": "1.8.0", "render_controllers": rc})
@@ -68,9 +70,9 @@ def entities():
            [{"idle": "!q.property('doom:dormant')"}, {"walk": "!q.property('doom:dormant')"}, {"dormant": "q.property('doom:dormant')"}, "acts"], "controller.render.doom.sentinel", ("#5b2f73", "#a9b0b6"),
            textures=dict(default="textures/entity/sentinel", damaged="textures/entity/sentinel_damaged", heavy="textures/entity/sentinel_heavy"), scripts={"initialize": ["v.act = 0; v.busy_to = 0;"]}, acts="sentinel")
     hero_eggs = dict(steve_rogers=("#1b1d21", "#a3222c"), thor=("#8e1a22", "#b7c0ca"), cyclops=("#1f3f7d", "#e0b02f"), magneto=("#7c1420", "#5b2f73"), reed_richards=("#dfe5ea", "#2c5d92"), sue_storm=("#3a78b5", "#e0c27a"),
-                     johnny_storm=("#e2380f", "#ffe98a"), ben_grimm=("#c56f33", "#2c5d92"), gambit=("#5b3d28", "#ff4fa0"), shuri=("#17181d", "#c8b06a"))
-    extra = dict(thor="odin", magneto="scrap", johnny_storm="flames"); hover = dict(thor="thor", magneto="magneto", sue_storm="sue", johnny_storm="johnny")
-    only = dict(stretch={"reed_richards"}, whip={"reed_richards"}, beam={"cyclops"}, burst={"cyclops"}, claw={"shuri"}, vault={"gambit"}, cards={"gambit"})
+                     johnny_storm=("#e2380f", "#ffe98a"), ben_grimm=("#c56f33", "#2c5d92"), gambit=("#5b3d28", "#ff4fa0"), shuri=("#17181d", "#c8b06a"), quellan=("#a9ddd2", "#ff5a4e"), brasswick=("#27395c", "#c08a3e"), saffra_wren=("#eaa22c", "#2f8f5b"))
+    extra = dict(quellan="panes", brasswick="coat", saffra_wren="kite", thor="odin", magneto="scrap", johnny_storm="flames"); hover = dict(thor="thor", magneto="magneto", sue_storm="sue", johnny_storm="johnny", saffra_wren="saffra")
+    only = dict(stretch={"reed_richards"}, whip={"reed_richards"}, beam={"cyclops"}, burst={"cyclops"}, claw={"shuri"}, vault={"gambit"}, cards={"gambit", "saffra_wren"})
     for h in ROSTER:
         acts = [n for n in anims.ACTS["hero"] if h in only.get(n, {h})]; ctl.update(anims.controller("act_" + h, "hero", acts, {"sig": "sig_" + h}))
         an = {**{n: "hero." + ("sig_" + h if n == "sig" else n) for n in acts}, "calm": "hero.calm_" + h, "fight": "hero.fight_" + h, "run": "hero.run", "look": "hero.look", "hover": "hero.hover_" + hover.get(h, "sue")}
@@ -86,6 +88,9 @@ def entities():
     client("fx", None, None, {k: "fx." + k for k in ("scale", "telegraph", "sigil", "portal", "dome", "incursion", "beam")},
            [{"scale": "q.property('doom:kind') != 5"}] + [{k: f"q.property('doom:kind') == {i}"} for i, k in enumerate(FX)], "controller.render.doom.fx",
            textures={h: f"textures/entity/fx_{h}" for h in HUE_ORDER}, geometry={k: f"geometry.doom.fx_{k}" for k in FX}, material="slime_outer")
+    client("world", None, None, dict(turn="world.turn"), ["turn"], "controller.render.doom.world", textures={k: f"textures/entity/world_{k}" for k in worlds.WORLDS}, geometry={k: f"geometry.doom.world_{k}" for k in worlds.WORLDS})
+    client("anchor", "geometry.doom.anchor", "textures/entity/anchor", dict(stand="anchor.stand"), ["stand"], "controller.render.doom.basic")
+    client("shardling", "geometry.doom.shardling", "textures/entity/shardling", dict(move="shardling.move"), ["move"], "controller.render.doom.unit", ("#4a4456", "#7fe0d0"))
     client("projectile", None, "textures/entity/projectiles", dict(aim="fx.aim", spin="fx.spin_y", tumble="fx.tumble"),
            [{"spin": "q.property('doom:kind') == 2"}, {"tumble": "q.property('doom:kind') == 1 || q.property('doom:kind') == 5"}, {"aim": "q.property('doom:kind') == 0 || q.property('doom:kind') == 3 || q.property('doom:kind') == 4 || q.property('doom:kind') == 6"}],
            "controller.render.doom.projectile", geometry={k: f"geometry.doom.p_{k}" for k in PROJ})
@@ -102,6 +107,12 @@ def attachables():
             d["animations"] = {"cloak": AN + "suit.cloak"}
             d["scripts"]["animate"] = ["cloak"]
         write_json(os.path.join(RP, f"attachables/{piece}.json"), {"format_version": "1.10.0", "minecraft:attachable": {"description": d}})
+    for form in forms.FORMS:
+        for piece, layer in (("helm", "helmet"), ("chest", "chest"), ("legs", "leg"), ("boots", "boot")):
+            d = {"identifier": f"doom:{form}_{piece}", "materials": {"default": "entity_emissive_alpha", "enchanted": "entity_emissive_alpha"}, "textures": {"default": f"textures/entity/form_{form}", "enchanted": "textures/misc/enchanted_item_glint"},
+                 "geometry": {"default": f"geometry.doom.{form}_{piece}"}, "scripts": {"parent_setup": f"variable.{layer}_layer_visible = 0.0;"}, "render_controllers": ["controller.render.doom.suit"]}
+            if piece != "legs" and piece != "boots": d["animations"] = {"move": AN + f"form.{form}_{piece}"}; d["scripts"]["animate"] = ["move"]
+            write_json(os.path.join(RP, f"attachables/{form}_{piece}.json"), {"format_version": "1.10.0", "minecraft:attachable": {"description": d}})
     for a in held.NAMES:
         held.build(a); k = "book_" if a == "grimoire" else ""
         write_json(os.path.join(RP, f"attachables/{a}.json"), {"format_version": "1.10.0", "minecraft:attachable": {"description": {
@@ -139,7 +150,7 @@ def icons():
                 if art[y][x] != ".": a[y, x] = (*rgb(INK[art[y][x]]), 1)
         solid = a[..., 3] > 0; p = np.pad(solid, 1); ring = (p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & ~solid
         a[ring] = (.035, .06, .05, 1); Image.fromarray((a * 255 + .5).astype(np.uint8), "RGBA").save(os.path.join(d, n + ".png"), optimize=True)
-    names = ABILITIES + ["grimoire", "helm", "chest", "legs", "boots", "mantle"]
+    forms.icons(d); names = ABILITIES + ["grimoire", "helm", "chest", "legs", "boots", "mantle"] + forms.PIECES
     write_json(os.path.join(RP, "textures/item_texture.json"), {"resource_pack_name": "doomsday", "texture_name": "atlas.items", "texture_data": {f"doom:{n}": {"textures": f"textures/items/{n}"} for n in names}})
     # HUD glyph page E2: 16x16 cells of 16px. Row 0 power, row 1 dominion, row 2 status icons.
     im = Image.new("RGBA", (256, 256))
@@ -240,11 +251,11 @@ def particles():
 
 def texts():
     L = {"pack.name": "Doomsday: Sovereign of Latveria", "pack.description": "Play as Doctor Doom. Unofficial fan-made add-on."}
-    ability = dict(emerald_ray="Emerald Ray", repulse="Gauntlet Repulse", missiles="Gauntlet Missiles", halt="Sovereign Halt", ward="Arcane Ward", unmake="Unmaking", rune_step="Rune Step", grimoire="Grimoire of Doom", helm="Mask of Doom", chest="Armor and Cloak of Doom", legs="Greaves of Doom", boots="Boots of Doom", mantle="Mantle of Doom", **{"raise": "Raise the Sentinels"})
+    ability = dict(emerald_ray="Emerald Ray", repulse="Gauntlet Repulse", missiles="Gauntlet Missiles", halt="Sovereign Halt", ward="Arcane Ward", unmake="Unmaking", rune_step="Rune Step", grimoire="Grimoire of Doom", helm="Mask of Doom", chest="Armor and Cloak of Doom", legs="Greaves of Doom", boots="Boots of Doom", mantle="Mantle of Doom", **forms.NAMES, **{"raise": "Raise the Sentinels"})
     for k, v in ability.items():
         L[f"item.doom:{k}"] = v
         L[f"item.doom:{k}.name"] = v
-    ents = {**NAMES, "haazareth_emerald": "Haazareth Emerald", "haazareth_amethyst": "Haazareth Amethyst", "haazareth_heliodor": "Haazareth Heliodor", "sentinel": "Sentinel", "latverian_guard": "Latverian Guard", "throne": "Throne of Doom", "fx": "Arcane Effect", "vehicle": "Hero Transport", "projectile": "Projectile"}
+    ents = {**NAMES, "haazareth_emerald": "Haazareth Emerald", "haazareth_amethyst": "Haazareth Amethyst", "haazareth_heliodor": "Haazareth Heliodor", "sentinel": "Sentinel", "latverian_guard": "Latverian Guard", "throne": "Throne of Doom", "fx": "Arcane Effect", "world": "Approaching World", "anchor": "World Anchor", "shardling": "Shardling", "vehicle": "Hero Transport", "projectile": "Projectile"}
     for k, v in ents.items():
         L[f"entity.doom:{k}.name"] = v
         L[f"item.spawn_egg.entity.doom:{k}.name"] = f"Spawn {v}"
@@ -272,13 +283,14 @@ def pack_icon():
 
 
 def build():
+    worlds.motion(); forms.motion()          # anims.py clears its folder first, so this has to come after it
     entities(); attachables(); icons(); particles(); texts(); pack_icon()
 
 
 if __name__ == "__main__":
     build()
     d = os.path.join(RP, "textures/items")
-    ns = ABILITIES + ["grimoire", "helm", "chest", "legs", "boots", "mantle"]
+    ns = ABILITIES + ["grimoire", "helm", "chest", "legs", "boots", "mantle"] + forms.PIECES
     sh = Image.new("RGBA", (len(ns) * 72, 72 + 130 + 260), "#555b60")
     for i, n in enumerate(ns):
         sh.alpha_composite(Image.open(os.path.join(d, n + ".png")).resize((64, 64), 0), (i * 72 + 4, 4))

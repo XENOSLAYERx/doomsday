@@ -37,4 +37,4 @@ export function commit(p, id, cd = ABILITY[id].cooldown) {
   s.power -= cost(id); s.spent = now();
   cooldown(p, id, cd);
 }
-export function cooldown(p, id, cd) { st(p).ready[id] = now() + cd; try { p.startItemCooldown("doom_" + id, Math.round(cd)); } catch { /* cosmetic overlay */ } }
+export function cooldown(p, id, cd) { st(p).ready[id] = now() + cd; try { p.startItemCooldown("doom_" + (ABILITY[id].slot ?? id), Math.round(cd)); } catch { /* cosmetic overlay */ } }

@@ -24,6 +24,10 @@ export const ROSTER = {
   ben_grimm: { name: "Ben Grimm", style: "melee", prefer: "machine", moves: ["fastball", "ground_slam", "charge", "boulder", "clobber_combo"], armor: 0.7, enter: "drop", label: "Movie-confirmed", exit: "Aw, nuts." },
   gambit: { name: "Gambit", style: "ranged", ring: [6, 15], prefer: "any", moves: ["charged_scrap", "ace", "staff_vault", "staff_combo", "card_fan"], armor: 1, enter: "card", label: "Movie-confirmed", exit: "Gambit knows when to fold." },
   shuri: { name: "Shuri", style: "melee", prefer: "witch", moves: ["kinetic_burst", "launch_pad", "pounce", "claws"], armor: 0.85, enter: "drop", label: "Movie-confirmed", exit: "Wakanda will be back." },
+  // Original characters made for this add-on.
+  quellan: { name: "Quellan", style: "melee", prefer: "doom", moves: ["harbour_light", "the_breaking", "prism", "resonance", "glassfall", "shatterstep", "still_palm"], armor: 0.75, enter: "glass", breaks: true, label: "Original character", exit: "Quiet. At last, quiet." },
+  brasswick: { name: "Brasswick", style: "ranged", ring: [7, 16], prefer: "any", moves: ["bring_them_home", "lamp_sweep", "foghorn", "breakwater", "wreck_light"], armor: 0.8, enter: "lamp", label: "Original character", exit: "Lamp's low. I'll trim it and return." },
+  saffra_wren: { name: "Saffra Wren", style: "flyer", orbit: [10, 6, 0.03], prefer: "any", moves: ["lantern_kite", "kite_dive", "crosswind", "updraft", "ring_toss"], armor: 1, enter: "wind", label: "Original character", exit: "Message delivered!" },
 };
 const PREFER = { doom: (y) => y.typeId === "minecraft:player", machine: (y) => y.typeId === "doom:sentinel", witch: (y) => y.typeId.includes("haazareth") };
 export const heroes = () => [...brains.values()].filter((b) => b.kind === "hero" && b.e.isValid && !b.falling && !b.staged);
@@ -34,7 +38,7 @@ export class Hero extends Unit {
   constructor(e, id) {
     super(e, "hero");
     this.kind = "hero"; this.id = id; this.cfg = ROSTER[id]; this.armor = this.cfg.armor; this.phase = 1; this.boss = false; this.might = 1;
-    this.squad = free_; this.stored = 0; this.mode = "assault"; this.flyer = this.cfg.style === "flyer"; this.angle = rand(0, 6.28); this.strafe = Math.random() < 0.5 ? -1 : 1;
+    this.squad = free_; this.stored = 0; /** @type {number|undefined} */ this.base = undefined; this.mode = "assault"; this.flyer = this.cfg.style === "flyer"; this.angle = rand(0, 6.28); this.strafe = Math.random() < 0.5 ? -1 : 1;
     this.airborne = e.getProperty("doom:airborne") === true; this.armed = e.getProperty("doom:armed") !== false; this.chase = false; this.grounded = 0; this.away = 0; this.shielded = false; this.back = false; this.lifted = false; this.managed = false; this.breath = now() + 40;
     /** @type {any} */ this.goal = undefined; this.staged = false; this.warned = false;
     /** @type {any} */ this.mark = undefined; /** @type {any} */ this.flight = undefined; /** @type {any} */ this.follow = undefined; /** @type {any} */ this.gaze = undefined;
@@ -183,6 +187,7 @@ export class Hero extends Unit {
     super.onHurt(ev, info, src);
     if (src?.isValid && src.typeId !== "minecraft:player") ev.damage *= ALLY_VS_HERO;
     if (this.id === "shuri") this.stored += ev.damage;
+    if (this.cfg.breaks) { this.base ??= this.might; this.might = this.base * (1 + 0.55 * (1 - Math.max(0, hp(this.e).v - ev.damage) / hp(this.e).max)); } // the less of him is left, the harder he hits
     if (this.goal && src?.isValid && !this.goal.stubborn && ev.damage > 3) system.run(() => { if (this.e.isValid && this.goal && !this.goal.stubborn) { this.channel = false; const g = this.goal; this.dropGoal(); g.broken?.(this); } });
     if (ev.damage > 9 && !this.busy && now() > (this.wince ?? 0)) { this.wince = now() + 24; system.run(() => this.e.isValid && !this.falling && !this.busy && anim(this.e, "hero.hurt")); }
     const f = (hp(this.e).v - ev.damage) / hp(this.e).max;
@@ -214,6 +219,9 @@ export function entrance(kind, dim, at, out = false) {
   else if (kind === "magnet") { burst(dim, "implode", up, { color: COL.magnet, count: 20, size: 4 }); ring(dim, V.up(at, 0.2), COL.magnet, 5, 14); sound(dim, "doom.hero.magnet", at, 1.4, 0.7); }
   else if (kind === "force") { model(dim, at, KIND.dome, { hue: HUE.force, radius: 1.6, ticks: 20 }); burst(dim, "spark", up, { color: COL.force, count: 16 }); sound(dim, "doom.hero.force", at, 1); }
   else if (kind === "card") { for (let i = 0; i < 4; i++) after(1 + i * 2, () => burst(dim, "spark", V.up(at, 0.4 + i * 0.5), { color: COL.card, count: 10 })); sound(dim, "doom.hero.card", at, 1); }
+  else if (kind === "glass") { burst(dim, "implode", up, { color: COL.glass, count: 26, size: 4 }); for (let i = 0; i < 5; i++) after(1 + i * 2, () => burst(dim, "shard", V.up(at, 0.4 + i * 0.5), { color: COL.glass, count: 8, size: 2 })); ring(dim, V.up(at, 0.2), COL.coral, 4, 12); sound(dim, "doom.hero.force", at, 1.3, 0.6); }
+  else if (kind === "lamp") { glow(dim, V.up(at, 2), COL.lamp, 5, 14); ring(dim, V.up(at, 0.2), COL.lamp, 5, 14); sound(dim, "doom.ui.bell", at, 1.2, 0.8); }
+  else if (kind === "wind") { for (let i = 0; i < 6; i++) after(1 + i * 2, () => ring(dim, V.up(at, i * 0.6), COL.saffron, 1 + i * 0.4, 8)); sound(dim, "doom.hero.whoosh", at, 1.4, 0.8); }
   else { impact(dim, V.up(at, 0.3), COL.steel, 1.4, "doom.hero.hammer"); burst(dim, "dust", at, { count: 14, size: 3 }); }
   glow(dim, up, COL.white, 1.6, 6);
 }
