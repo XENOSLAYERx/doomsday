@@ -574,6 +574,114 @@
     }
    ]
   },
+  "doom.hero.jet": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/jet",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.voice": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/voice1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/hero/voice2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/hero/voice3",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/hero/voice4",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.voice": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/voice1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/doom/voice2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/doomsday/doom/voice3",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.hero.portal": {
+   "category": "hostile",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/hero/portal",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.storm": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/storm",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.grip": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/grip",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.doom.crash": {
+   "category": "player",
+   "min_distance": 4.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/doom/crash",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "doom.sentinel.roar": {
+   "category": "hostile",
+   "min_distance": 8.0,
+   "max_distance": 64.0,
+   "sounds": [
+    {
+     "name": "sounds/doomsday/sentinel/roar",
+     "load_on_low_memory": true
+    }
+   ]
+  },
   "music.doom.throne": {
    "category": "music",
    "sounds": [

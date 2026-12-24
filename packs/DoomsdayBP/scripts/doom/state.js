@@ -2,7 +2,7 @@ import { ABILITY, DOOM } from "../config.js";
 import { clamp, now } from "../core/util.js";
 import { get, pref, setPref } from "../core/store.js";
 
-/** @typedef {{power:number,dominion:number,spent:number,halt:number,safe:number,flying:boolean,ray?:any,ward?:any,maskOff:number,bubble?:any,ready:Record<string,number>,note?:{t:number,s:string},jam:number,fresh?:boolean,halted?:boolean,lift?:number,pose?:number,dive?:number,diveAt?:number,ultimate?:number}} DoomState */
+/** @typedef {{power:number,dominion:number,spent:number,halt:number,safe:number,flying:boolean,ray?:any,ward?:any,maskOff:number,bubble?:any,ready:Record<string,number>,note?:{t:number,s:string},jam:number,fresh?:boolean,halted?:boolean,lift?:number,pose?:number,dive?:number,diveAt?:number,ultimate?:number,blows?:number,blowAt?:number,still?:number,posed?:boolean}} DoomState */
 /** @type {Map<string, DoomState>} */
 const states = new Map();
 export function st(p) {

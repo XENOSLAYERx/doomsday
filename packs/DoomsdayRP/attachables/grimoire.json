@@ -15,8 +15,8 @@
     "default": "geometry.doom.focus_grimoire"
    },
    "animations": {
-    "first": "animation.doom.held.first",
-    "third": "animation.doom.held.third"
+    "first": "animation.doom.held.book_first",
+    "third": "animation.doom.held.book_third"
    },
    "scripts": {
     "animate": [

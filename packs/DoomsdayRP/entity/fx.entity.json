@@ -4,7 +4,7 @@
   "description": {
    "identifier": "doom:fx",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "slime_outer"
    },
    "textures": {
     "doom": "textures/entity/fx_doom",

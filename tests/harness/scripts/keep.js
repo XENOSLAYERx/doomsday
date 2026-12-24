@@ -13,7 +13,7 @@ export async function keep_found() {
 }
 export async function keep_siege() {
   const { p, k } = await setup(0, 0); if (!check("Doomstadt is founded", !!k, k)) return report(); await wait(60);
-  cmd(p, "doom:invasion scouts"); const h = () => dim().getEntities({ families: ["hero"] }); await until(() => h().length === 2, 200); const s0 = h().map((e) => ({ ...e.location })); for (const g of G()) g.remove(); await wait(60);
+  cmd(p, "doom:invasion scouts"); const h = () => dim().getEntities({ families: ["hero"] }); await until(async () => { const b = (await ask("state")).battle; return b && !b.staging && b.heroes.length === 2; }, 500, 10); const s0 = h().map((e) => ({ ...e.location })); for (const g of G()) g.remove(); await wait(60);
   check("infiltrators enter from the routes, away from Doom", s0.every((l) => dist(l, p.location) > 24), s0.map((l) => Math.round(dist(l, p.location)))); let br; const tr = []; for (let i = 0; i < 44 && !br; i++) { await wait(20); const s = await ask("state"); if (s.breached.length) br = s.breached; if (i % 6 === 0) tr.push(h().map((e) => [e.location.x - k.x, e.location.y - k.y, e.location.z - k.z].map(Math.round).join("/")).join(" ")); if (!s.battle) break; }
   check("undisturbed infiltrators reach and sabotage an objective", !!br, br ?? tr); for (const e of h()) { e.applyDamage(9999, { cause: "entityAttack" }); } await until(() => !h().length, 300); await wait(100); const s = await ask("state"); check("winning restores the works", s.breached.length === 0 && s.wins === 1, [s.breached, s.wins]); await report();
 }

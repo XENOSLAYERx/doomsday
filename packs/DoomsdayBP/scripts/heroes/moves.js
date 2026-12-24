@@ -1,5 +1,5 @@
 import { COL, GOAL_TAG, HUE, KIND } from "../config.js";
-import { V, alive, chest, every, foes, ground, heal, hp, hurt, near, now, push, rand, reach, segDist, sight, steer } from "../core/util.js";
+import { V, alive, chest, every, face, foes, ground, heal, hp, hurt, near, now, push, rand, reach, segDist, sight, steer } from "../core/util.js";
 import { anim, beam, bolt, burst, glow, impact, model, prop, ring, shake, slam, sound, telegraph } from "../core/fx.js";
 import { fire } from "../core/projectiles.js";
 import { rescueDoom } from "../units/haazareth.js";
@@ -26,12 +26,24 @@ function zone(h, k, at, r, start, windup, o) {
     });
   });
 }
-function strike(h, x, o) {
-  const k = h.begin(o.total ?? 24), dim = D(h);
-  anim(h.e, "hero." + o.anim); sound(dim, "doom.hero.whoosh", h.e.location, 0.7, o.pitch ?? 1);
-  h.step(k, o.hit, () => {
-    if (!alive(x) || V.dist(x.location, h.e.location) > o.reach) return;
-    if (hurt(x, o.damage * h.might, h.e, { push: o.push ?? 0.6, lift: o.lift ?? 0.2, heavy: o.heavy, kind: "melee" })) { impact(dim, chest(x), o.color ?? COL.white, o.heavy ? 0.9 : 0.4, o.sound ?? "doom.hero.punch"); }
+/** An ally's call readies everyone's ordinary attacks. Never the caller's own, and never the long ones. */
+function refresh(h, b) { if (b !== h) for (const n of b.cfg.moves) if (MOVES[n].cd < 200) delete b.cd[n]; }
+/** The second half of a team attack drops what they are doing. */
+function enlist(b, ticks) { if (b.busy) b.interrupt(0); return b.begin(ticks); }
+/** Melee string. Every blow steps in, checks reach again and can be broken between hits, so Halt always has something to answer. */
+function string(h, x, hits, o = {}) {
+  const gap = o.gap ?? 13, k = h.begin(hits.length * gap + 12), dim = D(h);
+  hits.forEach((s, i) => {
+    h.step(k, 1 + i * gap, () => {
+      anim(h.e, "hero." + s.anim); sound(dim, "doom.hero.whoosh", h.e.location, 0.7, (o.pitch ?? 1) * (1 + i * 0.08));
+      if (!alive(x)) return;
+      face(h.e, x.location); if (V.flat(x.location, h.e.location) > 1.9 && h.e.isOnGround) { const d = V.dirFlat(h.e.location, x.location); steer(h.e, { x: d.x * 0.62, y: undefined, z: d.z * 0.62 }, 0.9); }
+    });
+    h.step(k, 12 + i * gap, () => {
+      if (!alive(x) || V.dist(x.location, h.e.location) > (s.reach ?? o.reach ?? 3.5)) return;
+      const last = i === hits.length - 1;
+      if (hurt(x, s.damage * h.might, h.e, { push: s.push ?? (last ? 1.3 : 0.15), lift: s.lift ?? (last ? 0.35 : 0), heavy: s.heavy ?? last, kind: "melee" })) impact(dim, chest(x), o.color ?? COL.white, last ? 1 : 0.45, s.sound ?? o.sound ?? "doom.hero.punch");
+    });
   });
   return k;
 }
@@ -53,7 +65,7 @@ function leap(h, x, o) {
 /** Straight-line rush. Windup is a clear crouch plus a lane marker. */
 function rush(h, x, o) {
   const k = h.begin(o.windup + o.ticks + 12), dim = D(h), d = V.dirFlat(h.e.location, x.location), o0 = { ...h.e.location };
-  anim(h.e, "hero.guard"); prop(h.e, "charged", true);
+  anim(h.e, "hero.rush"); prop(h.e, "charged", true);
   for (let i = 1; i <= 3; i++) h.step(k, 1 + i, () => { const g = ground(dim, V.mad(o0, d, i * o.len / 3.2), 6, 3); if (g) h.hold(telegraph(dim, g, 1.5, o.windup + o.ticks * (i / 3), HUE.danger)); });
   const hitSet = new Set();
   h.step(k, o.windup, () => { prop(h.e, "charged", false); sound(dim, "doom.hero.whoosh", h.e.location, 1.2, 0.8); });
@@ -85,7 +97,16 @@ const ally = (h, r, test) => h.team().filter((b) => b !== h && V.dist(b.e.locati
 
 export const MOVES = {
   // ------------------------------------------------------------ Steve Rogers (worthy: Mjolnir is his film weapon)
-  steve_punch: { range: [0, 3], cd: 30, go: (h, x) => strike(h, x, { anim: "punch", hit: 12, reach: 3.5, damage: 8, sound: "doom.hero.hammer", color: COL.storm }) },
+  steve_combo: { range: [0, 3.2], cd: 44, go: (h, x) => string(h, x, h.phase > 1 ? [{ anim: "punch", damage: 6 }, { anim: "hook", damage: 6 }, { anim: "kick", damage: 7 }, { anim: "uppercut", damage: 11, sound: "doom.hero.hammer" }] : [{ anim: "punch", damage: 6 }, { anim: "hook", damage: 7 }, { anim: "kick", damage: 10, sound: "doom.hero.hammer" }], { color: COL.storm }) },
+  // The whole team strikes one mark in turn. Each blow has its own warning, so it can be walked out of.
+  together: { range: [0, 30], cd: 700, heavy: true, combo: "Stand Together", when: (h) => h.phase > 1 && h.team().length > 2, go: (h, x) => {
+    const k = h.begin(78), dim = D(h), t = h.team().filter((b) => b !== h && !b.busy && !b.stunned).slice(0, 3), TINT = { cyclops: COL.optic, johnny_storm: COL.ember, ben_grimm: COL.ember, thor: COL.storm, sue_storm: COL.force, reed_richards: COL.force, gambit: COL.card, shuri: COL.panther, magneto: COL.magnet };
+    anim(h.e, "hero.rally"); sound(dim, "doom.hero.arrive", h.e.location, 1.2); ring(dim, V.up(h.e.location, 0.2), COL.gold, 12, 14, true);
+    t.forEach((b, i) => { const kb = b.begin(44 + i * 12); b.step(kb, 4 + i * 12, () => { if (alive(x)) face(b.e, x.location); anim(b.e, "hero." + (b.airborne ? "volley" : "cast")); }); });
+    t.forEach((b, i) => zone(h, k, () => (alive(x) ? V.add(x.location, V.mul(x.getVelocity(), 4)) : undefined), 3.2, 10 + i * 12, 16, { damage: 12, hue: HUE.danger, column: 8, fx: (d, g) => { if (b.e.isValid) bolt(d, chest(b.e), V.up(g, 0.6), TINT[b.id] ?? COL.white, 0.4, 4, true); impact(d, V.up(g, 0.5), TINT[b.id] ?? COL.white, 1.5); } }));
+    h.step(k, 48, () => anim(h.e, "hero.slam"));
+    zone(h, k, () => (alive(x) ? x.location : undefined), 5, 46, 18, { damage: 20, hue: HUE.force, push: 1.8, lift: 0.6, column: 10, fx: (d, g) => { sky(d, g, COL.white, 0.6); slam(d, g, COL.storm, 5); } });
+  } },
   shield_rush: { range: [4, 13], cd: 130, heavy: true, go: (h, x) => rush(h, x, { windup: 13, ticks: 10, speed: 0.95, len: 10, r: 1.9, damage: 12, color: COL.white, sound: "doom.hero.shield" }) },
   mjolnir_throw: { range: [7, 28], cd: 120, heavy: true, when: (h) => h.armed, go: (h, x) => {
     const k = h.begin(28), dim = D(h); anim(h.e, "hero.throw"); prop(h.e, "charged", true);
@@ -93,22 +114,22 @@ export const MOVES = {
       prop(h.e, "charged", false); h.arm(false);
       const a = V.up(h.e.location, 1.6), to = alive(x) ? V.add(chest(x), V.mul(x.getVelocity(), 4)) : V.mad(a, V.fromYaw(h.e.getRotation().y), 12);
       sound(dim, "doom.hero.whoosh", a, 1, 0.7);
-      const back = (loc) => { if (h.back) return; h.back = true; let p = loc ?? to, n = 0; every(1, () => { if (!h.e.isValid) return false; p = V.lerp(p, chest(h.e), 0.22); burst(dim, "trail", p, { color: COL.storm, count: 3, size: 1.6 }); if (V.dist(p, chest(h.e)) < 1.3 || n++ > 40) { h.arm(true); h.back = false; sound(dim, "doom.hero.hammer", h.e.location, 0.5, 1.3); return false; } return true; }); };
+      const back = (loc) => { if (h.back) return; h.back = true; let p = loc ?? to, n = 0; every(1, () => { if (!h.e.isValid) return false; p = V.lerp(p, chest(h.e), 0.22); burst(dim, "trail", p, { color: COL.storm, count: 3, size: 1.6 }); if (V.dist(p, chest(h.e)) < 1.3 || n++ > 40) { h.arm(true); h.back = false; if (!h.busy && !h.falling) anim(h.e, "hero.catch"); sound(dim, "doom.hero.hammer", h.e.location, 0.5, 1.3); return false; } return true; }); };
       fire(h.e, "mjolnir", a, V.mul(V.norm(V.sub(to, a)), 1.45), { side: h.side, damage: 14 * h.might, splash: 2, heavy: true, color: COL.storm, life: 40, trail: 1.8, push: 1.4, lift: 0.4, sound: "doom.hero.hammer", done: back });
     });
   } },
   hammerfall: { range: [0, 5.5], cd: 115, heavy: true, when: (h) => h.armed, go: (h) => { const k = h.begin(34); anim(h.e, "hero.slam"); prop(h.e, "charged", true); zone(h, k, () => V.mad(h.e.location, V.fromYaw(h.e.getRotation().y), 2), 4.6, 1, 16, { damage: 16, hue: HUE.force, push: 1.4, lift: 0.5, column: 5, fx: (dim, g) => { prop(h.e, "charged", false); sky(dim, g); slam(dim, g, COL.storm, 4.6); } }); } },
-  rally: { range: [0, 40], cd: 460, when: (h) => h.team().some((b) => hp(b.e).f < 0.6), go: (h) => { const k = h.begin(26); anim(h.e, "hero.arrive"); h.step(k, 12, () => { ring(D(h), V.up(h.e.location, 0.2), COL.gold, 14, 14); sound(D(h), "doom.hero.shield", h.e.location, 1, 0.8); for (const b of h.team()) if (V.dist(b.e.location, h.e.location) < 16) { heal(b.e, hp(b.e).max * 0.07); b.cd = {}; glow(D(h), chest(b.e), COL.gold, 1.4, 10); } }); } },
+  rally: { range: [0, 40], cd: 460, when: (h) => h.team().some((b) => hp(b.e).f < 0.6), go: (h) => { const k = h.begin(30); anim(h.e, "hero.rally"); h.step(k, 12, () => { ring(D(h), V.up(h.e.location, 0.2), COL.gold, 14, 14); sound(D(h), "doom.hero.shield", h.e.location, 1, 0.8); for (const b of h.team()) if (V.dist(b.e.location, h.e.location) < 16) { heal(b.e, hp(b.e).max * 0.07); refresh(h, b); glow(D(h), chest(b.e), COL.gold, 1.4, 10); } }); } },
   worthy_storm: { range: [0, 24], cd: 620, heavy: true, combo: "Worthy Storm", when: (h) => h.armed && !!h.friend("thor", 22), go: (h, x) => {
     const t = h.friend("thor", 22), k = h.begin(60), dim = D(h); anim(h.e, "hero.slam"); prop(h.e, "charged", true);
-    if (!t.busy) { const kt = t.begin(40); anim(t.e, "hero.cast"); t.step(kt, 38, () => {}); }
+    enlist(t, 40); anim(t.e, "hero.cast");
     for (let i = 4; i < 30; i += 5) h.step(k, i, () => t.e.isValid && bolt(dim, chest(t.e), V.up(h.e.location, 2.6), COL.storm, 0.22, 4, true));
     zone(h, k, () => (alive(x) ? x.location : h.e.location), 7.5, 4, 30, { damage: 24, hue: HUE.force, push: 2, lift: 0.7, column: 14, fx: (d, g) => { prop(h.e, "charged", false); for (let i = 0; i < 6; i++) sky(d, V.add(g, { x: Math.sin(i * 1.05) * 5, y: 0, z: Math.cos(i * 1.05) * 5 }), COL.storm, 0.3); sky(d, g, COL.white, 0.7); shake(d, g, 1, 40, 0.5); } });
   } },
   // ------------------------------------------------------------ Thor: axe, then bare hands, then the Odin-Force
   cleave: { range: [0, 4.6], cd: 60, heavy: true, when: (h) => h.armed, go: (h) => { const k = h.begin(30); anim(h.e, "hero.spin"); zone(h, k, () => h.e.location, 4.2, 1, 11, { damage: 15, push: 1.5, lift: 0.3, fx: (d, g) => { sound(d, "doom.hero.hammer", g, 0.9, 0.8); ring(d, V.up(g, 1), COL.storm, 4.2, 7, true); } }); } },
   skyfall: { range: [6, 24], cd: 140, heavy: true, when: (h) => !h.airborne, go: (h, x) => leap(h, x, { anim: "pounce", r: 4, damage: 17, height: 6, air: 16, wait: 7, color: COL.storm, fx: (d, g) => sky(d, g) }) },
-  thor_fist: { range: [0, 3.4], cd: 28, when: (h) => !h.armed, go: (h, x) => strike(h, x, { anim: "punch", hit: 12, reach: 4, damage: 11, push: 1.2, lift: 0.4, color: COL.storm }) },
+  thor_combo: { range: [0, 3.6], cd: 40, when: (h) => !h.armed, go: (h, x) => string(h, x, h.phase > 2 ? [{ anim: "punch", damage: 8 }, { anim: "hook", damage: 8 }, { anim: "uppercut", damage: 9, lift: 0.5 }, { anim: "slam", damage: 14 }] : [{ anim: "punch", damage: 8 }, { anim: "hook", damage: 9 }, { anim: "uppercut", damage: 13 }], { color: COL.storm, reach: 4 }) },
   stormcall: { range: [0, 34], cd: 150, go: (h, x) => { const k = h.begin(44); anim(h.e, "hero.cast"); for (let i = 0; i < 3 + (h.phase > 2 ? 2 : 0); i++) zone(h, k, () => (alive(x) ? V.add(x.location, V.mul(x.getVelocity(), i * 4)) : undefined), 2.4, 5 + i * 8, 15, { damage: 12, hue: HUE.force, column: 16, push: 0.6, fx: (d, g) => sky(d, g) }); } },
   chain_lightning: { range: [4, 30], cd: 70, when: (h) => !h.armed, go: (h, x) => {
     const k = h.begin(30), dim = D(h); anim(h.e, "hero.beam"); prop(h.e, "charged", h.phase > 2);
@@ -125,11 +146,24 @@ export const MOVES = {
   // ------------------------------------------------------------ Cyclops
   optic_shot: { range: [4, 36], cd: 64, sight: true, go: (h, x) => lockBeam(h, x, { windup: 15, ticks: 7, width: 0.3, damage: 13 }) },
   optic_sweep: { range: [5, 26], cd: 190, heavy: true, sight: true, go: (h, x) => lockBeam(h, x, { windup: 20, ticks: 22, width: 0.36, damage: 11, sweep: 6 }) },
-  visor_burst: { range: [0, 5], cd: 130, heavy: true, go: (h) => { const k = h.begin(30); anim(h.e, "hero.look"); prop(h.e, "charged", true); zone(h, k, () => V.mad(h.e.location, V.fromYaw(h.e.getRotation().y), 2.4), 3.8, 1, 13, { damage: 9, push: 3.2, lift: 0.6, fx: (d, g) => { prop(h.e, "charged", false); sound(d, "doom.hero.optic", g, 1, 1.3); impact(d, V.up(g, 1), COL.optic, 1.4, null); } }); } },
-  tactics: { range: [0, 40], cd: 420, when: (h) => h.team().length > 1, go: (h, x) => { const k = h.begin(20); anim(h.e, "hero.guard"); h.step(k, 8, () => { h.squad.focus = x.id; h.squad.focusUntil = now() + 200; ring(D(h), V.up(x.location, 0.1), COL.optic, 1.8, 24, true); for (const b of h.team()) b.cd = {}; if (isPlayer(x)) note(x, "§cCyclops calls you out — they converge", 50); }); } },
+  optic_barrage: { range: [5, 32], cd: 170, sight: true, go: (h, x) => {
+    const k = h.begin(44), dim = D(h); anim(h.e, "hero.beam");
+    for (let i = 0; i < 4; i++) { let q; const s = 6 + i * 8; h.step(k, s, () => { if (alive(x)) { q = V.add(chest(x), V.mul(x.getVelocity(), 5)); ring(dim, V.up(ground(dim, q, 8, 1) ?? q, 0.1), COL.optic, 1.4, 9, true); } }); h.step(k, s + 9, () => { if (!q) return; const a = V.up(h.e.location, 1.68), d = V.norm(V.sub(q, a)), b = V.mad(a, d, reach(dim, a, d, 34)), m = beam(dim, HUE.danger, 0.22); m.aim(a, b); h.hold(m); h.step(k, s + 12, () => m.end()); sound(dim, "doom.hero.optic", a, 0.8, 1.4); impact(dim, b, COL.optic, 0.6, null); for (const f of near(dim, V.lerp(a, b, 0.5), V.dist(a, b) / 2 + 2, (y) => y.id !== h.e.id && h.isFoe(y))) if (segDist(chest(f), a, b) < 0.95) hurt(f, 7 * h.might, h.e, { push: 0.4, lift: 0.1, kind: "beam" }); }); }
+  } },
+  // Steve raises his shield into the beam and splits it across everyone in front of him.
+  ricochet: { range: [4, 26], cd: 420, heavy: true, sight: true, combo: "Ricochet", when: (h) => !!h.friend("steve_rogers", 18), go: (h, x) => {
+    const s = h.friend("steve_rogers", 18), k = h.begin(50), dim = D(h); enlist(s, 46); s.block = now() + 46; anim(s.e, "hero.guard"); anim(h.e, "hero.beam"); face(h.e, s.e.location);
+    const l = [x, ...foes(dim, s.e.location, 20, h.side).filter((f) => f.id !== x.id)].slice(0, 3), spots = l.map((f) => ({ ...f.location }));
+    for (const p of spots) h.step(k, 2, () => h.hold(telegraph(dim, ground(dim, p, 8, 2) ?? p, 2.4, 24, HUE.danger)));
+    const a = h.hold(beam(dim, HUE.danger, 0.3)), out = l.map(() => h.hold(beam(dim, HUE.danger, 0.3)));
+    for (let i = 24; i < 38; i++) h.step(k, i, () => { if (!s.e.isValid) return; const m = V.mad(chest(s.e), V.dirFlat(s.e.location, spots[0]), 0.7); a.aim(V.up(h.e.location, 1.68), m); out.forEach((b, j) => b.aim(m, V.up(spots[j], 0.7))); if (i === 24) { sound(dim, "doom.hero.optic", h.e.location, 1.2); sound(dim, "doom.hero.shield", m, 1.2, 1.2); spots.forEach((p) => { impact(dim, V.up(p, 0.6), COL.optic, 1.3); for (const f of foes(dim, p, 2.7, h.side)) hurt(f, 17 * h.might, h.e, { from: m, push: 1.4, lift: 0.4, heavy: true, kind: "beam" }); }); } });
+    h.step(k, 39, () => h.letGo());
+  } },
+  visor_burst: { range: [0, 5], cd: 130, heavy: true, go: (h) => { const k = h.begin(30); anim(h.e, "hero.burst"); prop(h.e, "charged", true); zone(h, k, () => V.mad(h.e.location, V.fromYaw(h.e.getRotation().y), 2.4), 3.8, 1, 12, { damage: 9, push: 3.2, lift: 0.6, fx: (d, g) => { prop(h.e, "charged", false); sound(d, "doom.hero.optic", g, 1, 1.3); impact(d, V.up(g, 1), COL.optic, 1.4, null); } }); } },
+  tactics: { range: [0, 40], cd: 420, when: (h) => h.team().length > 1, go: (h, x) => { const k = h.begin(30); anim(h.e, "hero.point"); h.step(k, 8, () => { h.squad.focus = x.id; h.squad.focusUntil = now() + 200; ring(D(h), V.up(x.location, 0.1), COL.optic, 1.8, 24, true); for (const b of h.team()) refresh(h, b); if (isPlayer(x)) note(x, "§cCyclops calls you out — they converge", 50); }); } },
   // ------------------------------------------------------------ Magneto
   scrap_volley: { range: [5, 36], cd: 90, sight: true, go: (h, x) => {
-    const k = h.begin(44), dim = D(h), hot = !!h.friend("johnny_storm", 26); anim(h.e, "hero.cast"); prop(h.e, "charged", true); sound(dim, "doom.hero.magnet", h.e.location, 1.1);
+    const k = h.begin(44), dim = D(h), hot = !!h.friend("johnny_storm", 26); anim(h.e, "hero.volley"); prop(h.e, "charged", true); sound(dim, "doom.hero.magnet", h.e.location, 1.1);
     for (let i = 0; i < 5; i++) h.step(k, 14 + i * 4, () => { if (!alive(x)) return; const s = V.right(V.dirFlat(h.e.location, x.location)), a = V.add(V.mad(V.up(h.e.location, 2 + (i % 3) * 0.7), s, (i - 2) * 1.2), { x: 0, y: 0, z: 0 }), to = V.add(chest(x), V.mul(x.getVelocity(), 5)); fire(h.e, "debris", a, V.mul(V.norm(V.sub(to, a)), 1.35), { side: h.side, damage: (hot ? 9 : 7) * h.might, splash: hot ? 1.8 : 0, color: hot ? COL.ember : COL.magnet, life: 45, push: 0.8, onHit: hot ? (f) => f.setOnFire(2, true) : undefined }); });
     h.step(k, 36, () => prop(h.e, "charged", false));
   } },
@@ -147,9 +181,14 @@ export const MOVES = {
     });
   } },
   crush_machine: { range: [0, 60], cd: 330, when: (h) => !!h.machine(28), go: (h) => {
-    const s = h.machine(28), k = h.begin(56), dim = D(h); anim(h.e, "hero.grip"); prop(h.e, "charged", true); sound(dim, "doom.hero.magnet", h.e.location, 1.4, 0.65);
+    const s = h.machine(28), k = h.begin(56), dim = D(h); anim(h.e, "hero.crush"); prop(h.e, "charged", true); sound(dim, "doom.hero.magnet", h.e.location, 1.4, 0.65);
     for (let i = 4; i < 34; i += 4) h.step(k, i, () => s.isValid && bolt(dim, chest(h.e), V.up(s.location, 6), COL.magnet, 0.26, 4, true));
     h.step(k, 36, () => { prop(h.e, "charged", false); if (!alive(s)) return; hurt(s, 60 * h.might, h.e, { pierce: true, kind: "crush" }); brain(s)?.interrupt?.(90, true); impact(dim, V.up(s.location, 6), COL.magnet, 2, "doom.sentinel.hurt"); });
+  } },
+  // Torn plates close in from both sides: step forward or back, never sideways.
+  iron_wall: { range: [4, 24], cd: 220, heavy: true, go: (h, x) => {
+    const k = h.begin(44), dim = D(h), c = { ...x.location }, d = V.dirFlat(h.e.location, c), s = V.right(d); anim(h.e, "hero.summon"); sound(dim, "doom.hero.magnet", h.e.location, 1.3, 0.8);
+    for (let i = -2; i <= 2; i++) zone(h, k, V.mad(c, s, i * 2.8), 1.7, 2 + Math.abs(2 - Math.abs(i)) * 3, 20, { damage: 13, hue: HUE.amethyst, push: 0.3, lift: 0.9, fx: (dm, g) => { for (let j = 0; j < 4; j++) burst(dm, "shard", V.up(g, 0.5 + j * 0.8), { color: COL.steel, count: 6, size: 1.2 }); slam(dm, g, COL.magnet, 1.8); sound(dm, "doom.sentinel.hurt", g, 0.7, 0.8); } });
   } },
   iron_rain: { range: [0, 40], cd: 240, heavy: true, when: (h) => h.phase > 1, go: (h, x) => { const k = h.begin(56), c = { ...x.location }; anim(h.e, "hero.ascend"); sound(D(h), "doom.hero.magnet", h.e.location, 1.4, 0.7); for (let i = 0; i < 7; i++) zone(h, k, i ? { x: c.x + rand(-8, 8), y: c.y, z: c.z + rand(-8, 8) } : () => (alive(x) ? x.location : c), 2.6, 3 + i * 4, 20, { damage: 13, hue: HUE.amethyst, column: 7, fx: (d, g) => { slam(d, g, COL.magnet, 2.6); sound(d, "doom.sentinel.hurt", g, 0.8, 0.7); } }); } },
   // ------------------------------------------------------------ Reed Richards
@@ -159,7 +198,7 @@ export const MOVES = {
     h.step(k, 13, () => { sound(dim, "doom.hero.whoosh", h.e.location, 1, 0.7); for (const f of foes(dim, V.up(spot, 0.8), 1.9, h.side)) if (hurt(f, 11 * h.might, h.e, { push: 1.8, lift: 0.3, heavy: true, kind: "stretch" })) impact(dim, chest(f), COL.force, 0.8, "doom.hero.punch"); });
   } },
   elastic_snare: { range: [6, 20], cd: 200, go: (h, x) => { const k = h.begin(36); anim(h.e, "hero.stretch"); zone(h, k, () => x.location, 2.3, 1, 17, { damage: 5, hue: HUE.force, push: 0, lift: 0, hit: (f) => { const d = V.dirFlat(f.location, h.e.location), l = V.dist(f.location, h.e.location); try { f.applyKnockback({ x: d.x * Math.min(3.2, l * 0.3), z: d.z * Math.min(3.2, l * 0.3) }, 0.4); f.addEffect("slowness", 40, { amplifier: 2, showParticles: false }); } catch { /* gone */ } h.squad.focus = f.id; h.squad.focusUntil = now() + 80; } }); } },
-  whip_sweep: { range: [0, 6], cd: 130, heavy: true, go: (h) => { const k = h.begin(32); anim(h.e, "hero.spin"); zone(h, k, () => h.e.location, 6, 1, 12, { damage: 12, hue: HUE.force, push: 1.8, lift: 0.4, fx: (d, g) => { ring(d, V.up(g, 1), COL.force, 6, 8, true); sound(d, "doom.hero.whoosh", g, 1.2, 0.6); } }); } },
+  whip_sweep: { range: [0, 6], cd: 130, heavy: true, go: (h) => { const k = h.begin(32); anim(h.e, "hero.whip"); zone(h, k, () => h.e.location, 6, 1, 12, { damage: 12, hue: HUE.force, push: 1.8, lift: 0.4, fx: (d, g) => { ring(d, V.up(g, 1), COL.force, 6, 8, true); sound(d, "doom.hero.whoosh", g, 1.2, 0.6); } }); } },
   analyse: { range: [0, 30], cd: 360, sight: true, when: (_h, x) => isPlayer(x) && !!st(x).ward, go: (h, x) => { const k = h.begin(40), dim = D(h); anim(h.e, "hero.channel"); for (let i = 4; i < 26; i += 5) h.step(k, i, () => alive(x) && bolt(dim, chest(h.e), chest(x), COL.force, 0.12, 2, true)); h.step(k, 28, () => { if (alive(x) && st(x).ward) { st(x).ward.end(true); note(x, "§bReed has solved your ward", 50); } }); } },
   // ------------------------------------------------------------ Sue Storm
   force_spikes: { range: [3, 24], cd: 86, go: (h, x) => { const k = h.begin(44), a = { ...h.e.location }, d = V.dirFlat(a, x.location), l = V.flat(a, x.location); anim(h.e, "hero.cast"); for (let i = 0; i < 4; i++) zone(h, k, V.mad({ ...a, y: x.location.y }, d, l * (0.45 + i * 0.22)), 1.9, 2 + i * 4, 14, { damage: 10, hue: HUE.force, push: 0.4, lift: 0.7, fx: (dm, g) => { burst(dm, "shard", V.up(g, 0.5), { color: COL.force, count: 12, size: 1.6 }); glow(dm, V.up(g, 1), COL.force, 2, 7); sound(dm, "doom.hero.force", g, 0.7, 1.3); } }); } },
@@ -171,7 +210,19 @@ export const MOVES = {
   shield_ally: { range: [0, 60], cd: 280, when: (h) => !!ally(h, 24, (b) => hp(b.e).f < 0.65 && !b.shielded), go: (h) => { const b = ally(h, 24, (q) => hp(q.e).f < 0.65 && !q.shielded), k = h.begin(22), dim = D(h); anim(h.e, "hero.cast"); h.step(k, 10, () => { if (!alive(b.e)) return; const m = model(dim, b.e.location, KIND.dome, { hue: HUE.force, radius: 1.7, critical: true }); b.shielded = true; b.armor *= 0.35; sound(dim, "doom.hero.force", b.e.location, 1); let n = 0; every(1, () => { if (!b.e.isValid || b.falling || n++ > 90) { m?.end(); b.shielded = false; b.armor /= 0.35; return false; } m?.move(b.e.location); return true; }); }); } },
   vanish: { range: [0, 40], cd: 420, when: (h) => hp(h.e).f < 0.55, go: (h) => { const k = h.begin(14); anim(h.e, "hero.guard"); h.step(k, 6, () => { burst(D(h), "spark", chest(h.e), { color: COL.force, count: 14 }); h.e.addEffect("invisibility", 70, { showParticles: false }); h.e.addEffect("speed", 70, { amplifier: 1, showParticles: false }); h.away = now() + 70; }); } },
   // ------------------------------------------------------------ Johnny Storm
-  fireballs: { range: [4, 36], cd: 74, sight: true, go: (h, x) => { const k = h.begin(34), dim = D(h); anim(h.e, "hero.throw"); for (let i = 0; i < 3; i++) h.step(k, 12 + i * 5, () => { if (!alive(x)) return; const a = V.up(h.e.location, 1.5); sound(dim, "doom.hero.fire", a, 0.7, 1.2); fire(h.e, "fireball", a, V.mul(V.norm(V.sub(V.add(chest(x), V.mul(x.getVelocity(), 5)), a)), 1.05), { side: h.side, target: x, turn: 0.035, damage: 8 * h.might, splash: 2, color: COL.ember, life: 55, trail: 1.8, sound: "doom.hero.fire", onHit: (f) => f.setOnFire(3, true) }); }); } },
+  // Sue walls the target in, Johnny fills the box. The dome is the warning.
+  pressure_cooker: { range: [5, 26], cd: 480, heavy: true, combo: "Pressure Cooker", when: (h) => !!h.friend("sue_storm", 24), go: (h, x) => {
+    const s = h.friend("sue_storm", 24), k = h.begin(62), dim = D(h), g = ground(dim, x.location, 16, 2) ?? x.location; enlist(s, 50); anim(s.e, "hero.channel"); anim(h.e, "hero.beam");
+    const m = h.hold(model(dim, g, KIND.dome, { hue: HUE.force, radius: 4.4, critical: true })); sound(dim, "doom.hero.force", g, 1.3, 0.7);
+    for (let i = 6; i < 34; i += 3) h.step(k, i, () => { const a = i * 0.7; burst(dim, "ember", V.add(g, { x: Math.sin(a) * 3.4, y: 0.6 + i * 0.05, z: Math.cos(a) * 3.4 }), { color: COL.ember, count: 7, size: 1.2, critical: true }); if (s.e.isValid) bolt(dim, chest(s.e), V.up(g, 4), COL.force, 0.12, 2); });
+    zone(h, k, g, 4.4, 2, 34, { damage: 24, push: 1.4, lift: 0.8, column: 6, hit: (f) => f.setOnFire(4, true), fx: (dm, p) => { m?.end(); impact(dm, V.up(p, 1.6), COL.ember, 2.6, "doom.hero.fire"); ring(dm, V.up(p, 0.3), COL.ember, 5, 10, true); } });
+  } },
+  fire_dive: { range: [6, 24], cd: 200, heavy: true, go: (h, x) => {
+    const k = h.begin(50), dim = D(h), g = ground(dim, V.add(x.location, V.mul(x.getVelocity(), 6)), 20, 2) ?? x.location, a = { ...h.e.location }, top = V.up(g, 11); h.hold(telegraph(dim, g, 4, 29)); anim(h.e, "hero.pounce");
+    for (let i = 0; i < 29; i++) h.step(k, 1 + i, () => { const p = i < 14 ? V.lerp(a, top, (i + 1) / 14) : V.lerp(top, V.up(g, 0.6), (i - 13) / 15); steer(h.e, V.sub(p, h.e.location), 0.95); burst(dim, "trail", h.e.location, { color: COL.ember, count: 4, size: 2.4 }); });
+    h.step(k, 30, () => { h.e.clearVelocity(); impact(dim, V.up(g, 0.5), COL.ember, 2.2, "doom.hero.fire"); ring(dim, V.up(g, 0.2), COL.ember, 4, 9, true); for (const f of foes(dim, g, 4.4, h.side)) { hurt(f, 16 * h.might, h.e, { from: g, push: 1.4, lift: 0.5, heavy: true, kind: "leap" }); f.setOnFire(3, true); } });
+  } },
+  fireballs: { range: [4, 36], cd: 74, sight: true, go: (h, x) => { const k = h.begin(34), dim = D(h); anim(h.e, "hero.volley"); for (let i = 0; i < 3; i++) h.step(k, 12 + i * 5, () => { if (!alive(x)) return; const a = V.up(h.e.location, 1.5); sound(dim, "doom.hero.fire", a, 0.7, 1.2); fire(h.e, "fireball", a, V.mul(V.norm(V.sub(V.add(chest(x), V.mul(x.getVelocity(), 5)), a)), 1.05), { side: h.side, target: x, turn: 0.035, damage: 8 * h.might, splash: 2, color: COL.ember, life: 55, trail: 1.8, sound: "doom.hero.fire", onHit: (f) => f.setOnFire(3, true) }); }); } },
   fire_lane: { range: [6, 30], cd: 190, heavy: true, go: (h, x) => {
     const k = h.begin(48), a = { ...h.e.location }, c = { ...x.location }, d = V.dirFlat(a, c), start = V.mad(c, d, -9);
     for (let i = 0; i < 6; i++) zone(h, k, V.mad(start, d, i * 3.4), 2.2, 2 + i * 2, 18 + i, { damage: 10, push: 0.3, lift: 0.5, column: 4, hit: (f) => f.setOnFire(3, true), fx: (dm, g) => { impact(dm, V.up(g, 0.6), COL.ember, 1.1, "doom.hero.fire"); burst(dm, "ember", V.up(g, 1), { color: COL.ember, count: 12, size: 1.4 }); } });
@@ -179,18 +230,28 @@ export const MOVES = {
   } },
   nova: { range: [0, 16], cd: 380, heavy: true, when: (h) => hp(h.e).f < 0.6 || h.phase > 1, go: (h, x) => { const k = h.begin(66), dim = D(h), c = ground(dim, x.location, 20, 2) ?? x.location; anim(h.e, "hero.ascend"); prop(h.e, "charged", true); for (let i = 0; i < 38; i++) h.step(k, i + 1, () => { steer(h.e, V.mul(V.sub(V.up(c, 2.6), h.e.location), 0.2), 0.7); if (i % 5 === 0) burst(dim, "implode", chest(h.e), { color: COL.ember, count: 12, size: 5, critical: true }); }); zone(h, k, c, 7.5, 2, 40, { damage: 22, push: 2, lift: 0.7, column: 9, hit: (f) => f.setOnFire(4, true), fx: (dm, g) => { prop(h.e, "charged", false); impact(dm, V.up(g, 1.5), COL.ember, 3); ring(dm, V.up(g, 0.3), COL.ember, 7.5, 10, true); burst(dm, "ember", V.up(g, 1), { color: COL.ember, count: 30, size: 4 }); } }); } },
   // ------------------------------------------------------------ Ben Grimm
-  clobber: { range: [0, 3.6], cd: 46, go: (h, x) => strike(h, x, { anim: "punch", hit: 12, reach: 4.2, damage: 14, push: 2.6, lift: 0.5, heavy: true, pitch: 0.7, color: COL.ember }) },
+  clobber_combo: { range: [0, 3.8], cd: 62, go: (h, x) => string(h, x, [{ anim: "punch", damage: 9 }, { anim: "hook", damage: 10 }, { anim: "uppercut", damage: 15, push: 2.6, lift: 0.7, sound: "doom.sentinel.stomp" }], { reach: 4.4, pitch: 0.7, color: COL.ember, gap: 15 }) },
   ground_slam: { range: [0, 8], cd: 140, heavy: true, go: (h) => { const k = h.begin(38); anim(h.e, "hero.slam"); prop(h.e, "charged", true); zone(h, k, () => h.e.location, 6.8, 1, 16, { damage: 17, push: 1.3, lift: 0.8, fx: (d, g) => { prop(h.e, "charged", false); slam(d, g, COL.ember, 6.8); sound(d, "doom.sentinel.stomp", g, 1, 1.3); } }); } },
   boulder: { range: [8, 30], cd: 140, heavy: true, sight: true, go: (h, x) => { const k = h.begin(34), dim = D(h); anim(h.e, "hero.throw"); burst(dim, "shard", h.e.location, { color: COL.steel, count: 10, size: 2 }); h.step(k, 3, () => alive(x) && ring(dim, V.up(x.location, 0.1), COL.danger, 2.6, 12, true)); h.step(k, 13, () => { if (!alive(x)) return; const a = V.up(h.e.location, 2.6), to = V.add(chest(x), V.mul(x.getVelocity(), 7)); fire(h.e, "debris", a, V.mul(V.norm(V.sub(to, a)), 1.25), { side: h.side, damage: 15 * h.might, splash: 2.6, heavy: true, color: COL.steel, life: 45, trail: 2, push: 1.6, lift: 0.4, sound: "doom.sentinel.stomp" }); }); } },
   charge: { range: [6, 18], cd: 210, heavy: true, go: (h, x) => rush(h, x, { windup: 16, ticks: 14, speed: 0.9, len: 13, r: 2.3, damage: 15, color: COL.ember, sound: "doom.sentinel.stomp" }) },
-  fastball: { range: [9, 28], cd: 420, heavy: true, combo: "Elastic Slingshot", when: (h) => !!h.friend("reed_richards", 12), go: (h, x) => { const r = h.friend("reed_richards", 12); if (!r.busy) { r.begin(20); anim(r.e, "hero.stretch"); } leap(h, x, { anim: "pounce", r: 5.2, damage: 22, height: 7, wait: 13, air: 15, total: 50, color: COL.ember, sound: "doom.sentinel.stomp" }); } },
+  fastball: { range: [9, 28], cd: 420, heavy: true, combo: "Elastic Slingshot", when: (h) => !!h.friend("reed_richards", 12), go: (h, x) => { const r = h.friend("reed_richards", 12); enlist(r, 20); anim(r.e, "hero.stretch"); leap(h, x, { anim: "pounce", r: 5.2, damage: 22, height: 7, wait: 13, air: 15, total: 50, color: COL.ember, sound: "doom.sentinel.stomp" }); } },
   // ------------------------------------------------------------ Gambit
-  card_fan: { range: [3, 28], cd: 54, sight: true, go: (h, x) => { const k = h.begin(26), dim = D(h); anim(h.e, "hero.throw"); h.step(k, 12, () => { if (!alive(x)) return; const a = V.up(h.e.location, 1.5), d = V.norm(V.sub(V.add(chest(x), V.mul(x.getVelocity(), 4)), a)), s = V.right(V.norm({ x: d.x, y: 0, z: d.z })); for (const q of [-0.16, 0, 0.16]) fire(h.e, "card", a, V.mul(V.norm(V.mad(d, s, q)), 1.4), { side: h.side, damage: 7 * h.might, splash: 1.6, color: COL.card, life: 40, sound: "doom.hero.card" }); sound(dim, "doom.hero.card", a, 0.8, 1.3); }); } },
-  staff_vault: { range: [4, 15], cd: 130, heavy: true, go: (h, x) => leap(h, x, { anim: "pounce", r: 3, damage: 12, height: 4, air: 12, wait: 5, color: COL.card, sound: "doom.hero.card" }) },
-  ace: { range: [0, 24], cd: 220, heavy: true, go: (h, x) => { const k = h.begin(50), c = { ...x.location }; anim(h.e, "hero.throw"); for (let i = 0; i < 5; i++) zone(h, k, i === 4 ? c : { x: c.x + Math.sin(i * 1.571) * 4.4, y: c.y, z: c.z + Math.cos(i * 1.571) * 4.4 }, 2.3, 6 + i, 14 + i * 4, { damage: 11, hue: HUE.amethyst, lift: 0.4, fx: (d, g) => { impact(d, V.up(g, 0.5), COL.card, 1.1, "doom.hero.card"); } }); } },
+  card_fan: { range: [3, 28], cd: 54, sight: true, go: (h, x) => { const k = h.begin(26), dim = D(h); anim(h.e, "hero.cards"); h.step(k, 12, () => { if (!alive(x)) return; const a = V.up(h.e.location, 1.5), d = V.norm(V.sub(V.add(chest(x), V.mul(x.getVelocity(), 4)), a)), s = V.right(V.norm({ x: d.x, y: 0, z: d.z })); for (const q of [-0.16, 0, 0.16]) fire(h.e, "card", a, V.mul(V.norm(V.mad(d, s, q)), 1.4), { side: h.side, damage: 7 * h.might, splash: 1.6, color: COL.card, life: 40, sound: "doom.hero.card" }); sound(dim, "doom.hero.card", a, 0.8, 1.3); }); } },
+  staff_vault: { range: [4, 15], cd: 130, heavy: true, go: (h, x) => leap(h, x, { anim: "vault", r: 3, damage: 13, height: 4, air: 12, wait: 5, color: COL.card, sound: "doom.hero.card" }) },
+  staff_combo: { range: [0, 3.4], cd: 60, go: (h, x) => string(h, x, [{ anim: "hook", damage: 6 }, { anim: "spin", damage: 7 }, { anim: "slam", damage: 11 }], { color: COL.card, reach: 3.8 }) },
+  // Magneto holds the iron, Gambit lights it.
+  charged_scrap: { range: [6, 32], cd: 460, heavy: true, sight: true, combo: "Charged Iron", when: (h) => !!h.friend("magneto", 28), go: (h, x) => {
+    const m = h.friend("magneto", 28), k = h.begin(58), dim = D(h); enlist(m, 54); anim(m.e, "hero.summon"); anim(h.e, "hero.cards"); prop(m.e, "charged", true);
+    for (let i = 4; i < 20; i += 4) h.step(k, i, () => m.e.isValid && bolt(dim, chest(h.e), V.up(m.e.location, 3), COL.card, 0.18, 3, true));
+    for (let i = 0; i < 7; i++) h.step(k, 22 + i * 4, () => { if (!alive(x) || !m.e.isValid) return; const a = V.add(m.e.location, { x: rand(-2.5, 2.5), y: rand(2, 4), z: rand(-2.5, 2.5) }), to = V.add(chest(x), V.mul(x.getVelocity(), 6)); fire(h.e, "debris", a, V.mul(V.norm(V.sub(to, a)), 1.3), { side: h.side, damage: 9 * h.might, splash: 2.4, color: COL.card, life: 45, push: 0.8, sound: "doom.hero.card" }); sound(dim, "doom.hero.card", a, 0.7, 1.2); });
+    h.step(k, 54, () => m.e.isValid && prop(m.e, "charged", false));
+  } },
+  ace: { range: [0, 24], cd: 220, heavy: true, go: (h, x) => { const k = h.begin(50), c = { ...x.location }; anim(h.e, "hero.cards"); for (let i = 0; i < 5; i++) zone(h, k, i === 4 ? c : { x: c.x + Math.sin(i * 1.571) * 4.4, y: c.y, z: c.z + Math.cos(i * 1.571) * 4.4 }, 2.3, 6 + i, 14 + i * 4, { damage: 11, hue: HUE.amethyst, lift: 0.4, fx: (d, g) => { impact(d, V.up(g, 0.5), COL.card, 1.1, "doom.hero.card"); } }); } },
   // ------------------------------------------------------------ Shuri, the Black Panther
-  claws: { range: [0, 3], cd: 40, go: (h, x) => { const k = h.begin(28), dim = D(h); anim(h.e, "hero.punch"); for (let i = 0; i < 3; i++) h.step(k, 11 + i * 5, () => { if (i === 1) anim(h.e, "hero.punch"); if (alive(x) && V.dist(x.location, h.e.location) < 3.6) { hurt(x, (5 + i * 2) * h.might, h.e, { push: i === 2 ? 0.9 : 0.1, lift: i === 2 ? 0.3 : 0, kind: "melee" }); burst(dim, "spark", chest(x), { color: COL.panther, count: 6 }); sound(dim, "doom.hero.claw", x.location, 0.8, 1 + i * 0.1); } }); } },
+  claws: { range: [0, 3], cd: 40, go: (h, x) => { const k = h.begin(28), dim = D(h); anim(h.e, "hero.claw"); for (let i = 0; i < 3; i++) h.step(k, 11 + i * 5, () => { if (alive(x) && V.dist(x.location, h.e.location) < 3.6) { hurt(x, (5 + i * 2) * h.might, h.e, { push: i === 2 ? 0.9 : 0.1, lift: i === 2 ? 0.3 : 0, kind: "melee" }); burst(dim, "spark", chest(x), { color: COL.panther, count: 6 }); sound(dim, "doom.hero.claw", x.location, 0.8, 1 + i * 0.1); } }); } },
   pounce: { range: [4, 14], cd: 96, go: (h, x) => leap(h, x, { anim: "pounce", r: 2.4, damage: 12, height: 3, air: 11, wait: 5, total: 28, color: COL.panther, sound: "doom.hero.claw" }) },
+  // Steve braces, she runs up the shield and comes down on Doom.
+  launch_pad: { range: [6, 24], cd: 400, heavy: true, combo: "Launch Pad", when: (h) => !!h.friend("steve_rogers", 12), go: (h, x) => { const s = h.friend("steve_rogers", 12); enlist(s, 30); anim(s.e, "hero.boost"); sound(D(h), "doom.hero.shield", s.e.location, 1, 1.2); leap(h, x, { anim: "pounce", r: 4, damage: 20, height: 9, wait: 14, air: 17, total: 52, color: COL.panther, sound: "doom.hero.claw" }); } },
   kinetic_burst: { range: [0, 6.5], cd: 60, heavy: true, when: (h) => h.stored > 45, go: (h) => { const k = h.begin(34); anim(h.e, "hero.slam"); prop(h.e, "charged", true); const s = Math.min(h.stored, 110); h.stored = 0; zone(h, k, () => h.e.location, 5.8, 1, 16, { damage: 9 + s * 0.13, hue: HUE.amethyst, push: 2.2, lift: 0.5, fx: (d, g) => { prop(h.e, "charged", false); ring(d, V.up(g, 0.5), COL.panther, 5.8, 9, true); impact(d, V.up(g, 1), COL.panther, 1.8, "doom.doom.repulse"); } }); } },
 };
 

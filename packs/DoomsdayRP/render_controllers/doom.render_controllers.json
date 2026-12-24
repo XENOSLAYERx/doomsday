@@ -68,43 +68,32 @@
     "Texture.default"
    ]
   },
-  "controller.render.doom.suit_arms": {
-   "geometry": "Geometry.default",
+  "controller.render.doom.vehicle": {
+   "geometry": "Array.kinds[q.property('doom:kind')]",
    "materials": [
     {
      "*": "Material.default"
     }
    ],
    "textures": [
-    "Texture.default"
+    "Array.skins[q.property('doom:kind')]"
    ],
-   "part_visibility": [
-    {
-     "*": "!c.is_first_person"
+   "arrays": {
+    "textures": {
+     "Array.skins": [
+      "Texture.quinjet",
+      "Texture.xjet",
+      "Texture.fantasticar"
+     ]
     },
-    {
-     "rightArm": true
-    },
-    {
-     "leftArm": true
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.quinjet",
+      "Geometry.xjet",
+      "Geometry.fantasticar"
+     ]
     }
-   ]
-  },
-  "controller.render.doom.suit_hidden_fp": {
-   "geometry": "Geometry.default",
-   "materials": [
-    {
-     "*": "Material.default"
-    }
-   ],
-   "textures": [
-    "Texture.default"
-   ],
-   "part_visibility": [
-    {
-     "*": "!c.is_first_person"
-    }
-   ]
+   }
   },
   "controller.render.doom.sentinel": {
    "geometry": "Geometry.default",
@@ -186,7 +175,8 @@
       "Geometry.beam"
      ]
     }
-   }
+   },
+   "ignore_lighting": true
   },
   "controller.render.doom.projectile": {
    "geometry": "Array.kinds[q.property('doom:kind')]",

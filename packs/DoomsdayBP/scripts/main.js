@@ -18,7 +18,7 @@ import { ENCOUNTERS, cancel, start, startDirector } from "./heroes/director.js";
 import { startHeroes } from "./heroes/hero.js";
 import { crippled, found, startLatveria } from "./world/latveria.js";
 import { openGrimoire } from "./ui/grimoire.js";
-import { dropHud, hud } from "./ui/hud.js";
+import { dropHud, hud, startHud } from "./ui/hud.js";
 import { restoreInput } from "./ui/cinema.js";
 
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
@@ -47,7 +47,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
 world.afterEvents.worldLoad.subscribe(() => {
   startGovernor(); startTrio(); startSentinels(); startHeroes(); startLatveria(); startUnits();
   startCombat(); startProjectiles(); startAbilities(); startSuit(); startFlight(); startDirector();
-  startDebug(); after(20, sweepOrphans);
+  startDebug(); startHud(); after(20, sweepOrphans);
   for (const p of players()) restoreInput(p);
 
   world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
@@ -68,9 +68,9 @@ world.afterEvents.worldLoad.subscribe(() => {
         if (!alive(p)) continue;
         const s = st(p);
         if (t - s.spent > DOOM.regenDelay) s.power = Math.min(DOOM.power, s.power + (DOOM.regenPerSec / 5) * (crippled("lab") ? 0.7 : 1));
-        hud(p);
-      } catch (e) { report("hud", e); }
+      } catch (e) { report("power", e); }
     }
+    for (const p of players()) try { hud(p); } catch (e) { report("hud", e); }
   }, 4);
   system.runInterval(() => { for (const p of dooms()) saveDominion(p); }, 1200);
 });

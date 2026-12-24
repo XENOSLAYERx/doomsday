@@ -70,7 +70,7 @@ export function hostile(side, e) {
   if (side === "monster") return true;
   return e.typeId !== "minecraft:player" || playable(e);
 }
-const NOT = ["minecraft:item", "minecraft:xp_orb", "minecraft:arrow", "minecraft:painting", "minecraft:armor_stand", "doom:fx", "doom:projectile", "doom:throne"];
+const NOT = ["minecraft:item", "minecraft:xp_orb", "minecraft:arrow", "minecraft:painting", "minecraft:armor_stand", "doom:fx", "doom:projectile", "doom:throne", "doom:vehicle"];
 export function near(dim, loc, r, test) {
   const out = [];
   for (const e of dim.getEntities({ location: loc, maxDistance: r, excludeTypes: NOT })) if (alive(e) && (!test || test(e))) out.push(e);

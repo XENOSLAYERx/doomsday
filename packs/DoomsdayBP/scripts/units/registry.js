@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { prop } from "../core/fx.js";
 import { benign, now, report } from "../core/util.js";
 
 /** Every scripted unit has exactly one brain, keyed by entity id. Brains are rebuilt from entity state after a reload. */
@@ -27,7 +28,9 @@ export function startUnits() {
       i++;
       if (!b.e.isValid) { drop(id); continue; }
       // Far or idle units think less often; anything mid-attack always gets full rate so timings never drift.
-      if (!b.busy && b.lod > 1 && (t + i) % b.lod) continue;
+      if (!b.busy && !b.staged && b.lod > 1 && (t + i) % b.lod) continue;
+      const mood = !b.falling && !b.staged && (b.target || b.busy) ? 1 : 0; // the client leans, raises fists and loosens cloth from this
+      if (b.kind !== "sentinel" && mood !== b.mood) { b.mood = mood; prop(b.e, "mood", mood); }
       try { b.tick(t); } catch (x) { if (!benign(x)) report("tick " + b.e.typeId, x); }
     }
   }, 1);

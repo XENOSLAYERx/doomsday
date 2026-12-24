@@ -6,6 +6,8 @@ from core import *
 from paint import *
 from heroes import ROSTER
 from misc import PROJ, HUES
+from pixel import Grid, tone
+import anims, held, vehicles
 
 AN = "animation.doom."
 FX = ["telegraph", "portal", "dome", "incursion", "sigil", "beam"]
@@ -15,13 +17,22 @@ FLYERS = {"thor", "magneto", "sue_storm", "johnny_storm"}
 ABILITIES = ["emerald_ray", "repulse", "missiles", "halt", "ward", "unmake", "rune_step", "raise"]
 
 
-def client(ident, geo, tex, anims, animate, rc, egg=None, textures=None, geometry=None, scripts=None, locators=None):
-    d = {"identifier": "doom:" + ident, "materials": {"default": "entity_emissive_alpha"},
+def client(ident, geo, tex, anims_, animate, rc, egg=None, textures=None, geometry=None, scripts=None, material="entity_emissive_alpha", acts=None):
+    an = {k: AN + v for k, v in anims_.items()}
+    if acts: an["acts"] = f"controller.animation.doom.{acts}"
+    d = {"identifier": "doom:" + ident, "materials": {"default": material},
          "textures": textures or {"default": tex}, "geometry": geometry or {"default": geo},
-         "animations": {k: AN + v for k, v in anims.items()}, "scripts": {"animate": animate, **(scripts or {})}, "render_controllers": [rc]}
-    if egg:
-        d["spawn_egg"] = {"base_color": egg[0], "overlay_color": egg[1]}
+         "animations": an, "scripts": {**(scripts or {}), "animate": animate}, "render_controllers": [rc]}
+    if egg: d["spawn_egg"] = {"base_color": egg[0], "overlay_color": egg[1]}
     write_json(os.path.join(RP, f"entity/{ident}.entity.json"), {"format_version": "1.10.0", "minecraft:client_entity": {"description": d}})
+
+
+def smooth(air=True):
+    """Every state change eases in over about a fifth of a second, so poses flow instead of popping."""
+    ease = lambda v, to, k=1: f"v.{v} = v.{v} + (({to}) - v.{v}) * math.min(q.delta_time * {10 * k:g}, 1);"
+    return {"initialize": ["v.act = 0; v.busy = 0; v.busy_to = 0; v.fight = 0; v.air = 0; v.glow = 0; v.run = 0;"],
+            "pre_animation": [ease("busy", "v.busy_to", 1.4), ease("fight", "q.property('doom:mood') == 1"), ease("glow", "q.property('doom:charged')"), *([ease("air", "q.property('doom:airborne')")] if air else []),
+                              ease("run", "math.clamp(q.modified_move_speed * 1.25, 0, 1) * (1 - v.air)", 1.2)]}
 
 
 def controllers():
@@ -31,14 +42,14 @@ def controllers():
         "controller.render.doom.basic": base(),
         "controller.render.doom.unit": base(overlay_color=warn),
         "controller.render.doom.armed": base(overlay_color=warn, part_visibility=[{"*": True}, {"mjolnir": "q.property('doom:armed')"}, {"stormbreaker": "q.property('doom:armed')"}]),
+        # Like every vanilla armour piece: no conditions. A first-person rule here hid everything but the arms on phones.
         "controller.render.doom.suit": base(),
-        "controller.render.doom.suit_arms": base(part_visibility=[{"*": "!c.is_first_person"}, {"rightArm": True}, {"leftArm": True}]),
-        "controller.render.doom.suit_hidden_fp": base(part_visibility=[{"*": "!c.is_first_person"}]),
+        "controller.render.doom.vehicle": base(arrays={"textures": {"Array.skins": ["Texture." + k for k in vehicles.KINDS]}, "geometries": {"Array.kinds": ["Geometry." + k for k in vehicles.KINDS]}}, geometry="Array.kinds[q.property('doom:kind')]", textures=["Array.skins[q.property('doom:kind')]"]),
         "controller.render.doom.sentinel": base(arrays={"textures": {"Array.skins": ["Texture.default", "Texture.damaged", "Texture.heavy"]}}, textures=["Array.skins[q.property('doom:variant')]"], overlay_color=warn, part_visibility=[
             {"*": True}, {"wreck": "q.property('doom:variant') == 1"}, {"eyes_green": "q.property('doom:allegiance') == 0 && !q.property('doom:dormant')"}, {"eyes_off": "q.property('doom:dormant')"},
             {"leftFore": "q.property('doom:variant') != 1"}, {"leftHand": "q.property('doom:variant') != 1"}, {"leftFingers": "q.property('doom:variant') != 1"}]),
         "controller.render.doom.fx": base(arrays={"textures": {"Array.hues": ["Texture." + h for h in HUE_ORDER]}, "geometries": {"Array.kinds": ["Geometry." + k for k in FX]}},
-                                          geometry="Array.kinds[q.property('doom:kind')]", textures=["Array.hues[q.property('doom:hue')]"]),
+                                          geometry="Array.kinds[q.property('doom:kind')]", textures=["Array.hues[q.property('doom:hue')]"], ignore_lighting=True),
         "controller.render.doom.projectile": base(arrays={"geometries": {"Array.kinds": ["Geometry." + k for k in PROJ]}}, geometry="Array.kinds[q.property('doom:kind')]"),
     }
     write_json(os.path.join(RP, "render_controllers/doom.render_controllers.json"), {"format_version": "1.8.0", "render_controllers": rc})
@@ -47,113 +58,87 @@ def controllers():
 def entities():
     controllers()
     eggs = dict(emerald=("#1f6b45", "#aeb7ba"), amethyst=("#53307c", "#8f8ca0"), heliodor=("#a4561f", "#c98f45"))
+    ctl = anims.controller("haazareth", "haazareth", list(anims.ACTS["haazareth"])); ctl.update(anims.controller("sentinel", "sentinel", list(anims.ACTS["sentinel"]))); ctl.update(anims.controller("guard", "guard", list(anims.ACTS["guard"])))
+    W = {n: "haazareth." + n for n in anims.ACTS["haazareth"]}
     for k, e in eggs.items():
-        client("haazareth_" + k, f"geometry.doom.haazareth_{k}", f"textures/entity/haazareth_{k}", dict(idle="haazareth.idle_" + k, look="hero.look"), ["idle", "look"], "controller.render.doom.basic", e)
-    client("sentinel", "geometry.doom.sentinel", None, dict(idle="sentinel.idle", walk="sentinel.walk", dormant="sentinel.dormant"),
-           [{"idle": "!q.property('doom:dormant')"}, {"walk": "!q.property('doom:dormant')"}, {"dormant": "q.property('doom:dormant')"}], "controller.render.doom.sentinel", ("#5b2f73", "#a9b0b6"),
-           textures=dict(default="textures/entity/sentinel", damaged="textures/entity/sentinel_damaged", heavy="textures/entity/sentinel_heavy"))
+        an = {**W, "float": "haazareth.float_" + k, "calm": "haazareth.idle_" + k, "fight": "haazareth.battle", "glide": "haazareth.glide", "look": "hero.look"}
+        if k != "amethyst": an["spectral"] = "haazareth.cast"
+        client("haazareth_" + k, f"geometry.doom.haazareth_{k}", f"textures/entity/haazareth_{k}", an, ["float", "glide", {"look": "1 - v.busy * .6"}, {"calm": "(1 - v.busy) * (1 - v.fight)"}, {"fight": "(1 - v.busy) * v.fight"}, "acts"], "controller.render.doom.basic", e, scripts=smooth(False), acts="haazareth")
+    client("sentinel", "geometry.doom.sentinel", None, {**{n: "sentinel." + n for n in anims.ACTS["sentinel"]}, "idle": "sentinel.idle", "walk": "sentinel.walk", "dormant": "sentinel.dormant"},
+           [{"idle": "!q.property('doom:dormant')"}, {"walk": "!q.property('doom:dormant')"}, {"dormant": "q.property('doom:dormant')"}, "acts"], "controller.render.doom.sentinel", ("#5b2f73", "#a9b0b6"),
+           textures=dict(default="textures/entity/sentinel", damaged="textures/entity/sentinel_damaged", heavy="textures/entity/sentinel_heavy"), scripts={"initialize": ["v.act = 0; v.busy_to = 0;"]}, acts="sentinel")
     hero_eggs = dict(steve_rogers=("#1b1d21", "#a3222c"), thor=("#8e1a22", "#b7c0ca"), cyclops=("#1f3f7d", "#e0b02f"), magneto=("#7c1420", "#5b2f73"), reed_richards=("#dfe5ea", "#2c5d92"), sue_storm=("#3a78b5", "#e0c27a"),
                      johnny_storm=("#e2380f", "#ffe98a"), ben_grimm=("#c56f33", "#2c5d92"), gambit=("#5b3d28", "#ff4fa0"), shuri=("#17181d", "#c8b06a"))
-    extra = dict(thor=("odin",), magneto=("scrap",), johnny_storm=("flames",), cyclops=("visor",))
+    extra = dict(thor="odin", magneto="scrap", johnny_storm="flames"); hover = dict(thor="thor", magneto="magneto", sue_storm="sue", johnny_storm="johnny")
+    only = dict(stretch={"reed_richards"}, whip={"reed_richards"}, beam={"cyclops"}, burst={"cyclops"}, claw={"shuri"}, vault={"gambit"}, cards={"gambit"})
     for h in ROSTER:
-        an = dict(idle="hero.idle", look="hero.look", move="hero.move", air="hero.air", cape="hero.cape", hover="hero.hover", **{e: "hero." + e for e in extra.get(h, ())})
-        air = "hover" if h in FLYERS else "air"
-        cape = ["cape"] if h in ("thor", "magneto", "gambit") else []
-        if not cape: an.pop("cape")
-        an.pop("air" if air == "hover" else "hover")
-        client(h, f"geometry.doom.{h}", f"textures/entity/hero_{h}", an, [{"idle": "!q.property('doom:airborne')"}, "look", *cape, {"move": "!q.property('doom:airborne')"}, {air: "q.property('doom:airborne')"}, *extra.get(h, ())], "controller.render.doom." + ("armed" if h in ("thor", "steve_rogers") else "unit"), hero_eggs[h])
-    client("latverian_guard", "geometry.doom.latverian_guard", "textures/entity/latverian_guard", dict(idle="hero.idle", look="hero.look", move="hero.move", stance="guard.stance"), ["idle", "look", "move", "stance"], "controller.render.doom.unit", ("#2b4a35", "#5a646a"))
+        acts = [n for n in anims.ACTS["hero"] if h in only.get(n, {h})]; ctl.update(anims.controller("act_" + h, "hero", acts, {"sig": "sig_" + h}))
+        an = {**{n: "hero." + ("sig_" + h if n == "sig" else n) for n in acts}, "calm": "hero.calm_" + h, "fight": "hero.fight_" + h, "run": "hero.run", "look": "hero.look", "hover": "hero.hover_" + hover.get(h, "sue")}
+        play = [{"look": "1 - v.busy * .5"}, {"calm": "(1 - v.busy) * (1 - v.fight) * (1 - v.air) * (1 - v.run)"}, {"fight": "(1 - v.busy) * v.fight * (1 - v.air) * (1 - v.run)"}, {"run": "v.run * (1 - v.busy * .75)"}, {"hover": "v.air * (1 - v.busy * .8)"}, "acts"]
+        if h in ("thor", "magneto", "reed_richards", "gambit"): an["cloth"] = "hero.cloth_" + h; play.append("cloth")
+        if h in extra: an[extra[h]] = "hero." + extra[h]; play.append(extra[h])
+        client(h, f"geometry.doom.{h}", f"textures/entity/hero_{h}", an, play, "controller.render.doom." + ("armed" if h in ("thor", "steve_rogers") else "unit"), hero_eggs[h], scripts=smooth(), acts="act_" + h)
+    client("latverian_guard", "geometry.doom.latverian_guard", "textures/entity/latverian_guard", {**{n: "guard." + n for n in anims.ACTS["guard"]}, "look": "hero.look", "run": "hero.run", "calm": "guard.calm", "fight": "guard.fight"},
+           ["look", {"calm": "(1 - v.busy) * (1 - v.fight) * (1 - v.run)"}, {"fight": "(1 - v.busy) * v.fight * (1 - v.run)"}, {"run": "v.run * (1 - v.busy * .6)"}, "acts"], "controller.render.doom.unit", ("#2b4a35", "#5a646a"), scripts=smooth(False), acts="guard")
+    d = os.path.join(RP, "animation_controllers"); write_json(os.path.join(d, "doom.animation_controllers.json"), {"format_version": "1.10.0", "animation_controllers": ctl})
     client("throne", "geometry.doom.throne", "textures/entity/throne", {}, [], "controller.render.doom.basic")
+    # slime_outer is vanilla's own see-through mob material; with ignore_lighting the effects read as light, not as coloured glass
     client("fx", None, None, {k: "fx." + k for k in ("scale", "telegraph", "sigil", "portal", "dome", "incursion", "beam")},
            [{"scale": "q.property('doom:kind') != 5"}] + [{k: f"q.property('doom:kind') == {i}"} for i, k in enumerate(FX)], "controller.render.doom.fx",
-           textures={h: f"textures/entity/fx_{h}" for h in HUE_ORDER}, geometry={k: f"geometry.doom.fx_{k}" for k in FX})
+           textures={h: f"textures/entity/fx_{h}" for h in HUE_ORDER}, geometry={k: f"geometry.doom.fx_{k}" for k in FX}, material="slime_outer")
     client("projectile", None, "textures/entity/projectiles", dict(aim="fx.aim", spin="fx.spin_y", tumble="fx.tumble"),
            [{"spin": "q.property('doom:kind') == 2"}, {"tumble": "q.property('doom:kind') == 1 || q.property('doom:kind') == 5"}, {"aim": "q.property('doom:kind') == 0 || q.property('doom:kind') == 3 || q.property('doom:kind') == 4 || q.property('doom:kind') == 6"}],
            "controller.render.doom.projectile", geometry={k: f"geometry.doom.p_{k}" for k in PROJ})
+    client("vehicle", None, None, dict(hover="vehicle.hover"), ["hover"], "controller.render.doom.vehicle", textures={k: "textures/entity/" + k for k in vehicles.KINDS}, geometry={k: "geometry.doom." + k for k in vehicles.KINDS},
+           scripts={"initialize": ["v.ramp = 0; v.thrust = 1; v.ramp_angle = " + " + ".join(f"(q.property('doom:kind') == {i}) * {vehicles.RAMP[k]}" for i, k in enumerate(vehicles.KINDS)) + ";"],
+                    "pre_animation": [f"v.ramp_angle = " + " + ".join(f"(q.property('doom:kind') == {i}) * {vehicles.RAMP[k]}" for i, k in enumerate(vehicles.KINDS)) + ";", "v.ramp = v.ramp + (q.property('doom:ramp') - v.ramp) * math.min(q.delta_time * 3, 1);", "v.thrust = v.thrust + (q.property('doom:thrust') - v.thrust) * math.min(q.delta_time * 5, 1);"]})
 
 
 def attachables():
-    for piece, layer, rc in (("helm", "helmet", "suit_hidden_fp"), ("chest", "chest", "suit_arms"), ("legs", "leg", "suit_hidden_fp"), ("boots", "boot", "suit_hidden_fp")):
+    for piece, layer in (("helm", "helmet"), ("chest", "chest"), ("legs", "leg"), ("boots", "boot")):
         d = {"identifier": f"doom:{piece}", "materials": {"default": "entity_emissive_alpha", "enchanted": "entity_emissive_alpha"}, "textures": {"default": "textures/entity/doom_suit", "enchanted": "textures/misc/enchanted_item_glint"},
-             "geometry": {"default": f"geometry.doom.{piece}"}, "scripts": {"parent_setup": f"variable.{layer}_layer_visible = 0.0;"}, "render_controllers": ["controller.render.doom." + rc]}
+             "geometry": {"default": f"geometry.doom.{piece}"}, "scripts": {"parent_setup": f"variable.{layer}_layer_visible = 0.0;"}, "render_controllers": ["controller.render.doom.suit"]}
         if piece == "chest":
             d["animations"] = {"cloak": AN + "suit.cloak"}
             d["scripts"]["animate"] = ["cloak"]
         write_json(os.path.join(RP, f"attachables/{piece}.json"), {"format_version": "1.10.0", "minecraft:attachable": {"description": d}})
-    # one focus model, recoloured per ability; a hovering core with a counter-rotating halo above the gauntlet
-    hues = dict(emerald_ray=("#35ff7a", "#eafff0"), repulse=("#7fe9ff", "#ffffff"), missiles=("#ff9d3d", "#fff6de"), halt=("#ffe08a", "#fffdf0"), ward=("#2fd8a0", "#e6fff6"), unmake=("#2b3a30", "#6dffa6"), rune_step=("#8affc0", "#ffffff"), **{"raise": ("#b45cff", "#f6e6ff")}, grimoire=("#35ff7a", "#eafff0"))
-    for a, (c, k) in hues.items():
-        m = Model("focus_" + a, density=4, bounds=(2, 3, .8))
-        m.bone("focus", (-6, 11, -2), binding="q.item_slot_to_bone_name(c.item_slot)")
-        if a == "grimoire":
-            m.bone("orb", (-6, 13, -3), "focus")
-            cover, page = leather("#1d3b29"), flat("#e6dcc0", .06)
-            for s in (-1, 1):
-                m.cube("focus", (-6 + (0 if s > 0 else -5), 9.6, -6), (5, .7, 7), cover, rot=(0, 0, s * -14), pivot=(-6, 9.6, -3))
-                m.cube("focus", (-6 + (.1 if s > 0 else -4.7), 10.3, -5.7), (4.6, .6, 6.4), page, faces={"up": runes(page, "#1c7a44", 3, 5, a=1)}, rot=(0, 0, s * -14), pivot=(-6, 9.6, -3))
-            m.cube("orb", (-6.7, 13, -3.7), (1.4, 1.4, 1.4), glow(c, k))
-        else:
-            m.bone("orb", (-6, 8.4, -3), "focus")
-            m.bone("halo", (-6, 8.4, -3), "focus")
-            m.cube("orb", (-7.1, 7.3, -4.1), (2.2, 2.2, 2.2), glow(c, k))
-            m.cube("orb", (-6.7, 7.7, -3.7), (1.4, 1.4, 1.4), glow(k, c), .5, rot=(45, 45, 0))
-            for r in range(4):
-                m.cube("halo", (-6.6, 8.2, -6.1), (1.2, .4, .5), glow(c, k), rot=(0, r * 90, 0), pivot=(-6, 8.4, -3))
-        m.bake()
-        m.save(f"models/entity/focus_{a}.geo.json", f"textures/entity/focus_{a}.png", [(f"geometry.doom.focus_{a}", None)])
+    for a in held.NAMES:
+        held.build(a); k = "book_" if a == "grimoire" else ""
         write_json(os.path.join(RP, f"attachables/{a}.json"), {"format_version": "1.10.0", "minecraft:attachable": {"description": {
             "identifier": f"doom:{a}", "materials": {"default": "entity_emissive_alpha", "enchanted": "entity_emissive_alpha"}, "textures": {"default": f"textures/entity/focus_{a}", "enchanted": "textures/misc/enchanted_item_glint"},
-            "geometry": {"default": f"geometry.doom.focus_{a}"}, "animations": {"first": AN + "held.first", "third": AN + "held.third"},
+            "geometry": {"default": f"geometry.doom.focus_{a}"}, "animations": {"first": AN + f"held.{k}first", "third": AN + f"held.{k}third"},
             "scripts": {"animate": [{"first": "c.is_first_person"}, {"third": "!c.is_first_person"}]}, "render_controllers": ["controller.render.doom.basic"]}}})
 
 
-# ------------------------------------------------------------------ icons (32x32, dark outline, readable at hotbar size)
+# ------------------------------------------------------------------ icons: 16x16 item sprites, vanilla palette logic, automatic outline
+INK = dict(m="#b4bfcc", n="#8894a2", d="#5b6673", M="#e2eaf2", k="#1a201e", g="#35c96a", G="#b6ffd0", h="#1d7f45", H="#0f4a2a", c="#7fe9ff", C="#ffffff", b="#2d8fb0", o="#ff9d3d", O="#ffd98a", r="#d23b2b", R="#8c1f18", y="#f0c04a", Y="#ffe9a0", z="#b47a22", t="#2fd8a0", T="#0f7a5c", w="#e6f4ea", p="#7c4aa6", P="#b45cff", q="#4a2a68", v="#6dffa6", u="#0b110e", e="#efe3c6", E="#cbb98e", l="#6d4524")
+ICONS = dict(
+    emerald_ray=["................", "...........GGG..", "..........GgggG.", ".........Gggggh.", "........Ggwgghh.", ".......GgwGghhH.", "......GgwGghhH..", ".....GgGgghhH...", "...GgGggghhH....", "..GggggghhH.....", ".Ggggghhh.......", ".GgghhhH........", ".hghhH..........", "..HHH...........", "................", "................"],
+    repulse=["................", ".........cc.....", "......c....c....", ".......c....c...", "mMm.....c...c...", "nmmMm...c....c..", "nmnmMm..c....c..", "dmmCCM...c...c..", "dmmCCM...c...c..", "nmnmmn..c....c..", "nmmmn...c....c..", "ddd.....c...c...", ".......c....c...", "......c....c....", ".........cc.....", "................"],
+    missiles=["................", ".............rr.", "............rrR.", "...........mrR..", "......rr..mMn...", ".....rrR.mMn....", "....mrR.dmn.....", "...mMnrrdd......", "..mMnrrRoO......", ".dmnmrR.OO......", ".ddmMn..........", ".oOMn...........", ".OOdd...........", "...dO...........", "..oO............", "................"],
+    halt=["................", ".....m.m........", "....mMnMm.......", "....mMnMnm......", "....mMnMnMm.....", "....mMnMnMn.....", ".mm.mMnMnMn.....", ".mMmmMMMMMn.....", "..mMMMYYMMn.....", "..nmMYCCYMn.....", "...nmYCCYmn.....", "...nmmYYmmn.....", "....nmmmmd......", "....dnnnnd......", "....yzyzyz......", "................"],
+    ward=["................", "......tttt......", "...tttwwtttt....", "..ttttwwttttT...", "..ttttwwttttT...", "..tTwwwwwwtTT...", "..tTwwwwwwtTT...", "..tTTTwwTTtTT...", "..tTTTwwTTtTT...", "..tTTTwwTTtTT...", "...tTTwwTttT....", "...tTTwwTttT....", "....tTTTttT.....", ".....tTTtT......", "......TTT.......", "................"],
+    unmake=["................", "..v.........v...", "...v.uuuu..v....", "....uuuuuuv.....", "...uuukkuuuu....", "...uuvkkvkuu....", "..uukkvvkkkuu...", "..uukvCCvkkuu...", "..uukvCCvkkuu...", "..uukkvvkkkuu...", "...uuvkkvkuu....", "...uuukkuuuu....", "....vuuuuuu.....", "...v.uuuu..v....", "..v.........v...", "................"],
+    rune_step=["................", ".....gggggg.....", "...ggGGGGGGgg...", "..gGGhhhhhhGGg..", "..gGhuuvuuuhGg..", ".gGhuuvvvuuuhGg.", ".gGhuvuvuvuuhGg.", ".gGhuuuvuuuuhGg.", ".gGhuuvvvuuuhGg.", ".gGhuvuvuvuuhGg.", "..gGhuuvuuuhGg..", "..gGGhhhhhhGGg..", "...ggGGGGGGgg...", ".....gggggg.....", "................", "................"],
+    grimoire=["................", "..HhhhhhhhhhE...", "..HyhhhhhhyheE..", "..HhhnmmmnhheE..", "..HhnMMMMMnheE..", "..HhnkkMkknheE..", "..HhnGkMkGnheE..", "..HhnmnMnmnheE..", "..HhnmkkkmnheE..", "..HhhnmmmnhheE..", "..HhhhhhhhhheE..", "..HyhhhhhhyheE..", "..HhhhhhhhhheE..", "..HEEEEEEEEEEE..", "...eeeeeeeeeE...", "................"],
+    helm=["................", "....hhhhhhhh....", "...hgggggggHh...", "..hgHHHHHHHHgh..", "..hgMMMMMMMMgh..", "..hgmMMmmMMmgh..", "..hgkkkMmkkkgh..", "..hgGGkMmkGGgh..", "..hgmkkMnkkmgh..", "..hgmmmnnmmmgh..", "..hgmkkkkkkmgh..", "..HgnmmmmmmnhH..", "..HhnnmmmmnnhH..", "...Hh.nnnn.hH...", "....H......H....", "................"],
+    chest=["................", "..mm.hhhhhh.mm..", ".mMMmhHHHHhmMMm.", ".nmyyyhggHyyymn.", ".nmyGyzzzzyGymn.", "..dyyyghhgyyyd..", "..mnhgghhgghnm..", "..mnhghgghghnm..", "..d.hhgggghh.d..", "....hghggghh....", "....zyyGGyyz....", "....hyyzzyyh....", "....hghhhhgh....", "....yhgggghy....", "................", "................"],
+    legs=["................", "....yyyGGyyy....", "....zyyyyyyz....", "....mMmhhmMm....", "....nmmhhnmm....", "....mMmggmMm....", "....nmmhhnmm....", "....ddd..ddd....", "....MMM..MMM....", "....mMn..mMn....", "....nmn..nmn....", "....mMn..mMn....", "....nmd..nmd....", "....ddd..ddd....", "................", "................"],
+    boots=["................", "................", "................", "...MMMM..MMMM...", "...mmmn..mmmn...", "...mMmn..mMmn...", "...nmmd..nmmd...", "...mMmn..mMmn...", "...nmmd..nmmd...", "..mmmmn..mmmmn..", ".mMMmmG..mmMMmm.", ".nmmmnG.GnmmmmnG", ".dddddd.Gdddddd.", "................", "................", "................"],
+    mantle=["................", "......hhhh......", ".....hggggh.....", "....hgHHHHgh....", "...yyHHHHHHyy...", "..yYGyzzzzyGYy..", "..zyyyhgghyyyz..", "...hghhgghhgh...", "..hghhgghhgghh..", "..hghhgghhgghh..", ".hgghhgghhhghhh.", ".hghhhgghhhghhh.", ".hghhgghhhhgghh.", ".HhhHhhHhhHhhHh.", ".H..H..H..H..H..", "................"])
+ICONS["raise"] = ["................", "....mmmmmmmm....", "...mMMMMMMMMm...", "...YYYYYYYYYY...", "...yyyyyyyyyy...", "...mMMMMMMMmn...", "...mkGkmmkGkn...", "...mkGkmmkGkn...", "...nmmmmmmmmn...", "...nmkdkdkdmn...", "...nmkdkdkdmn...", "....nnnnnnnn....", "..ppppqqqqpppp..", ".pPPppooOoppPPq.", ".pppqqqooqqqppq.", "................"]
+ICONS["boots"][10], ICONS["boots"][11] = ".mMMmmG..GmmMMm.", ".nmmmnG..Gnmmmn."
+
+
 def icons():
-    d = os.path.join(RP, "textures/items")
-    os.makedirs(d, exist_ok=True)
-    S = 32
-
-    def canvas():
-        im = Image.new("RGBA", (S, S))
-        return im, ImageDraw.Draw(im)
-
-    def finish(im, name, ol=(8, 12, 10, 255)):
-        a = np.asarray(im).copy()
-        solid = a[..., 3] > 40
-        o = np.zeros_like(solid)
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            o |= np.roll(np.roll(solid, dx, 1), dy, 0)
-        a[o & ~solid] = ol
-        Image.fromarray(a).save(os.path.join(d, name + ".png"), optimize=True)
-    G, L, K = "#35ff7a", "#d9ffe6", "#0f3a22"
-
-    def medal(dr, rim, bg):
-        dr.ellipse((1, 1, 30, 30), fill=rim); dr.ellipse((3, 3, 28, 28), fill=bg); dr.arc((3, 3, 28, 28), 200, 320, fill="#ffffff40")
-    im, dr = canvas(); medal(dr, "#1c7a44", K); dr.polygon([(5, 27), (9, 20), (24, 5), (27, 8), (12, 23)], fill=G); dr.line([(8, 24), (25, 7)], fill=L, width=1); dr.polygon([(21, 4), (28, 4), (28, 11)], fill=L); finish(im, "emerald_ray")
-    im, dr = canvas(); medal(dr, "#3f94a8", "#10313a")
-    for r, c in ((11, "#2f7f94"), (8, "#7fe9ff"), (4, "#ffffff")): dr.arc((16 - r - 2, 16 - r, 16 + r - 2, 16 + r), -62, 62, fill=c, width=3)
-    dr.rectangle((6, 13, 11, 19), fill="#aab4ba"); finish(im, "repulse")
-    im, dr = canvas(); medal(dr, "#a8622a", "#33200f")
-    for x, y in ((8, 14), (14, 9), (17, 17)): dr.polygon([(x, y + 8), (x + 6, y + 2), (x + 9, y - 1), (x + 8, y + 3), (x + 2, y + 9)], fill="#b9c2c8"); dr.rectangle((x - 1, y + 8, x + 1, y + 10), fill="#ff9d3d")
-    finish(im, "missiles")
-    im, dr = canvas(); medal(dr, "#b8923f", "#3a2f12"); dr.rounded_rectangle((11, 14, 21, 25), 2, fill="#b3babd")
-    for i, h in enumerate((9, 7, 7, 9)): dr.rectangle((11 + i * 3, h, 12 + i * 3, 15), fill="#d4dadd")
-    dr.line([(9, 19), (11, 21)], fill="#d4dadd", width=2); dr.ellipse((14, 17, 18, 21), fill="#ffe08a"); finish(im, "halt")
-    im, dr = canvas(); medal(dr, "#1c8a68", "#0d3329"); dr.polygon([(16, 5), (25, 9), (24, 19), (16, 27), (8, 19), (7, 9)], fill="#2fd8a0"); dr.polygon([(16, 8), (22, 11), (21, 18), (16, 23), (11, 18), (10, 11)], fill="#0f4a3a"); dr.line([(16, 10), (16, 21)], fill="#e6fff6", width=2); dr.line([(12, 14), (20, 14)], fill="#e6fff6", width=2); finish(im, "ward")
-    im, dr = canvas(); medal(dr, "#46554b", "#0b100d"); dr.ellipse((8, 8, 23, 23), outline=G, width=2); dr.line([(7, 7), (25, 25)], fill="#0b100d", width=5); dr.line([(8, 8), (24, 24)], fill=L, width=1)
-    for p in ((13, 6), (22, 14), (9, 20), (18, 24)): dr.rectangle((*p, p[0] + 2, p[1] + 2), fill="#6dffa6")
-    finish(im, "unmake")
-    im, dr = canvas(); medal(dr, "#2c9d63", "#0f3324"); dr.ellipse((9, 5, 22, 26), fill="#8affc0"); dr.ellipse((11, 7, 20, 24), fill="#0a2418"); dr.polygon([(3, 15), (12, 12), (12, 14), (18, 14), (18, 17), (12, 17), (12, 19)], fill="#ffffff"); finish(im, "rune_step")
-    im, dr = canvas(); medal(dr, "#6d3b9c", "#231233"); dr.rectangle((11, 7, 20, 16), fill="#a9b0b6"); dr.rectangle((10, 6, 21, 8), fill="#ffe08a"); dr.rectangle((12, 10, 14, 11), fill=G); dr.rectangle((17, 10, 19, 11), fill=G); dr.rectangle((13, 13, 18, 14), fill="#15181b"); dr.rectangle((7, 17, 24, 23), fill="#5b2f73"); dr.rectangle((14, 18, 17, 21), fill="#ff9d3d"); dr.line([(4, 25), (27, 25)], fill=G, width=2); finish(im, "raise")
-    im, dr = canvas(); dr.rounded_rectangle((5, 3, 27, 29), 2, fill="#1d3b29"); dr.rectangle((7, 4, 8, 28), fill="#0f2417"); dr.rectangle((24, 26, 26, 28), fill="#b8923f"); dr.rectangle((24, 4, 26, 6), fill="#b8923f"); dr.rectangle((10, 8, 23, 23), fill="#98a1a6"); dr.rectangle((11, 9, 22, 22), fill="#7f888d")
-    dr.polygon([(11, 12), (16, 14), (15, 16), (11, 15)], fill="#06120a"); dr.polygon([(22, 12), (17, 14), (18, 16), (22, 15)], fill="#06120a"); dr.rectangle((12, 13, 14, 14), fill=G); dr.rectangle((19, 13, 21, 14), fill=G); dr.rectangle((13, 19, 20, 20), fill="#0a0d0c"); finish(im, "grimoire")
-    im, dr = canvas(); dr.polygon([(4, 28), (4, 9), (10, 3), (21, 3), (27, 9), (27, 28)], fill="#16301f"); dr.rectangle((8, 8, 23, 27), fill="#98a1a6"); dr.rectangle((8, 8, 23, 11), fill="#b3babd"); dr.polygon([(9, 13), (15, 15), (14, 18), (9, 16)], fill="#0a0d0c"); dr.polygon([(22, 13), (16, 15), (17, 18), (22, 16)], fill="#0a0d0c"); dr.rectangle((10, 14, 13, 15), fill=G); dr.rectangle((18, 14, 21, 15), fill=G); dr.rectangle((11, 22, 20, 24), fill="#0a0d0c"); dr.line([(15, 16), (15, 20)], fill="#d4dadd", width=2); finish(im, "helm")
-    im, dr = canvas(); dr.polygon([(3, 7), (11, 4), (20, 4), (28, 7), (28, 29), (3, 29)], fill="#16301f"); dr.rectangle((9, 7, 22, 26), fill="#24472f"); dr.rectangle((10, 8, 21, 16), fill="#8b949a"); dr.rectangle((9, 19, 22, 21), fill="#3a2a1c"); dr.ellipse((13, 17, 18, 22), fill="#e2c46c"); dr.ellipse((6, 5, 11, 10), fill="#b8923f"); dr.ellipse((20, 5, 25, 10), fill="#b8923f"); dr.line([(10, 8), (21, 8)], fill="#e2c46c"); finish(im, "chest")
-    im, dr = canvas(); dr.rectangle((7, 4, 24, 9), fill="#24472f"); dr.rectangle((7, 9, 14, 28), fill="#5b656b"); dr.rectangle((17, 9, 24, 28), fill="#5b656b"); dr.rectangle((7, 11, 14, 17), fill="#8b949a"); dr.rectangle((17, 11, 24, 17), fill="#8b949a"); dr.rectangle((8, 20, 13, 23), fill="#a7b0b5"); dr.rectangle((18, 20, 23, 23), fill="#a7b0b5"); finish(im, "legs")
-    im, dr = canvas()
-    for x in (4, 18): dr.rectangle((x + 2, 7, x + 9, 22), fill="#8b949a"); dr.rectangle((x + 1, 6, x + 10, 8), fill="#c2c9cb"); dr.rectangle((x - 1, 21, x + 9, 27), fill="#6b7479"); dr.rectangle((x + 8, 24, x + 10, 26), fill=G)
-    finish(im, "boots")
-    im, dr = canvas(); dr.polygon([(16, 2), (22, 6), (27, 28), (16, 30), (5, 28), (10, 6)], fill="#16301f"); dr.polygon([(16, 8), (20, 10), (22, 27), (16, 28), (10, 27), (12, 10)], fill="#24472f"); dr.ellipse((8, 7, 14, 13), fill="#b8923f"); dr.ellipse((18, 7, 24, 13), fill="#b8923f"); dr.line([(13, 10), (19, 10)], fill="#e2c46c", width=1); dr.ellipse((14, 16, 18, 20), fill=G); finish(im, "mantle")
+    d = os.path.join(RP, "textures/items"); os.makedirs(d, exist_ok=True)
+    for n, art in ICONS.items():
+        a = np.zeros((16, 16, 4), np.float32); G_ = Grid(art); assert G_.h == 16 and all(len(r) == 16 for r in art), (n, [len(r) for r in art], len(art))
+        for y in range(16):
+            for x in range(16):
+                if art[y][x] != ".": a[y, x] = (*rgb(INK[art[y][x]]), 1)
+        solid = a[..., 3] > 0; p = np.pad(solid, 1); ring = (p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & ~solid
+        a[ring] = (.035, .06, .05, 1); Image.fromarray((a * 255 + .5).astype(np.uint8), "RGBA").save(os.path.join(d, n + ".png"), optimize=True)
     names = ABILITIES + ["grimoire", "helm", "chest", "legs", "boots", "mantle"]
     write_json(os.path.join(RP, "textures/item_texture.json"), {"resource_pack_name": "doomsday", "texture_name": "atlas.items", "texture_data": {f"doom:{n}": {"textures": f"textures/items/{n}"} for n in names}})
     # HUD glyph page E2: 16x16 cells of 16px. Row 0 power, row 1 dominion, row 2 status icons.
@@ -188,15 +173,16 @@ def particle_atlas():
     a = np.zeros((N, N, 4), np.float32)
 
     def tile(tx, ty, s, fn):
-        y, x = np.mgrid[0:s, 0:s]
-        X, Y = (x + .5) / s * 2 - 1, (y + .5) / s * 2 - 1
-        v = np.clip(fn(X, Y, x, y), 0, 1)
-        a[ty:ty + s, tx:tx + s, :3], a[ty:ty + s, tx:tx + s, 3] = 1, np.round(v * 6) / 6
+        k = 2 if s == 16 or tx == 64 else 4                                      # 8x8 sprites like vanilla's, scaled up (the ring keeps 16)
+        y, x = np.mgrid[0:s // k, 0:s // k]
+        X, Y = (x + .5) * k / s * 2 - 1, (y + .5) * k / s * 2 - 1
+        v = np.round(np.clip(fn(X, Y, x * k, y * k), 0, 1) * 5) / 5
+        a[ty:ty + s, tx:tx + s, :3], a[ty:ty + s, tx:tx + s, 3] = 1, v.repeat(k, 0).repeat(k, 1)
     r = np.random.default_rng(4)
     tile(0, 0, 32, lambda X, Y, x, y: np.clip(1 - np.hypot(X, Y), 0, 1) ** 1.6)                                              # glow
-    tile(32, 0, 16, lambda X, Y, x, y: np.maximum(1 - np.abs(X) * 6 - np.abs(Y), 1 - np.abs(Y) * 6 - np.abs(X)))  # spark
+    tile(32, 0, 16, lambda X, Y, x, y: np.maximum((np.abs(X) < .3) * (1.1 - np.abs(Y)), (np.abs(Y) < .3) * (1.1 - np.abs(X))))  # spark
     tile(48, 0, 16, lambda X, Y, x, y: (np.abs(X) + np.abs(Y) < .8) * 1.)                                         # shard
-    tile(64, 0, 32, lambda X, Y, x, y: (np.abs(np.hypot(X, Y) - .82) < .14) * (1 - np.abs(np.hypot(X, Y) - .82) * 5))  # ring
+    tile(64, 0, 32, lambda X, Y, x, y: (np.abs(np.hypot(X, Y) - .84) < .16) * .8)  # ring
     tile(96, 0, 32, lambda X, Y, x, y: (1 - np.hypot(X, Y)) * 1.3 * (.6 + .4 * np.sin(x * .8 + np.sin(y * .7) * 2) * np.cos(y * .6)))  # smoke
     for i in range(8):                                                                                              # glyphs
         im = Image.new("L", (16, 16)); dr = ImageDraw.Draw(im)
@@ -258,7 +244,7 @@ def texts():
     for k, v in ability.items():
         L[f"item.doom:{k}"] = v
         L[f"item.doom:{k}.name"] = v
-    ents = {**NAMES, "haazareth_emerald": "Haazareth Emerald", "haazareth_amethyst": "Haazareth Amethyst", "haazareth_heliodor": "Haazareth Heliodor", "sentinel": "Sentinel", "latverian_guard": "Latverian Guard", "throne": "Throne of Doom", "fx": "Arcane Effect", "projectile": "Projectile"}
+    ents = {**NAMES, "haazareth_emerald": "Haazareth Emerald", "haazareth_amethyst": "Haazareth Amethyst", "haazareth_heliodor": "Haazareth Heliodor", "sentinel": "Sentinel", "latverian_guard": "Latverian Guard", "throne": "Throne of Doom", "fx": "Arcane Effect", "vehicle": "Hero Transport", "projectile": "Projectile"}
     for k, v in ents.items():
         L[f"entity.doom:{k}.name"] = v
         L[f"item.spawn_egg.entity.doom:{k}.name"] = f"Spawn {v}"

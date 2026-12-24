@@ -15,11 +15,24 @@
     "default": "geometry.doom.sentinel"
    },
    "animations": {
+    "rise": "animation.doom.sentinel.rise",
+    "roar": "animation.doom.sentinel.roar",
+    "blast": "animation.doom.sentinel.blast",
+    "eyebeam": "animation.doom.sentinel.eyebeam",
+    "stomp": "animation.doom.sentinel.stomp",
+    "smash": "animation.doom.sentinel.smash",
+    "sweep": "animation.doom.sentinel.sweep",
+    "hit": "animation.doom.sentinel.hit",
+    "destroy": "animation.doom.sentinel.destroy",
     "idle": "animation.doom.sentinel.idle",
     "walk": "animation.doom.sentinel.walk",
-    "dormant": "animation.doom.sentinel.dormant"
+    "dormant": "animation.doom.sentinel.dormant",
+    "acts": "controller.animation.doom.sentinel"
    },
    "scripts": {
+    "initialize": [
+     "v.act = 0; v.busy_to = 0;"
+    ],
     "animate": [
      {
       "idle": "!q.property('doom:dormant')"
@@ -29,7 +42,8 @@
      },
      {
       "dormant": "q.property('doom:dormant')"
-     }
+     },
+     "acts"
     ]
    },
    "render_controllers": [

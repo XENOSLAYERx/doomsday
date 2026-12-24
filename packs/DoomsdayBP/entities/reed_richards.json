@@ -20,6 +20,24 @@
      "type": "bool",
      "default": true,
      "client_sync": true
+    },
+    "doom:act": {
+     "type": "int",
+     "range": [
+      0,
+      255
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "doom:mood": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
     }
    }
   },
@@ -32,8 +50,8 @@
     ]
    },
    "minecraft:health": {
-    "value": 210,
-    "max": 210
+    "value": 290,
+    "max": 290
    },
    "minecraft:collision_box": {
     "width": 0.6,

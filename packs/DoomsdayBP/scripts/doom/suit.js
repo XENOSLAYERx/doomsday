@@ -1,7 +1,7 @@
 import { EquipmentSlot, ItemLockMode, ItemStack, system, world } from "@minecraft/server";
 import { DOOM, HOTBAR, SIDE } from "../config.js";
 import { after, alive, every, now, players, report, say } from "../core/util.js";
-import { anim, burst, glow, sound } from "../core/fx.js";
+import { anim, burst, gestures, glow, sound } from "../core/fx.js";
 import { note, saveDominion, st } from "./state.js";
 
 const ARMOR = { helm: EquipmentSlot.Head, chest: EquipmentSlot.Chest, legs: EquipmentSlot.Legs, boots: EquipmentSlot.Feet };
@@ -111,6 +111,15 @@ export function startSuit() {
     }
   });
   system.runInterval(() => { for (const p of dooms()) if (alive(p)) try { maintain(p); } catch (x) { report("maintain", x); } }, 40);
+  // At rest Doom stands like Doom: cloak set, hands ready. Any gesture or step replaces it.
+  system.runInterval(() => {
+    for (const p of dooms()) {
+      const s = st(p), v = p.getVelocity(), g = gestures.get(p.id) ?? 0;
+      if (g > (s.still ?? 0)) { s.still = g + 26; s.posed = false; } // let the gesture finish first
+      if (s.flying || s.ray || p.isSneaking || p.isSwimming || !p.isOnGround || Math.hypot(v.x, v.z) > 0.03) { s.still = now(); s.posed = false; continue; }
+      if (!s.posed && now() - (s.still ?? 0) > 34) { s.posed = true; p.playAnimation("animation.doom.player.stance", { controller: "doom_act", blendOutTime: 0.25, stopExpression: "query.modified_move_speed > 0.05 || !query.is_on_ground || query.is_sneaking" }); }
+    }
+  }, 6);
   // Metal boots: footfalls only while grounded and moving, spaced by real distance so sprinting speeds them up.
   const last = new Map();
   system.runInterval(() => {

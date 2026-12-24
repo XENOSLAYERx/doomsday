@@ -1,4 +1,5 @@
 import { EntityDamageCause, system, world } from "@minecraft/server";
+import { DOOM } from "../config.js";
 import { benign, blow, hp, report, sideOf } from "./util.js";
 import { brain } from "../units/registry.js";
 import { defend } from "../doom/abilities.js";
@@ -17,7 +18,7 @@ export function startCombat() {
         const a = sideOf(src), b = sideOf(t);
         if (a === b && SIDES.includes(a)) { ev.cancel = true; return; }
         if (t.typeId === "minecraft:player" && src.typeId === "minecraft:player" && !world.gameRules.pvp) { ev.cancel = true; return; }
-        if (!info && src.typeId === "minecraft:player" && isDoom(src) && cause === EntityDamageCause.entityAttack) ev.damage += 7; // gauntlet punch
+        if (!info && src.typeId === "minecraft:player" && isDoom(src) && cause === EntityDamageCause.entityAttack) ev.damage += DOOM.punch; // gauntlet
       }
       if (t.typeId === "minecraft:player") { if (isDoom(t)) defend(t, ev, info); return; }
       const b = brain(t);

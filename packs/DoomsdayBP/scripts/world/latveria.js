@@ -100,8 +100,8 @@ class Guard extends Unit {
     this.idle = 0;
     if (!alive(x) || V.dist(x.location, e.location) > 3.4 || !this.ready("sweep") || !claim(x, this, 24, false)) return;
     this.rest("sweep", 44); face(e, x.location);
-    const k = this.begin(26); anim(e, "hero.slam"); prop(e, "charged", true);
-    this.step(k, 16, () => { prop(e, "charged", false); sound(e.dimension, "doom.hero.whoosh", e.location, 0.8, 0.9); for (const f of foes(e.dimension, V.mad(e.location, V.fromYaw(e.getRotation().y), 1.6), 2.4, "doom")) hurt(f, 7, e, { push: 0.7, lift: 0.2, kind: "melee" }); });
+    const k = this.begin(26); anim(e, "guard.thrust"); prop(e, "charged", true);
+    this.step(k, 10, () => { prop(e, "charged", false); sound(e.dimension, "doom.hero.whoosh", e.location, 0.8, 0.9); for (const f of foes(e.dimension, V.mad(e.location, V.fromYaw(e.getRotation().y), 1.6), 2.4, "doom")) hurt(f, 7, e, { push: 0.7, lift: 0.2, kind: "melee" }); });
   }
   fall() { burst(this.e.dimension, "smoke", V.up(this.e.location, 1), { count: 8 }); this.gone(); after(1, () => { if (this.e.isValid) { restGuards = now() + 1200; this.e.kill(); } }); }
 }

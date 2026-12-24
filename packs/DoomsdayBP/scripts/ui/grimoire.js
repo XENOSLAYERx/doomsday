@@ -1,3 +1,4 @@
+import { anim } from "../core/fx.js";
 import { FormCancelationReason, ActionFormData, MessageFormData, ModalFormData } from "@minecraft/server-ui";
 import { system } from "@minecraft/server";
 import { QUALITY_ORDER, SENTINEL } from "../config.js";
@@ -72,7 +73,7 @@ function call(p, variant) {
   if (s.power < cost("raise")) return `Not enough power (${cost("raise")})`;
   const no = raise(p, variant);
   if (no) return no;
-  p.playAnimation("animation.doom.player.raise", { blendOutTime: 0.2 });
+  anim(p, "player.raise");
   commit(p, "raise");
   return undefined;
 }
@@ -104,11 +105,12 @@ async function settings(p) {
   const f = new ModalFormData().title("Settings")
     .dropdown(`Visual profile (now: ${profileName(p)}, server ${s.tps} TPS)\n§8Changes effects only. Warnings, hits and AI never change.`, q.map((x) => x[0].toUpperCase() + x.slice(1)), { defaultValueIndex: Math.max(0, q.indexOf(cur)) })
     .toggle("Reduced motion (no shake or cinematic camera)", { defaultValue: pref(p, "reducedMotion", false) === true })
+    .toggle("Cutscenes (Sneak or Jump skips any scene)", { defaultValue: pref(p, "scenes", true) !== false })
     .toggle("Status display above the hotbar", { defaultValue: pref(p, "hud", true) !== false })
     .toggle("§cTake off the armor", { defaultValue: false }).submitButton("Done");
   pages.push({ title: "Settings", body: 0, buttons: [] });
   const r = pressed() ?? await f.show(p);
   if (r.canceled || !r.formValues) return;
-  setQuality(p, q[Number(r.formValues[0])]); setPref(p, "reducedMotion", r.formValues[1]); setPref(p, "hud", r.formValues[2]);
-  if (r.formValues[3]) doff(p);
+  setQuality(p, q[Number(r.formValues[0])]); setPref(p, "reducedMotion", r.formValues[1]); setPref(p, "scenes", r.formValues[2]); setPref(p, "hud", r.formValues[3]);
+  if (r.formValues[4]) doff(p);
 }

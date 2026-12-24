@@ -1,0 +1,6375 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.doom.haazareth": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "bow": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast2": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "conjure": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "invoke": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "spectral": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "beckon": "math.mod(q.property('doom:act'), 64) == 9 && q.property('doom:act') != v.act"
+      },
+      {
+       "shield": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "rite": "math.mod(q.property('doom:act'), 64) == 11 && q.property('doom:act') != v.act"
+      },
+      {
+       "hit": "math.mod(q.property('doom:act'), 64) == 12 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "bow": {
+     "animations": [
+      "bow"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast2": {
+     "animations": [
+      "cast2"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "conjure": {
+     "animations": [
+      "conjure"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "invoke": {
+     "animations": [
+      "invoke"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spectral": {
+     "animations": [
+      "spectral"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "beckon": {
+     "animations": [
+      "beckon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "shield": {
+     "animations": [
+      "shield"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rite": {
+     "animations": [
+      "rite"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hit": {
+     "animations": [
+      "hit"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.sentinel": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "rise": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "roar": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "blast": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "eyebeam": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "stomp": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "smash": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "sweep": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "hit": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "destroy": "math.mod(q.property('doom:act'), 64) == 9 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "rise": {
+     "animations": [
+      "rise"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "roar": {
+     "animations": [
+      "roar"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "blast": {
+     "animations": [
+      "blast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "eyebeam": {
+     "animations": [
+      "eyebeam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stomp": {
+     "animations": [
+      "stomp"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "smash": {
+     "animations": [
+      "smash"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sweep": {
+     "animations": [
+      "sweep"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hit": {
+     "animations": [
+      "hit"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "destroy": {
+     "animations": [
+      "destroy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.guard": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "thrust": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "salute": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "thrust": {
+     "animations": [
+      "thrust"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "salute": {
+     "animations": [
+      "salute"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_steve_rogers": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_thor": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_cyclops": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "beam": "math.mod(q.property('doom:act'), 64) == 11 && q.property('doom:act') != v.act"
+      },
+      {
+       "burst": "math.mod(q.property('doom:act'), 64) == 12 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "beam": {
+     "animations": [
+      "beam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "burst": {
+     "animations": [
+      "burst"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_magneto": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_reed_richards": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "stretch": "math.mod(q.property('doom:act'), 64) == 16 && q.property('doom:act') != v.act"
+      },
+      {
+       "whip": "math.mod(q.property('doom:act'), 64) == 17 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stretch": {
+     "animations": [
+      "stretch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "whip": {
+     "animations": [
+      "whip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_sue_storm": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_johnny_storm": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_ben_grimm": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_gambit": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cards": "math.mod(q.property('doom:act'), 64) == 9 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "vault": "math.mod(q.property('doom:act'), 64) == 21 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cards": {
+     "animations": [
+      "cards"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "vault": {
+     "animations": [
+      "vault"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.doom.act_shuri": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('doom:act'), 64) == 1 && q.property('doom:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('doom:act'), 64) == 2 && q.property('doom:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('doom:act'), 64) == 3 && q.property('doom:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('doom:act'), 64) == 4 && q.property('doom:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('doom:act'), 64) == 5 && q.property('doom:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('doom:act'), 64) == 6 && q.property('doom:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('doom:act'), 64) == 7 && q.property('doom:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('doom:act'), 64) == 8 && q.property('doom:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('doom:act'), 64) == 10 && q.property('doom:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('doom:act'), 64) == 13 && q.property('doom:act') != v.act"
+      },
+      {
+       "grip": "math.mod(q.property('doom:act'), 64) == 14 && q.property('doom:act') != v.act"
+      },
+      {
+       "crush": "math.mod(q.property('doom:act'), 64) == 15 && q.property('doom:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('doom:act'), 64) == 18 && q.property('doom:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('doom:act'), 64) == 19 && q.property('doom:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('doom:act'), 64) == 20 && q.property('doom:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('doom:act'), 64) == 22 && q.property('doom:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('doom:act'), 64) == 23 && q.property('doom:act') != v.act"
+      },
+      {
+       "claw": "math.mod(q.property('doom:act'), 64) == 24 && q.property('doom:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('doom:act'), 64) == 25 && q.property('doom:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('doom:act'), 64) == 26 && q.property('doom:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('doom:act'), 64) == 27 && q.property('doom:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('doom:act'), 64) == 28 && q.property('doom:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('doom:act'), 64) == 29 && q.property('doom:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('doom:act'), 64) == 30 && q.property('doom:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('doom:act'), 64) == 31 && q.property('doom:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('doom:act'), 64) == 32 && q.property('doom:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('doom:act'), 64) == 33 && q.property('doom:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('doom:act'), 64) == 34 && q.property('doom:act') != v.act"
+      },
+      {
+       "sig": "math.mod(q.property('doom:act'), 64) == 35 && q.property('doom:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "grip": {
+     "animations": [
+      "grip"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "crush": {
+     "animations": [
+      "crush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "claw": {
+     "animations": [
+      "claw"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "sig": {
+     "animations": [
+      "sig"
+     ],
+     "on_entry": [
+      "v.act = q.property('doom:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('doom:act') != v.act && q.property('doom:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

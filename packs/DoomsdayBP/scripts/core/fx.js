@@ -1,5 +1,6 @@
 import { MolangVariableMap, system, world } from "@minecraft/server";
 import { COL, KIND, LIMIT } from "../config.js";
+import { ACTS } from "./acts.js";
 import { V, benign, clamp, now, players, report } from "./util.js";
 import { profile, reduced } from "./quality.js";
 
@@ -57,10 +58,24 @@ export function shake(dim, loc, power, radius = 24, seconds = 0.35) {
     if (s > 0.03) try { p.runCommand(`camerashake add @s ${s.toFixed(2)} ${seconds.toFixed(2)} ${power > 0.5 ? "positional" : "rotational"}`); } catch { /* command blocked */ }
   }
 }
-export function anim(e, name, blend = 0.15) {
-  try { e.playAnimation("animation.doom." + name, { blendOutTime: blend }); } catch (x) { if (!benign(x)) report("anim " + name, x); }
-}
 export const prop = (e, k, v) => { try { if (e.isValid && e.getProperty("doom:" + k) !== v) e.setProperty("doom:" + k, v); } catch (x) { if (!benign(x)) report("prop " + k, x); } };
+const acting = new Map();
+/** Tick of each Doom's last gesture, so the idle stance knows when it may return. */
+export const gestures = new Map();
+/**
+ * Units play one act at a time through the synced doom:act property, so the client's animation controller can blend it with walking
+ * and hovering and anyone who comes into range mid-act still sees it. Doom is a vanilla player and gets playAnimation on one named
+ * controller, which makes a new gesture replace the last one instead of piling up on it.
+ */
+export function anim(e, name, blend = 0.15) {
+  const a = ACTS[name];
+  if (!a) { gestures.set(e.id, now()); try { e.playAnimation("animation.doom." + name, { blendOutTime: blend, controller: "doom_act" }); } catch (x) { if (!benign(x)) report("anim " + name, x); } return; }
+  const s = acting.get(e.id) ?? { k: 0, n: 0 };
+  s.k = (s.k + 1) % 4; const n = ++s.n;
+  acting.set(e.id, s);
+  prop(e, "act", a[0] + 64 * s.k);
+  system.runTimeout(() => { if (s.n !== n) return; acting.delete(e.id); if (e.isValid) prop(e, "act", 0); }, a[1]);
+}
 
 // ---- model effects (telegraphs, domes, portals, beams)
 const live = new Set();
@@ -99,7 +114,7 @@ export function beam(dim, hue, radius) {
 }
 export function sweepOrphans() {
   for (const id of ["overworld", "nether", "the_end"]) {
-    try { for (const e of world.getDimension(id).getEntities({ type: "doom:fx" })) if (!live.has(e.id)) e.remove(); } catch { /* dimension not loaded */ }
+    try { for (const e of world.getDimension(id).getEntities({ families: ["doomsday", "inanimate"] })) if (e.typeId !== "doom:throne" && !live.has(e.id)) e.remove(); } catch { /* dimension not loaded */ }
   }
 }
 export const cast = (dim, loc, color) => { glow(dim, loc, color, 1.1, 6); burst(dim, "spark", loc, { color, count: 8, size: 0.7 }); };

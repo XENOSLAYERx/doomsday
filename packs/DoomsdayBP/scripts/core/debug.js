@@ -14,7 +14,7 @@ const counts = {};
 /** Queued menu answers (button index, or "x" to close). Lets tests/ walk every page on a server, where no one can tap. */
 const presses = [];
 /** @returns {any} */
-export const pressed = () => { const a = presses.shift(); return a === undefined ? undefined : a === "x" ? { canceled: true } : { canceled: false, selection: Number(a), formValues: [0, false, true, a === "off"] }; };
+export const pressed = () => { const a = presses.shift(); return a === undefined ? undefined : a === "x" ? { canceled: true } : { canceled: false, selection: Number(a), formValues: [0, false, true, true, a === "off"] }; };
 export const pages = [];
 export const tally = (k) => { counts[k] = (counts[k] ?? 0) + 1; };
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -29,7 +29,7 @@ export function startDebug() {
     let out;
     if (topic === "state") {
       const b = battle(), k = get("keep"), r = get("realm");
-      out = { t: now(), tps: status().tps, fx: liveFx(), shots: shots.size, errors: failures().length, trio: get("trio"), sentinels: get("sentinels").order, sovereign: r.sovereignName, wins: r.wins, losses: r.losses, keep: k.built ? k.origin : undefined, breached: Object.keys(k.breached), battle: b && { id: b.id, act: b.act, lives: b.lives, heroes: b.team.filter((h) => h.e.isValid && !h.falling).map((h) => h.id), phase: Math.max(0, ...b.team.filter((h) => h.boss && h.e.isValid).map((h) => h.phase)) },
+      out = { t: now(), tps: status().tps, fx: liveFx(), shots: shots.size, errors: failures().length, trio: get("trio"), sentinels: get("sentinels").order, sovereign: r.sovereignName, wins: r.wins, losses: r.losses, keep: k.built ? k.origin : undefined, breached: Object.keys(k.breached), battle: b && { id: b.id, act: b.act, staging: b.staging, lives: b.lives, heroes: b.team.filter((h) => h.e.isValid && !h.falling).map((h) => h.id), phase: Math.max(0, ...b.team.filter((h) => h.boss && h.e.isValid).map((h) => h.phase)) },
         players: players().filter(isDoom).map((p) => { const s = st(p); return { n: p.name, power: r1(s.power), dom: r1(s.dominion), fly: s.flying, ward: s.ward ? r1(s.ward.hp) : 0, bubble: !!s.bubble, mask: s.maskOff > now() }; }) };
     } else if (topic === "moves") out = counts;
     else if (topic === "press") { presses.push(...ev.message.split(" ").slice(1)); return; }

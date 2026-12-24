@@ -68,9 +68,9 @@ class Sentinel extends Unit {
     else if (g.anchor && g.order !== "follow") { const a = this.index * 2.1; to = V.add(g.anchor, { x: Math.sin(a) * 6 * Math.min(1, this.index), y: 0, z: Math.cos(a) * 6 * Math.min(1, this.index) }); }
     else if (p) {
       if (p.dimension.id !== e.dimension.id || V.dist(p.location, e.location) > 60) { this.arrive(p); return; }
-      const f = V.fromYaw(p.getRotation().y), s = [[-7, -5], [7, -5], [0, -10]][this.index % 3];
-      if (!this.spot || V.flat(this.spot, p.location) > 13) this.spot = V.mad(V.mad(p.location, V.right(f), s[0]), f, s[1]);
-      to = this.spot; stop = 2.5;
+      const f = V.fromYaw(p.getRotation().y), s = [[-12, 1], [12, 1], [9, -15]][this.index % 3]; // well clear of a third-person camera
+      if (!this.spot || V.flat(this.spot, p.location) > 19 || V.flat(this.spot, p.location) < 7) this.spot = V.mad(V.mad(p.location, V.right(f), s[0]), f, s[1]);
+      to = this.spot; stop = 3;
     }
     if (this.allegiance !== 0 && this.target) { to = this.target.location; stop = 6; }
     const d = to ? V.flat(to, e.location) : 0;
@@ -110,6 +110,8 @@ class Sentinel extends Unit {
   attack() {
     const x = this.target, d = V.flat(x.location, this.e.location), dy = x.location.y - this.e.location.y, see = sight(this.e.dimension, this.eye(), chest(x));
     const can = (n) => this.ready(n) && d >= A[n].min && d <= A[n].max;
+    if (can("roar") && x.typeId.startsWith("doom:") && claim(x, this, 30, false)) return this.roar();
+    if (dy < 7 && can("sweep") && foes(this.e.dimension, this.e.location, 9, this.side).length > (this.ready("stomp") ? 1 : 0) && claim(x, this, 40, true)) return this.sweep();
     if (dy < 7 && can("stomp") && x.isOnGround !== false && Math.random() < 0.5 && claim(x, this, 40, true)) return this.stomp();
     if (dy < 9 && can("smash") && this.variant !== 1 && claim(x, this, 40, true)) return this.smash(x);
     if (see && can("eyebeam") && claim(x, this, 50, true)) return this.eyebeam(x);
@@ -157,6 +159,30 @@ class Sentinel extends Unit {
       for (const f of foes(dim, c, a.radius + 0.5, this.side)) if (f.location.y - c.y < 2.4) hurt(f, a.damage * this.power * clamp(1.2 - V.flat(f.location, c) / (a.radius * 1.6), 0.5, 1), this.e, { from: c, push: 1.8, lift: 0.7, heavy: true, kind: "stomp" });
     });
     this.step(k, 40, () => { this.locked = false; });
+    return true;
+  }
+  /** A backhand through everything in front of it. */
+  sweep() {
+    const k = this.windup("sweep", 46, true), dim = this.e.dimension, a = A.sweep, c = { ...this.e.location }, f = V.fromYaw(this.e.getRotation().y), r = V.right(f), col = this.side === "doom" ? HUE.doom : HUE.danger;
+    anim(this.e, "sentinel.sweep"); this.locked = true; sound(dim, "doom.sentinel.servo", c, 1.3, 0.7);
+    for (const q of [-4.6, 0, 4.6]) this.hold(telegraph(dim, V.mad(V.mad(c, f, 5 - Math.abs(q) * 0.35), r, q), 2.6, a.windup + 1, col));
+    this.step(k, a.windup, () => {
+      sound(dim, "doom.hero.whoosh", c, 2, 0.45); sound(dim, "doom.sentinel.stomp", c, 1, 1.4); shake(dim, c, 0.5, 26, 0.3);
+      for (let i = 0; i < 7; i++) { const g = -1.1 + i * 0.37; burst(dim, "dust", V.add(V.mad(V.mad(c, f, Math.cos(g) * 7), r, Math.sin(g) * 7), { x: 0, y: 0.4, z: 0 }), { count: 5, size: 2.2 }); }
+      for (const y of foes(dim, c, a.radius, this.side)) { const d = V.dirFlat(c, y.location); if (V.dot(d, f) > 0.1 && y.location.y - c.y < 4.5) hurt(y, a.damage * this.power, this.e, { from: V.mad(c, r, -5), push: 2.8, lift: 0.6, heavy: true, kind: "sweep" }); }
+    });
+    this.step(k, 42, () => { this.locked = false; });
+    return true;
+  }
+  /** First contact: a machine the size of a house announces itself. */
+  roar() {
+    const k = this.windup("roar", 48, false), dim = this.e.dimension, a = A.roar;
+    anim(this.e, "sentinel.roar");
+    this.step(k, a.windup, () => {
+      const c = this.e.location; sound(dim, "doom.sentinel.roar", c, 2.4, rand(0.92, 1.04)); shake(dim, c, 0.7, 44, 0.9);
+      for (let i = 0; i < 3; i++) this.step(k, 1 + i * 5, () => ring(dim, V.up(c, 0.3), this.allegiance === 1 ? COL.ember : COL.doom, a.radius, 12, true));
+      for (const y of foes(dim, c, a.radius, this.side)) { hurt(y, a.damage, this.e, { from: c, push: 1.5, lift: 0.3, kind: "roar" }); brains.get(y.id)?.interrupt?.(16); }
+    });
     return true;
   }
   smash(x) {

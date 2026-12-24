@@ -1,0 +1,40 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "doom:vehicle",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "quinjet": "textures/entity/quinjet",
+    "xjet": "textures/entity/xjet",
+    "fantasticar": "textures/entity/fantasticar"
+   },
+   "geometry": {
+    "quinjet": "geometry.doom.quinjet",
+    "xjet": "geometry.doom.xjet",
+    "fantasticar": "geometry.doom.fantasticar"
+   },
+   "animations": {
+    "hover": "animation.doom.vehicle.hover"
+   },
+   "scripts": {
+    "initialize": [
+     "v.ramp = 0; v.thrust = 1; v.ramp_angle = (q.property('doom:kind') == 0) * -30 + (q.property('doom:kind') == 1) * -30 + (q.property('doom:kind') == 2) * 0;"
+    ],
+    "pre_animation": [
+     "v.ramp_angle = (q.property('doom:kind') == 0) * -30 + (q.property('doom:kind') == 1) * -30 + (q.property('doom:kind') == 2) * 0;",
+     "v.ramp = v.ramp + (q.property('doom:ramp') - v.ramp) * math.min(q.delta_time * 3, 1);",
+     "v.thrust = v.thrust + (q.property('doom:thrust') - v.thrust) * math.min(q.delta_time * 5, 1);"
+    ],
+    "animate": [
+     "hover"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.doom.vehicle"
+   ]
+  }
+ }
+}

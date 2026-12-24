@@ -14,19 +14,20 @@ import { MOVES } from "./moves.js";
  * Labels describe what the film (or its reported coverage) supports; see docs/REFERENCE_LOG.md.
  */
 export const ROSTER = {
-  steve_rogers: { name: "Steve Rogers", style: "melee", prefer: "doom", moves: ["worthy_storm", "rally", "hammerfall", "shield_rush", "mjolnir_throw", "steve_punch"], armor: 0.85, enter: "storm", label: "Movie-confirmed", exit: "Regroup. We hold together." },
-  thor: { name: "Thor", style: "melee", prefer: "doom", moves: ["odin_nova", "godstorm", "stormcall", "skyfall", "cleave", "chain_lightning", "thor_fist"], armor: 0.8, enter: "storm", label: "Movie-confirmed", exit: "The storm is not done with you, Doom." },
-  cyclops: { name: "Cyclops", style: "ranged", ring: [9, 20], prefer: "any", moves: ["visor_burst", "tactics", "optic_sweep", "optic_shot"], armor: 1, enter: "walk", label: "Movie-confirmed", exit: "Fall back. Covering fire." },
-  magneto: { name: "Magneto", style: "flyer", orbit: [13, 5, 0.012], prefer: "machine", moves: ["iron_grip", "crush_machine", "iron_rain", "scrap_volley"], armor: 0.85, enter: "magnet", label: "Movie-confirmed", exit: "You are only a man in a metal mask." },
+  steve_rogers: { name: "Steve Rogers", style: "melee", prefer: "doom", moves: ["worthy_storm", "together", "rally", "hammerfall", "shield_rush", "mjolnir_throw", "steve_combo"], armor: 0.85, enter: "storm", label: "Movie-confirmed", exit: "Regroup. We hold together." },
+  thor: { name: "Thor", style: "melee", prefer: "doom", moves: ["odin_nova", "godstorm", "stormcall", "skyfall", "cleave", "chain_lightning", "thor_combo"], armor: 0.8, enter: "storm", label: "Movie-confirmed", exit: "The storm is not done with you, Doom." },
+  cyclops: { name: "Cyclops", style: "ranged", ring: [9, 20], prefer: "any", moves: ["visor_burst", "ricochet", "tactics", "optic_sweep", "optic_barrage", "optic_shot"], armor: 1, enter: "walk", label: "Movie-confirmed", exit: "Fall back. Covering fire." },
+  magneto: { name: "Magneto", style: "flyer", orbit: [13, 5, 0.012], prefer: "machine", moves: ["iron_grip", "crush_machine", "iron_rain", "iron_wall", "scrap_volley"], armor: 0.85, enter: "magnet", label: "Movie-confirmed", exit: "You are only a man in a metal mask." },
   reed_richards: { name: "Reed Richards", style: "ranged", ring: [5, 12], prefer: "doom", moves: ["analyse", "whip_sweep", "elastic_snare", "stretch_punch"], armor: 0.9, enter: "walk", label: "Movie-confirmed", exit: "I have what I need, Victor." },
   sue_storm: { name: "Sue Storm", style: "ranged", ring: [8, 17], prefer: "doom", moves: ["shield_ally", "suffocate", "vanish", "force_spikes"], armor: 0.95, enter: "force", label: "Movie-confirmed", exit: "This is not over." },
-  johnny_storm: { name: "Johnny Storm", style: "flyer", orbit: [11, 6, 0.032], prefer: "any", moves: ["nova", "fire_lane", "fireballs"], armor: 1, enter: "fire", label: "Movie-confirmed", exit: "Flame off. For now." },
-  ben_grimm: { name: "Ben Grimm", style: "melee", prefer: "machine", moves: ["fastball", "ground_slam", "charge", "boulder", "clobber"], armor: 0.7, enter: "drop", label: "Movie-confirmed", exit: "Aw, nuts." },
-  gambit: { name: "Gambit", style: "ranged", ring: [6, 15], prefer: "any", moves: ["ace", "staff_vault", "card_fan"], armor: 1, enter: "card", label: "Movie-confirmed", exit: "Gambit knows when to fold." },
-  shuri: { name: "Shuri", style: "melee", prefer: "witch", moves: ["kinetic_burst", "pounce", "claws"], armor: 0.85, enter: "drop", label: "Movie-confirmed", exit: "Wakanda will be back." },
+  johnny_storm: { name: "Johnny Storm", style: "flyer", orbit: [11, 6, 0.032], prefer: "any", moves: ["pressure_cooker", "nova", "fire_lane", "fire_dive", "fireballs"], armor: 1, enter: "fire", label: "Movie-confirmed", exit: "Flame off. For now." },
+  ben_grimm: { name: "Ben Grimm", style: "melee", prefer: "machine", moves: ["fastball", "ground_slam", "charge", "boulder", "clobber_combo"], armor: 0.7, enter: "drop", label: "Movie-confirmed", exit: "Aw, nuts." },
+  gambit: { name: "Gambit", style: "ranged", ring: [6, 15], prefer: "any", moves: ["charged_scrap", "ace", "staff_vault", "staff_combo", "card_fan"], armor: 1, enter: "card", label: "Movie-confirmed", exit: "Gambit knows when to fold." },
+  shuri: { name: "Shuri", style: "melee", prefer: "witch", moves: ["kinetic_burst", "launch_pad", "pounce", "claws"], armor: 0.85, enter: "drop", label: "Movie-confirmed", exit: "Wakanda will be back." },
 };
 const PREFER = { doom: (y) => y.typeId === "minecraft:player", machine: (y) => y.typeId === "doom:sentinel", witch: (y) => y.typeId.includes("haazareth") };
-export const heroes = () => [...brains.values()].filter((b) => b.kind === "hero" && b.e.isValid && !b.falling);
+export const heroes = () => [...brains.values()].filter((b) => b.kind === "hero" && b.e.isValid && !b.falling && !b.staged);
+/** @type {{focus: any, focusUntil: number, onCombo?: (n: string) => void, bark?: (key: string, h: any, chance?: number) => void}} */
 const free_ = { focus: undefined, focusUntil: 0 };
 
 export class Hero extends Unit {
@@ -35,13 +36,28 @@ export class Hero extends Unit {
     this.kind = "hero"; this.id = id; this.cfg = ROSTER[id]; this.armor = this.cfg.armor; this.phase = 1; this.boss = false; this.might = 1;
     this.squad = free_; this.stored = 0; this.mode = "assault"; this.flyer = this.cfg.style === "flyer"; this.angle = rand(0, 6.28); this.strafe = Math.random() < 0.5 ? -1 : 1;
     this.airborne = e.getProperty("doom:airborne") === true; this.armed = e.getProperty("doom:armed") !== false; this.chase = false; this.grounded = 0; this.away = 0; this.shielded = false; this.back = false; this.lifted = false; this.managed = false; this.breath = now() + 40;
-    /** @type {any} */ this.goal = undefined;
+    /** @type {any} */ this.goal = undefined; this.staged = false; this.warned = false;
+    /** @type {any} */ this.mark = undefined; /** @type {any} */ this.flight = undefined; /** @type {any} */ this.follow = undefined; /** @type {any} */ this.gaze = undefined;
     /** @type {((phase: number) => void) | undefined} */ this.onLow = undefined;
     setSide(e, SIDE.hero);
     if (this.flyer && !this.airborne) this.fly(true);
     prop(e, "charged", false); if (id === "steve_rogers") this.arm(true);
   }
   isFoe(y) { return hostile("hero", y); }
+  // ---- staging: during an arrival a hero belongs to no side, cannot be hurt, and only walks, flies or leaps where the scene says
+  stage() { this.staged = true; this.target = undefined; setSide(this.e, undefined); return this; }
+  unstage() { if (!this.staged) return; this.staged = false; this.mark = this.follow = this.gaze = this.flight = undefined; setSide(this.e, SIDE.hero); this.breath = now() + 20; }
+  leapTo(to, ticks, height, act = "hero.pounce") { this.flight = { from: { ...this.e.location }, to, ticks, h: height, n: 0 }; anim(this.e, act); }
+  perform() {
+    const e = this.e, f = this.flight, zero = { x: 0, y: this.airborne ? 0 : undefined, z: 0 };
+    if (f) { const s = ++f.n / f.ticks; steer(e, V.sub(V.up(V.lerp(f.from, f.to, s), Math.sin(s * Math.PI) * f.h), e.location), 0.95); face(e, f.to, 40); if (s >= 1) { this.flight = undefined; e.clearVelocity(); } return; }
+    if (this.follow) { const d = V.sub(this.follow(), e.location), l = V.len(d); steer(e, V.mul(V.norm(d), Math.min(1.6, l * 0.5)), 0.7); if (this.gaze) face(e, this.gaze(), 14); if (this.id === "johnny_storm") burst(e.dimension, "trail", V.up(e.location, 0.8), { color: COL.ember, count: 3, size: 1.8 }); return; }
+    const m = this.mark, d = m ? V.flat(m, e.location) : 0;
+    if (m && this.airborne) { this.hover(V.up(m, 2.6), now()); if (this.gaze) face(e, this.gaze(), 14); return; }
+    if (m && d > 0.4) { const v = V.dirFlat(e.location, m), sp = Math.min(0.19, d * 0.3); face(e, m, 30); steer(e, { x: v.x * sp, y: undefined, z: v.z * sp }, 0.7); return; }
+    if (e.isOnGround || this.airborne) steer(e, zero, 0.6);
+    if (this.gaze) face(e, this.gaze(), 14);
+  }
   team() { return heroes().filter((b) => b.e.dimension.id === this.e.dimension.id && V.dist(b.e.location, this.e.location) < 48); }
   friend(id, r) { return heroes().find((b) => b.id === id && b !== this && !b.stunned && b.e.dimension.id === this.e.dimension.id && V.dist(b.e.location, this.e.location) < r); }
   machine(r) { return nearest(near(this.e.dimension, this.e.location, r, (y) => y.typeId === "doom:sentinel" && this.isFoe(y)), this.e.location); }
@@ -53,6 +69,7 @@ export class Hero extends Unit {
   tick(t) {
     const e = this.e;
     if (this.falling) return;
+    if (this.staged) return this.perform();
     if (this.airborne && t < this.grounded) this.fly(false);
     if ((this.flyer || this.lifted) && !this.airborne && t >= this.grounded && !this.stunned) this.fly(true);
     if (this.stunned) { this.pursue(false); if (this.airborne) steer(e, { x: 0, y: 0, z: 0 }, 0.4); return; }
@@ -82,14 +99,15 @@ export class Hero extends Unit {
       if (!this.ready(n) || d < m.range[0] || d > m.range[1] || (m.when && !m.when(this, x))) continue;
       if (m.sight && !(see ??= sight(this.e.dimension, V.up(this.e.location, 1.6), chest(x)))) continue;
       if (!m.heavy && Math.random() < 0.25) continue;
-      if (!claim(x, this, 50, !!m.heavy)) { if (m.heavy) continue; return; }
+      if (!claim(x, this, m.combo ? 70 : 50, !!m.heavy && !m.combo)) { if (m.heavy) continue; return; }
       face(this.e, x.location);
       this.heavyUntil = m.heavy ? t + 26 : 0;
       this.rest(n, m.cd);
       tally(`${this.id}.${n}`);
       try { m.go(this, x); } catch (err) { report("move " + n, err); this.interrupt(5); }
-      if (m.combo) this.squad.onCombo?.(m.combo);
-      this.breath = this.until + rand(10, 24) / (this.phase > 1 ? 1.4 : 1); // every attack is followed by an opening
+      if (m.combo) { this.squad.onCombo?.(m.combo); for (const b of this.team()) if (b !== this && !b.busy) b.breath = Math.max(b.breath, t + 34); } // the others make room
+      if (m.heavy) this.squad.bark?.("go", this, 0.35);
+      this.breath = this.until + rand(7, 18) / (this.phase > 1 ? 1.4 : 1); // every attack is followed by an opening
       return;
     }
   }
@@ -160,6 +178,7 @@ export class Hero extends Unit {
     return true;
   }
   onHurt(ev, info, src) {
+    if (this.staged) return false;
     if (now() < (this.block ?? 0) && !info?.pierce) { ev.damage *= 0.3; system.run(() => this.e.isValid && sound(this.e.dimension, "doom.hero.shield", this.e.location, 0.8)); }
     super.onHurt(ev, info, src);
     if (src?.isValid && src.typeId !== "minecraft:player") ev.damage *= ALLY_VS_HERO;
@@ -167,6 +186,7 @@ export class Hero extends Unit {
     if (this.goal && src?.isValid && !this.goal.stubborn && ev.damage > 3) system.run(() => { if (this.e.isValid && this.goal && !this.goal.stubborn) { this.channel = false; const g = this.goal; this.dropGoal(); g.broken?.(this); } });
     if (ev.damage > 9 && !this.busy && now() > (this.wince ?? 0)) { this.wince = now() + 24; system.run(() => this.e.isValid && !this.falling && !this.busy && anim(this.e, "hero.hurt")); }
     const f = (hp(this.e).v - ev.damage) / hp(this.e).max;
+    if (f < 0.35 && f > 0 && !this.warned) { this.warned = true; system.run(() => this.e.isValid && this.squad.bark?.("low", this, 0.8)); }
     if (this.boss && this.onLow) for (const [i, g] of [[2, 0.66], [3, 0.33]]) if (f < g && this.phase < i && ev.damage < hp(this.e).v) { this.phase = i; system.run(() => this.e.isValid && this.onLow(i)); }
     return true;
   }
@@ -198,13 +218,14 @@ export function entrance(kind, dim, at, out = false) {
   glow(dim, up, COL.white, 1.6, 6);
 }
 export function spawnHero(id, dim, at, o = {}) {
-  entrance(ROSTER[id].enter, dim, at);
+  if (!o.staged) entrance(ROSTER[id].enter, dim, at);
   const e = dim.spawnEntity("doom:" + id, at, { initialRotation: o.yaw ?? 0, initialPersistence: false });
   const b = adopt(e, true); // entitySpawn arrives at the end of the tick; the battle needs the brain now
   if (!b) return undefined;
   b.might = o.might ?? 1; b.squad = o.squad ?? free_; b.armor = ROSTER[id].armor / (o.tough ?? 1); b.boss = !!o.boss; b.breath = now() + 50; b.managed = true;
   e.addTag("doom_managed");
-  if (o.boss) e.triggerEvent("doom:boss_on");
+  if (o.boss && !o.staged) e.triggerEvent("doom:boss_on");
+  if (o.staged) return b.stage();
   anim(e, "hero.arrive", 0); b.begin(30);
   return b;
 }

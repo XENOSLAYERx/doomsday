@@ -2,9 +2,10 @@
 
 ## Not verified
 
-- **No client has run this add-on yet.** Everything visual and audible was checked only in an offline renderer or by automated file checks: models, textures, animations, first-person arms, particles, boss bars, camera shots, menus on a touch screen, sounds and music. Expect some of it to need adjusting.
+- **No client has run version 1.1.0 yet.** Version 1.0.0 was seen in three phone screenshots. They showed the missing armor, checkered see-through effects, crowding and an overlapping status bar. The causes were found and changed, but the fixes have not been seen on a phone.
+- Everything else visual and audible was checked only in an offline renderer or by automated file checks: models, textures, animations, first-person arms, particles, vehicles, cutscene cameras, subtitles, menus, sounds and music. Expect some of it to need adjusting.
 - **Frame rate on a phone is unknown.** The server kept 20 ticks per second in the heaviest battle, but that ran on a cloud machine and says nothing about phone graphics or heat.
-- **Double-tap Jump for flight is untested.** Simulated players do not send button events. If it fails on your device, use Grimoire > Take flight, which was tested.
+- **Double-tap Jump and steering in flight are untested.** Simulated players send no buttons or stick movement, so skipping a cutscene with Jump is untested too; skipping with Sneak was tested. If it fails on your device, use Grimoire > Take flight, which was tested.
 - **Balance was tuned from measured numbers, not from people playing.**
 
 ## Movie accuracy
@@ -12,6 +13,7 @@
 - The film, trailers and stills could not be opened from the build environment, so designs follow written descriptions. Details may differ from the screen.
 - Sources disagree on Heliodor's color. Copper and gold was chosen.
 - No source describes a distinct power for Heliodor. Hers are labeled as gameplay adaptations.
+- The jets, the flying car, the portals, the bridge of light, every line of dialogue and the team combinations are gameplay adaptations. No dialogue is quoted from the film. Characters speak in subtitles over wordless murmurs, not recorded speech.
 - Sentinels are nine blocks tall. A set report suggests about 20 feet, which is roughly six blocks.
 
 ## Limits of Bedrock

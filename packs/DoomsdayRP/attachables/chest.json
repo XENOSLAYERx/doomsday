@@ -21,7 +21,7 @@
     ]
    },
    "render_controllers": [
-    "controller.render.doom.suit_arms"
+    "controller.render.doom.suit"
    ],
    "animations": {
     "cloak": "animation.doom.suit.cloak"

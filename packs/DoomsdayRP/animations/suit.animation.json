@@ -6,21 +6,28 @@
    "bones": {
     "cloak_a": {
      "rotation": [
-      "3 + 26 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .55 + math.sin(q.life_time * 55) * 1.6 + (q.is_sneaking ? 14 : 0)",
+      "4 + 26 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .5 + math.sin(q.life_time * 55) * 1.6 + (q.is_sneaking ? 14 : 0)",
       "math.sin(q.life_time * 38) * 1.2",
       0
      ]
     },
     "cloak_b": {
      "rotation": [
-      "2 + 14 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .3 + math.sin(q.life_time * 55 - 50) * (2.4 + 5 * math.clamp(q.modified_move_speed, 0, 1.2))",
+      "2 + 10 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * 0.22 + math.sin(q.life_time * 55 - 45) * (2 + 4 * math.clamp(q.modified_move_speed, 0, 1.2))",
       0,
       0
      ]
     },
     "cloak_c": {
      "rotation": [
-      "2 + 12 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * .25 + math.sin(q.life_time * 55 - 110) * (3.4 + 9 * math.clamp(q.modified_move_speed, 0, 1.2))",
+      "1 + 8 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * 0.18 + math.sin(q.life_time * 55 - 90) * (2.6 + 7 * math.clamp(q.modified_move_speed, 0, 1.2))",
+      0,
+      0
+     ]
+    },
+    "cloak_d": {
+     "rotation": [
+      "1 + 6 * math.clamp(q.modified_move_speed, 0, 1.2) + math.clamp(-q.vertical_speed * 3.4, -14, 78) * 0.14 + math.sin(q.life_time * 55 - 135) * (3.4 + 10 * math.clamp(q.modified_move_speed, 0, 1.2))",
       0,
       "math.sin(q.life_time * 41) * 1.5"
      ]

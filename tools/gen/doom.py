@@ -1,115 +1,83 @@
-"""Doctor Doom suit: four armour pieces (attachables) sharing one texture, on the player's own skeleton."""
-from core import Model
-from paint import *
+"""Doctor Doom suit: four armour pieces (attachables) sharing one texture, on the player's own skeleton.
 
-SILVER, DARK, GREEN, DGREEN, GOLD = "#8b949a", "#3d454a", "#24472f", "#16301f", "#b8923f"
+Per the evidence log: riveted silver mask, dark green hooded cloak with clasps joined by a chain, gridded green tunic,
+silver plate limbs. Drawn as pixel art at one texel per model pixel, like vanilla armour.
+"""
+from pixel import *
+
+P = Pal(hard="mpyb", m="#b4bfcc", M="m1", n="m-1", d="m-2.2", k="#1a201e", e="#46ff8c*", E="#d8ffe6*", p="#98a4b4", q="p-1.4", g="#2f7d49", G="g1", h="g-1", c="#22603a", C="c1", x="c-1.2", l="#123a22", y="#e8b843", Y="y1", z="y-1.4", b="#6d4524")
 
 
 def player_bones(m):
-    m.bone("root", (0, 0, 0))
-    m.bone("waist", (0, 12, 0), "root")
-    m.bone("body", (0, 24, 0), "waist")
-    m.bone("head", (0, 24, 0), "body")
-    m.bone("rightArm", (-5, 22, 0), "body")
-    m.bone("leftArm", (5, 22, 0), "body")
-    m.bone("rightLeg", (-1.9, 12, 0), "root")
-    m.bone("leftLeg", (1.9, 12, 0), "root")
+    for n, p, q in (("root", (0, 0, 0), None), ("waist", (0, 12, 0), "root"), ("body", (0, 24, 0), "waist"), ("head", (0, 24, 0), "body"), ("rightArm", (-5, 22, 0), "body"), ("leftArm", (5, 22, 0), "body"), ("rightLeg", (-1.9, 12, 0), "root"), ("leftLeg", (1.9, 12, 0), "root")):
+        m.bone(n, p, q)
 
 
 def build():
-    m = Model("doom_suit", density=4, bounds=(4, 4, 1.5))
-    player_bones(m)
-    plate = metal(SILVER, rivets=3, wear=.2)
-    plain = metal(SILVER, wear=.2)
-    steel = metal(DARK, wear=.2)
-    tunic = cloth(GREEN, folds=2, grid=3, deep=.18)
-    cloak = cloth(DGREEN, folds=5, deep=.6)
-    lining = cloth("#0e2015", folds=5, deep=.6)
-    cl = {"north": lining}
-
-    # ---------------- helm: mask + hood
-    H = dict(tag="helm")
-    m.cube("head", (-4, 24, -4), (8, 8, 8), plain, .55, **H)
-    m.cube("head", (-3.7, 24, -5.35), (7.4, 7.7, .9), plain, faces={"north": doom_mask}, density=7, **H)
-    m.cube("head", (-3.95, 29.05, -5.75), (7.9, .7, .8), metal("#a7b0b5"), rot=(-8, 0, 0), **H)       # brow ridge
-    m.cube("head", (-.6, 26.6, -5.95), (1.2, 2.7, .8), metal("#a7b0b5"), rot=(-9, 0, 0), **H)         # nose
-    m.cube("head", (-2.2, 23.6, -5.65), (4.4, 1.15, .8), metal("#929ba0", rivets=3), **H)             # chin
-    m.cube("head", (-4.35, 24.1, -5.0), (.9, 5.4, 2.2), metal("#7f888d", rivets=2), rot=(0, -14, 0),
-           faces=None, **H)
-    m.cube("head", (3.45, 24.1, -5.0), (.9, 5.4, 2.2), metal("#7f888d", rivets=2), rot=(0, 14, 0), **H)
+    m = Pix("doom_suit", (4, 4, 1.5)); player_bones(m)
+    H, C, L, B = dict(tag="helm"), dict(tag="chest"), dict(tag="legs"), dict(tag="boots")
+    # ---- helm: the mask, then a deep hood standing off it
+    face = ["nMMMMMMn", "MmmMMmmM", "nmmmmmmn", "kkkddkkk", "keEnnEek", "MmnmmnmM", "mnkkkknm", "nmmmmmmn"]
+    side = ["mmmmmmmm", "mMMMMmmm", "mmmmmddm", "mmmmmmdd", "mMmmmmdk", "mmmmmmmm", "nmmmMmmn", "nnnnnnnn"]
+    m.skin("head", (-4, 24, -4), (8, 8, 8), Grid([s + f + s[::-1] + "mmmmmmmm" for s, f in zip(side, face)]), P, inflate=.55, **H)
+    m.box("head", (-4, 29, -6), (8, 1, 1), "M", P, **H); m.box("head", (-1, 26, -5.8), (2, 3, 1), "m", P, **H); m.box("head", (-3, 23, -5.4), (6, 1, 1), "n", P, **H)
     m.bone("hood", (0, 24, 0), "head")
-    m.cube("hood", (-4.7, 32.6, -5.2), (9.4, 1.1, 10), cloak, **H)
-    for s, f in ((-1, "west"), (1, "east")):   # walls lean in toward a chamfered crown
-        m.cube("hood", (-5.9 if s < 0 else 4.7, 22.9, -5.7), (1.2, 8.6, 10.9), cloak, faces={f: lining}, rot=(0, 0, s * -1.5), **H)
-        m.cube("hood", (-5.75 if s < 0 else 4.55, 30.6, -5.5), (1.2, 3.1, 10.5), cloak, faces={f: lining}, rot=(0, 0, s * -32), **H)
-        m.cube("hood", (-6.2 if s < 0 else 4.9, 24.2, -6.5), (1.3, 7.6, 1.4), cloak, rot=(0, 0, s * -2.5), **H)   # rolled rim
-        m.cube("hood", (-5.9 if s < 0 else 4.6, 30.7, -6.6), (1.3, 2.9, 1.5), cloak, rot=(0, 0, s * -32), **H)
-    m.cube("hood", (-5.3, 22.9, 4.6), (10.6, 9.6, 1.2), cloak, faces=cl, **H)
-    m.cube("hood", (-3.7, 33.4, -3.4), (7.4, .9, 7.6), cloak, **H)                                     # crown volume
-    m.cube("hood", (-4.4, 32.35, -7.1), (8.8, 1.3, 2.6), cloak, rot=(20, 0, 0), **H)                   # overhanging peak
-    m.cube("hood", (-3.6, 25, 5.4), (7.2, 7.4, 1.6), cloak, rot=(-10, 0, 0), **H)                      # cloth bulge behind
-
-    # ---------------- chest: tunic, collar, pauldrons, gauntlets, belt, cloak
-    C = dict(tag="chest")
-    m.cube("body", (-4, 12, -2), (8, 12, 4), tunic, .36, **C)
-    m.cube("body", (-3.1, 16.6, -2.95), (6.2, 6.4, .7), metal(SILVER, rivets=4, panels=1, bands=1), **C)  # breastplate under tunic V
-    m.cube("body", (-3.6, 21.6, -3.2), (7.2, 2.3, 6.2), metal("#788186", rivets=5), **C)              # gorget
-    m.cube("body", (-4.6, 11.7, -2.7), (9.2, 1.8, 5.4), leather("#3a2a1c"), **C)                      # belt
-    m.cube("body", (-1.3, 11.5, -3.15), (2.6, 2.2, .7), disc(GOLD, "#6f5520", "#e2c46c"), density=6, **C)
-    for x in (-3.9, 2.5):
-        m.cube("body", (x, 11.6, -3.0), (1.4, 1.9, .6), metal(GOLD), **C)
-    m.cube("body", (-7.4, 21.9, -3.5), (14.8, 2.5, 7.4), cloak, **C)                                   # cloak mantle
-    m.cube("body", (-6.2, 23.4, -2.9), (12.4, 1.4, 6.6), cloak, **C)
-    for x in (-5.6, 3.0):
-        m.cube("body", (x, 20.6, -4.1), (2.6, 2.6, .7), disc(GOLD, "#1d4229", "#f0d98a"), density=7, **C)
-    m.cube("body", (-3.1, 21.3, -3.95), (6.2, .9, .3), chain("#d8c07a"), density=5, **C)
-    # tunic skirt (own bones so the legs can swing under it)
-    m.bone("skirt_f", (0, 12.4, -2), "body")
-    m.bone("skirt_b", (0, 12.4, 2), "body")
-    m.cube("skirt_f", (-4.3, 5.6, -3.35), (8.6, 6.6, .6), cloth(GREEN, folds=2, grid=3, deep=.2, trim=GOLD, hem=GOLD), **C)
-    m.cube("skirt_b", (-4.3, 5.6, 2.6), (8.6, 6.6, .6), cloth(GREEN, folds=2, grid=3, deep=.2, hem=GOLD), **C)
-    m.cube("body", (-4.95, 6.4, -2.8), (.5, 5.7, 5.4), cloth(GREEN, folds=2, grid=3, deep=.2, hem=GOLD), **C)
-    m.cube("body", (4.45, 6.4, -2.8), (.5, 5.7, 5.4), cloth(GREEN, folds=2, grid=3, deep=.2, hem=GOLD), **C)
-    # arms
-    A = dict(tag="chest", mirror_to="leftArm")
-    m.cube("rightArm", (-8, 12, -2), (4, 12, 4), metal(SILVER, bands=4, rivets=2), .34, **A)
-    m.cube("rightArm", (-9.0, 20.7, -2.9), (5.6, 3.7, 5.8), plate, rot=(0, 0, 6), **A)                 # pauldron
-    m.cube("rightArm", (-9.3, 19.3, -2.6), (4.6, 1.9, 5.2), metal("#7a8388", rivets=4), rot=(0, 0, 9), **A)
-    m.cube("rightArm", (-8.65, 16.7, -2.65), (5.3, 1.4, 5.3), steel, **A)                              # elbow cop
-    m.cube("rightArm", (-8.75, 12.9, -2.75), (5.5, 3.2, 5.5), metal(SILVER, rivets=4, glow="#3dff7a"), **A)  # gauntlet cuff
-    m.cube("rightArm", (-8.5, 11.35, -2.5), (4.8, 1.7, 5), metal("#6b7479", panels=3), **A)            # knuckles
-    # cloak: three hinged spans plus side falls
-    m.bone("cloak_a", (0, 23.6, 2.9), "body")
-    m.bone("cloak_b", (0, 15.6, 3.6), "cloak_a")
-    m.bone("cloak_c", (0, 8.4, 3.9), "cloak_b")
-    m.cube("cloak_a", (-7.2, 15.4, 2.9), (14.4, 8.6, .8), cloak, faces=cl, **C)
-    m.cube("cloak_b", (-7.9, 8.2, 3.2), (15.8, 7.5, .8), cloak, faces=cl, **C)
-    hemmed = tatter(cloth(DGREEN, folds=6, deep=.6), .1, 7)
-    m.cube("cloak_c", (-8.6, .6, 3.5), (17.2, 7.8, .8), hemmed, faces={"north": tatter(cloth("#0e2015", folds=6, deep=.6), .1, 7)}, **C)
-    for s, x in (("cloak_r", -7.7), ("cloak_l", 6.9)):
-        m.bone(s, (x + .4, 23.2, 2.6), "body")
-        m.cube(s, (x, 9.5, -.6), (.8, 13.6, 4.2), cloak, **C)
-
-    # ---------------- greaves and boots
-    L = dict(mirror_to="leftLeg")
-    m.cube("rightLeg", (-3.9, 0, -2), (4, 12, 4), metal(DARK, bands=3), .28, tag="legs", **L)
-    m.cube("rightLeg", (-4.05, 8.3, -2.35), (4.3, 3.5, 4.7), metal(SILVER, rivets=3), tag="legs", **L)
-    m.cube("rightLeg", (-3.6, 5.3, -2.95), (3.4, 2.3, 1.2), metal("#9ca5aa", rivets=2), tag="legs", **L)  # knee
-    m.cube("rightLeg", (-4.2, 1.6, -2.45), (4.6, 4.4, 4.9), metal(SILVER, rivets=3, panels=1), tag="boots", **L)
-    m.cube("rightLeg", (-4.3, 5.4, -2.65), (4.8, .9, 5.3), metal("#a7b0b5"), tag="boots", **L)
-    m.cube("rightLeg", (-4.25, -.1, -3.7), (4.7, 2.1, 6.3), metal("#6b7479", bands=1, rivets=3), tag="boots", **L)
-    m.cube("rightLeg", (-3.6, .3, 2.2), (3.4, 1.2, .8), glow("#3dff7a"), tag="boots", **L)               # heel thruster
+    hf = ["ccCCCCCCcc", "cCxxxxxxCc", "Cx......xC"] + ["Cx......xC"] * 6 + ["cx......xc", "xc......cx"]
+    hs = ["cccCcccCcC", "cCccCccccC", "ccccCccCcC", "cCcccccCcC", "cccCcccccC", "cCccccCccC", "ccccCccccC", "cCcccccCcC", "cccCccccCC", "xccccxcccC", "xxcxxxcxxc"]
+    hb = ["ccCccccCcc", "cCccCcccCc", "ccccCcCccc", "cCcccccccC", "ccCcCccCcc", "cccccccccc", "cCccCcccCc", "cccccCcccc", "cCcccccCcc", "xccCccccxc", "xxcxxccxxx"]
+    m.skin("hood", (-5, 23, -5), (10, 11, 10), Grid([s + f + s[::-1] + b for s, f, b in zip(hs, hf, hb)]), P, inflate=.2, top=grid(10, 10, "c"), bottom=grid(10, 10, "."), **H)
+    m.box("hood", (-4, 33, -7), (8, 1, 2), "C", P, **H); m.box("hood", (-5, 34, -3), (10, 1, 7), "c", P, **H); m.box("hood", (-3, 31, 5), (6, 3, 2), "c", P, **H)
+    for s in (-1, 1): m.box("hood", (s * 5.5 - .5, 24, -6), (1, 9, 2), "C", P, **H)
+    # ---- chest: gridded tunic, plate collar, clasps, chain, belt
+    tb = ["hgghhggh", "ghgGGghg", "gGhggGhg"[:8], "hgghhggh", "ghgggghg", "gGhggGhg", "hgghhggh", "ghgggghg", "gghgghgg", "zYyYYyYz", "zyYzzYyz", "ghhgghhg"]
+    ts = ["hggh", "ghhg", "gggg", "hggh", "ghhg", "gggg", "hggh", "ghhg", "gggg", "yYYy", "yzzy", "hggh"]
+    m.skin("body", (-4, 12, -2), (8, 12, 4), Grid([s + f + s[::-1] + f for f, s in zip(tb, ts)]), P, inflate=.5, **C)
+    m.box("body", (-3, 23, -3), (6, 2, 6), "m", P, **C)
+    m.box("body", (-7, 22, -3), (14, 2, 6), "c", P, inflate=.25, **C)
+    m.skin("body", (-2, 12, -4), (4, 3, 1), ["yYyyYyyyyy", "yyEEyyyyyy", "zzyyzzzzzz"], P, **C)
+    for s in (-1, 1):
+        m.skin("body", (s * 4 - 1.5, 20, -4), (3, 3, 1), ["yYYyyYYy", "yYeyyyyy", "zyyzzyyz"], P, **C)
+    for k, (x, y) in enumerate(((-3, 20), (-2, 19), (-1, 19), (0, 19), (1, 19), (2, 20))): m.box("body", (x, y, -3.6), (1, 1, 1), "yz"[k % 2], P, **C)
+    for n, z in (("skirt_f", -3), ("skirt_b", 2)):
+        m.bone(n, (0, 12, z + .5), "body"); g = grid(8, 6, "g")
+        for y in range(6):
+            for x in range(8): g.r[y][x] = "h" if (x + y) % 4 == 0 or (x - y) % 4 == 0 else "g"
+        g.rows(5, 6, "y").rect(0, 0, 1, 6, "y").rect(7, 0, 8, 6, "y")
+        m.cube(n, (-4, 6, z), (8, 6, 1), solid("g", P), faces={"north": paint(g, P), "south": paint(g, P)}, **C)
+    # arms: pauldron, plates, glowing gauntlet
+    A = dict(mirror="leftArm", tag="chest")
+    arm = ["pmmp", "mMMm", "pppp", "qqqq", "mMmm", "pmmp", "qqqq", "mMMm", "mEEm", "pmmp", "mMMm", "qdqd"]
+    m.skin("rightArm", (-8, 12, -2), (4, 12, 4), Grid([a * 4 for a in arm]), P, inflate=.44, **A)
+    m.box("rightArm", (-9, 21, -3), (5, 3, 6), "m", P, rot=(0, 0, 6), inflate=.2, **A); m.box("rightArm", (-9, 19, -3), (4, 2, 6), "p", P, rot=(0, 0, 10), **A)
+    m.box("rightArm", (-9, 16, -3), (6, 1, 6), "M", P, **A); m.box("rightArm", (-10, 13, -1), (1, 4, 2), "n", P, **A)
+    # cloak: four hinged spans plus side falls
+    prev, w, y = "body", (12, 13, 14, 15), 23
+    for k, h in enumerate((6, 6, 5, 5)):
+        b = m.bone("cloak_" + "abcd"[k], (0, y, 3), prev); prev = b; g = grid(w[k], h, "c")
+        for x in range(1, w[k], 3): g.rect(x, 0, x + 1, h, "C")
+        for x in range(3, w[k], 6): g.rect(x, 0, x + 1, h, "x")
+        inn = grid(w[k], h, "l")
+        if k == 3:
+            for i, x in enumerate(range(w[k])):
+                if i % 3 == 1: g.r[h - 1][x] = inn.r[h - 1][x] = "."
+        m.cube(b, (-w[k] / 2, y - h, 3), (w[k], h, 1), solid("c", P), faces={"south": paint(g, P), "north": paint(inn, P)}, skip=("down",) if k == 3 else (), **C); y -= h
+    for s, n in ((-1, "cloak_r"), (1, "cloak_l")):
+        m.bone(n, (s * 6.5, 23, 2), "body"); m.box(n, (s * 6.5 - .5, 9, 1), (1, 13, 2), "c", P, **C)
+    # ---- legs and boots
+    leg = ["mMMm", "pmmp", "qqqq", "pmmp", "mMMm", "pppp", "qqqq", "mMMm", "pmmp", "pmmp", "qqqq", "pppp"]
+    G = Grid([a * 4 for a in leg])
+    m.skin("rightLeg", (-3.9, 5, -2), (4, 7, 4), G.cut(0, 0, 16, 7), P, inflate=.35, mirror="leftLeg", **L)
+    m.box("rightLeg", (-2.9, 5, -3), (2, 2, 1), "M", P, inflate=.2, mirror="leftLeg", **L)
+    m.skin("rightLeg", (-3.9, 0, -2), (4, 5, 4), G.cut(0, 7, 16, 5), P, inflate=.5, mirror="leftLeg", **B)
+    m.box("rightLeg", (-3.9, 0, -4), (4, 2, 2), "p", P, inflate=.25, mirror="leftLeg", **B); m.box("rightLeg", (-4.4, 5, -2.5), (5, 1, 5), "M", P, inflate=.1, mirror="leftLeg", **B)
+    m.box("rightLeg", (-2.9, 1, 2.2), (2, 2, 1), "e", P, mirror="leftLeg", **B)
     m.bake()
-    m.save("models/entity/doom_suit.geo.json", "textures/entity/doom_suit.png",
-           [("geometry.doom.suit", None), ("geometry.doom.helm", "helm"), ("geometry.doom.chest", "chest"),
-            ("geometry.doom.legs", "legs"), ("geometry.doom.boots", "boots")])
+    m.save("models/entity/doom_suit.geo.json", "textures/entity/doom_suit.png", [("geometry.doom.suit", None), ("geometry.doom.helm", "helm"), ("geometry.doom.chest", "chest"), ("geometry.doom.legs", "legs"), ("geometry.doom.boots", "boots")])
     return m
 
 
 if __name__ == "__main__":
-    m = build()
-    print(m.tex_size, m.cube_count())
+    m = build(); print(m.tex_size, m.cube_count())
     import preview as pv
     it = lambda **k: pv.item("models/entity/doom_suit.geo.json", "geometry.doom.suit", "textures/entity/doom_suit.png", **k)
-    pv.render([dict(out="doom.png", w=1400, h=800, dist=95, yaw=0, items=[it(pos=[-32, 0, 0], yaw=-20), it(pos=[0, 0, 0], yaw=25), it(pos=[32, 0, 0], yaw=165)]),
-               dict(out="doom_face.png", w=800, h=700, dist=42, yaw=14, pitch=2, target=[0, 26, 0], items=[it()])])
+    pv.render([dict(out="doom.png", w=1700, h=760, dist=84, yaw=0, target=[0, 16.5, 0], bg="#7ba4d6", items=[it(pos=[-27, 0, 0], yaw=160), it(pos=[0, 0, 0], yaw=-24), it(pos=[27, 0, 0], yaw=18)])])

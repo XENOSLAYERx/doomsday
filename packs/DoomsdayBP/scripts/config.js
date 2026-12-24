@@ -13,21 +13,24 @@ export const COL = {
 };
 
 export const DOOM = {
-  power: 100, regenPerSec: 9, regenDelay: 20, damageTaken: 0.8, unmaskedTaken: 1.15, healthBoost: 4, // armor items add 40% on top; health boost amplifier 4 = +20 HP
-  dominionPerDamage: 0.11, dominionParry: 8, flightDrain: 2.2, flightSpeed: 0.62,
+  power: 100, regenPerSec: 14, regenDelay: 16, damageTaken: 0.6, unmaskedTaken: 1, healthBoost: 4, // armor items add 40% on top; health boost amplifier 4 = +20 HP
+  dominionPerDamage: 0.07, dominionParry: 8, flightDrain: 2, flightSpeed: 0.68, punch: 12, finisher: 14,
 };
 
-// id, power cost, cooldown, evidence label. `hint` is shown in the Grimoire.
+// id, power cost, cooldown, evidence label. `hint` is shown in the Grimoire. `sneak` names the version used while sneaking.
 export const ABILITY = {
-  emerald_ray: { cost: 6, cooldown: 26, name: "Emerald Ray", label: "Movie-confirmed", hint: "Tap to channel a green ray, tap again to stop. The last pulse of a full channel hits hardest." },
-  repulse: { cost: 14, cooldown: 60, name: "Gauntlet Repulse", label: "Comic reference", hint: "Short cone. Launches foes and turns projectiles back." },
-  missiles: { cost: 22, cooldown: 150, name: "Gauntlet Missiles", label: "Comic reference", hint: "Six homing micro-missiles split across everyone in front of you." },
-  halt: { cost: 10, cooldown: 90, name: "Sovereign Halt", label: "Movie-confirmed", hint: "Raise your hand just before a blow lands to stop it dead and stagger the attacker." },
-  ward: { cost: 24, cooldown: 280, name: "Arcane Ward", label: "Movie-confirmed", hint: "A magical barrier that soaks damage for you and allies beside you, then bursts." },
-  unmake: { cost: 34, cooldown: 420, name: "Unmaking", label: "Movie-confirmed", hint: "Strips powers from nearby heroes: flight, storms and armour of light all fail for a few seconds." },
-  rune_step: { cost: 15, cooldown: 70, name: "Rune Step", label: "Gameplay adaptation", hint: "Blink where you are looking. The portal you leave behind detonates." },
-  raise: { cost: 30, cooldown: 900, name: "Raise the Sentinels", label: "Movie-confirmed", hint: "Hand to the earth: a battle-damaged Sentinel rises at your command." },
-  incursion: { cost: 0, cooldown: 1200, name: "Incursion", label: "Gameplay adaptation", hint: "Sneak and open the Grimoire at full Dominion. Collapses the sky onto your enemies." },
+  emerald_ray: { cost: 6, cooldown: 24, sneak: "storm", name: "Emerald Ray", label: "Movie-confirmed", hint: "Tap to channel, tap again to stop. Pierces a whole line, arcs to anyone beside it, and a full channel ends in an explosion." },
+  repulse: { cost: 14, cooldown: 50, sneak: "crush", name: "Gauntlet Repulse", label: "Comic reference", hint: "Two shockwaves in a wide cone. Turns projectiles back. In flight, look down and use it to dive like a meteor." },
+  missiles: { cost: 24, cooldown: 140, name: "Gauntlet Missiles", label: "Comic reference", hint: "Twelve homing micro-missiles in three salvos, shared between everyone in front of you." },
+  halt: { cost: 10, cooldown: 80, sneak: "grip", name: "Sovereign Halt", label: "Movie-confirmed", hint: "Raise your hand just before a blow lands: it stops dead and the attacker is hurled back. With nothing to stop, the hand closes on whoever you are facing." },
+  ward: { cost: 24, cooldown: 260, name: "Arcane Ward", label: "Movie-confirmed", hint: "A barrier that soaks damage, stops projectiles for everyone inside, strikes back at attackers and bursts with all it has stored." },
+  unmake: { cost: 34, cooldown: 400, name: "Unmaking", label: "Movie-confirmed", hint: "Strips powers from every hero around you: flight, storms and armour of light all fail for several seconds." },
+  rune_step: { cost: 12, cooldown: 44, name: "Rune Step", label: "Gameplay adaptation", hint: "Blink where you are looking, cutting through anyone in the way. The portal behind you detonates and you arrive with a shockwave." },
+  raise: { cost: 30, cooldown: 800, name: "Raise the Sentinels", label: "Movie-confirmed", hint: "Hand to the earth: a battle-damaged Sentinel rises at your command." },
+  storm: { cost: 46, cooldown: 300, alt: true, name: "Emerald Storm", label: "Gameplay adaptation", hint: "Sneak + Emerald Ray. Green lightning hunts every enemy around you for three seconds." },
+  crush: { cost: 32, cooldown: 200, alt: true, name: "Tyrant's Crush", label: "Gameplay adaptation", hint: "Sneak + Gauntlet Repulse. Drags everyone near the point you are aiming at together, then brings your fist down on them." },
+  grip: { cost: 20, cooldown: 160, alt: true, name: "Iron Grip", label: "Gameplay adaptation", hint: "Sneak + Sovereign Halt. Lift one enemy off the ground and slam them into it." },
+  incursion: { cost: 0, cooldown: 1200, name: "Incursion", label: "Gameplay adaptation", hint: "Sneak and open the Grimoire at full Dominion. Tears the sky open over your enemies and drops it on them." },
 };
 export const HOTBAR = ["emerald_ray", "repulse", "missiles", "halt", "ward", "unmake", "rune_step", "raise", "grimoire"];
 
@@ -36,7 +39,7 @@ export const TRIO = {
   amethyst: { type: "doom:haazareth_amethyst", hue: HUE.amethyst, col: COL.amethyst, name: "Amethyst", sound: "doom.haaz.amethyst" },
   heliodor: { type: "doom:haazareth_heliodor", hue: HUE.heliodor, col: COL.heliodor, name: "Heliodor", sound: "doom.haaz.heliodor" },
 };
-export const WITCH = { damageTaken: 0.7, restoreTicks: 1200, riteCooldown: 600, rescueCooldown: 1800, speed: 0.42 };
+export const WITCH = { damageTaken: 0.6, restoreTicks: 900, riteCooldown: 420, rescueCooldown: 1500, speed: 0.52 };
 
 export const SENTINEL = {
   max: 3, maxHostile: 2,
@@ -48,12 +51,14 @@ export const SENTINEL = {
     eyebeam: { min: 6, max: 30, cooldown: 170, windup: 20, damage: 6, width: 1.2 },
     stomp: { min: 0, max: 7, cooldown: 110, windup: 22, damage: 17, radius: 7 },
     smash: { min: 0, max: 8.5, cooldown: 60, windup: 22, damage: 21, radius: 4 },
+    sweep: { min: 0, max: 9, cooldown: 100, windup: 23, damage: 17, radius: 8.5 },
+    roar: { min: 0, max: 34, cooldown: 700, windup: 18, damage: 4, radius: 13 },
   },
 };
 
 /** Escorts hold the line against heroes; Doom's own blows decide the battle. */
-export const ALLY_VS_HERO = 0.45;
-export const LIMIT = { heroes: 4, projectiles: 28, fx: 26, heavyTokens: 1, attackTokens: 2, guards: 12 };
+export const ALLY_VS_HERO = 0.5;
+export const LIMIT = { heroes: 4, projectiles: 40, fx: 30, heavyTokens: 1, attackTokens: 2, guards: 12 };
 
 // §9: only cosmetics scale. `minTelegraph`-style values deliberately do not exist here.
 export const QUALITY = {

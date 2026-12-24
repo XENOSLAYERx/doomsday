@@ -19,7 +19,7 @@ No film material, logo, music or dialogue is included. All assets are procedural
 - **Inferred or reported:** Exact plate layout, belt, cloak length and tatter; the eyes glow because promotional art shows them glowing.
 - **Gameplay adaptation:** The suit gives health, fall immunity and damage reduction.
 - **Implementation:** player.* cast, idle, hover, block, hurt and victory animations; scripted steps with armor sounds
-- **Mobile cost:** 67 cubes; 512x512
+- **Mobile cost:** 52 cubes; 128x128
 - **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
 
 ### Haazareth Emerald
@@ -29,9 +29,9 @@ No film material, logo, music or dialogue is included. All assets are procedural
 - **References:** [Hot Toys Haazareth Emerald, Flickering Myth](https://www.flickeringmyth.com/the-latverian-witch-haazareth-emerald-joins-hot-toys-avengers-doomsday-action-figure-collection/), [Nerdist: the Latverian witches](https://nerdist.com/article/who-are-latverian-witches-avengers-doomsday-secret-marvel-identities/), [SlashFilm: the witches](https://www.slashfilm.com/2351492/latverian-witches-identities-avengers-doomsday-explained/), [MCU wiki: Emerald](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Emerald)
 - **Movie-confirmed:** One of three masked witches who stand with Doom; robe color matches the codename; never unmasks, never speaks.
 - **Inferred or reported:** Robe cut, trim and mask relief. Reported: portals, teleportation, paralysis.
-- **Gameplay adaptation:** Arcs and exact timings, follow and guard orders, recovery timer, Binding Rite.
+- **Gameplay adaptation:** Arcs, portal volley, gate drop, rooting mire and their timings; idle duties and ritual; orders, recovery timer, Binding Rite.
 - **Implementation:** own idle, cast, channel, arrive, hit, defeat; portal and sigil effects; `doom.haaz.emerald`
-- **Mobile cost:** 57 cubes; 512x512
+- **Mobile cost:** 40 cubes; 128x128
 - **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
 
 ### Haazareth Amethyst
@@ -41,9 +41,9 @@ No film material, logo, music or dialogue is included. All assets are procedural
 - **References:** [Nerdist: the Latverian witches](https://nerdist.com/article/who-are-latverian-witches-avengers-doomsday-secret-marvel-identities/), [SlashFilm: the witches](https://www.slashfilm.com/2351492/latverian-witches-identities-avengers-doomsday-explained/), [MCU wiki: Amethyst](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Amethyst)
 - **Movie-confirmed:** Purple-robed masked witch of the same trio.
 - **Inferred or reported:** Reported: conjures limbs. Shown here as large spectral arms.
-- **Gameplay adaptation:** Slam and grasp as separate attacks; their damage and timings.
+- **Gameplay adaptation:** Two-hit slam, grasp, crystal spikes, hurled shards and shove; their damage and timings.
 - **Implementation:** spectral-arm bones and animation; `doom.haaz.amethyst`
-- **Mobile cost:** 68 cubes; 512x512
+- **Mobile cost:** 50 cubes; 128x128
 - **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
 
 ### Haazareth Heliodor
@@ -53,9 +53,9 @@ No film material, logo, music or dialogue is included. All assets are procedural
 - **References:** [Nerdist: the Latverian witches](https://nerdist.com/article/who-are-latverian-witches-avengers-doomsday-secret-marvel-identities/), [SlashFilm: the witches](https://www.slashfilm.com/2351492/latverian-witches-identities-avengers-doomsday-explained/), [MCU wiki: Heliodor](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Heliodor)
 - **Movie-confirmed:** Third masked witch. Sources describe her color as yellow, gold, copper or red-orange.
 - **Inferred or reported:** Copper and gold was chosen from those descriptions.
-- **Gameplay adaptation:** Falling light, healing halo: no source describes a distinct power for her.
+- **Gameplay adaptation:** Falling suns, flare, mending and halo: no source describes a distinct power for her.
 - **Implementation:** halo bones and animation; `doom.haaz.heliodor`
-- **Mobile cost:** 60 cubes; 512x512
+- **Mobile cost:** 29 cubes; 128x128
 - **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
 
 ### Sentinel (three models)
@@ -65,9 +65,33 @@ No film material, logo, music or dialogue is included. All assets are procedural
 - **References:** [official Special Look, described](https://avengerscountdown.com/articles/avengers-doomsday-special-look-doom-sentinel-army), [tbreak on the Special Look](https://tbreak.com/avengers-doomsday-sentinels-special-look/), [Comic Basics: the Sentinel up close](https://www.comicbasics.com/a-closer-look-at-the-avengers-doomsday-sentinel-shows-marvel-going-full-comic-accurate/), [Toyark: Hot Toys Sentinel](https://www.toyark.com/2026/10/29/avengers-doomsday-hot-toys-sentinel-jumbo-sofvi-figure-601747), [SlashFilm: set report](https://www.slashfilm.com/1860663/avengers-doomsday-set-leak-x-mansion-sentinel-marvel/)
 - **Movie-confirmed:** Giant; rises from the ground when Doom lowers his hand; already battle-scarred; purple and gray with a silver face, vented mouth, lit headband, green or orange eyes.
 - **Inferred or reported:** Height: a set report says about 20 feet. It is 9 blocks here, taller, so it reads as giant at Minecraft's scale.
-- **Gameplay adaptation:** Heavy model; follow, guard, attack, hold and return orders; allegiance settings; stomp, smash and leap. Palm blast and eye beam come from the comics.
+- **Gameplay adaptation:** Heavy model; follow, guard, attack, hold and return orders; allegiance settings; stomp, smash, backhand sweep, roar and leap. Palm blast and eye beam come from the comics.
 - **Implementation:** idle, walk, dormant, rise, blast, eye beam, stomp, smash, leap, hurt, destroy; 9 sounds
-- **Mobile cost:** 90 cubes; 512x256, 512x256, 512x256
+- **Mobile cost:** 79 cubes; 256x128, 256x128, 256x128
+- **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
+
+### Arrival craft (jet, X-Jet, flying car)
+
+- **Identifier:** `doom:vehicle`
+- **Files:** `models/entity/quinjet.geo.json`; `textures/entity/quinjet.png`, `textures/entity/xjet.png`, `textures/entity/fantasticar.png`
+- **References:** [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview)
+- **Movie-confirmed:** None claimed. The teams they carry are in the film's cast.
+- **Inferred or reported:** None.
+- **Gameplay adaptation:** Original simplified shapes. Every arrival scene, portal, light bridge and landing is invented for this add-on.
+- **Implementation:** bank, pitch, ramp and thruster motion driven by synced values; `doom.hero.jet`
+- **Mobile cost:** 112 cubes; 128x128, 128x128, 128x128
+- **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
+
+### Dialogue and voices
+
+- **Identifier:** `scripts/heroes/lines.js`
+- **Files:** `packs/DoomsdayBP/scripts/heroes/lines.js`
+- **References:** [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview)
+- **Movie-confirmed:** None. Nothing is quoted from the film.
+- **Inferred or reported:** None.
+- **Gameplay adaptation:** All lines were written for this add-on and are shown as subtitles over wordless synthesized murmurs.
+- **Implementation:** `doom.hero.voice`, `doom.doom.voice`
+- **Mobile cost:** text and short sounds
 - **Test status:** Server logic passed on Bedrock Dedicated Server; look and sound not verified in a client
 
 ### Doomstadt
@@ -88,16 +112,16 @@ The roster comes from [Marvel.com cast preview](https://www.marvel.com/articles/
 
 | Hero | Identifier | From the film or its coverage | Moves added here | Label | Source | Mobile cost |
 |---|---|---|---|---|---|---|
-| Steve Rogers | `doom:steve_rogers` | Black T-shirt with Mjolnir on his poster. | Shield (comics); rally, hammerfall, shield rush | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 27 cubes; 512x256 |
-| Thor | `doom:thor` | Sleeveless armor and red cape on his poster. Reported: loses Stormbreaker, fights bare-handed, prays and receives the Odin-Force. | Three phases built on that report; stormcall, skyfall, cleave | Movie-confirmed / Reported movie detail | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 36 cubes; 512x256 |
-| Cyclops | `doom:cyclops` | Blue and gold suit and visor. | Optic sweep, marked-target tactics | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 24 cubes; 256x256 |
-| Magneto | `doom:magneto` | Deep red suit, cape and helmet. Reported: pulls off Doom's mask. | Iron Grip unmasks Doom; scrap volley, iron rain, crushing Sentinels | Movie-confirmed / Reported movie detail | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | 35 cubes; 512x256 |
-| Reed Richards | `doom:reed_richards` | White jacket. | Analyse, elastic snare, whip sweep | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 20 cubes; 256x256 |
-| Sue Storm | `doom:sue_storm` | Reported: tries to suffocate Doom until two witches break it with a portal. | Suffocate is a bubble the coven can break; shield ally, vanish, force spikes | Reported movie detail | [MCU wiki: Emerald](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Emerald) | 22 cubes; 256x256 |
-| Johnny Storm | `doom:johnny_storm` | In the cast as part of the First Steps team. | Fire lane, fireballs, nova | Movie-confirmed / Comic reference | [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview) | 25 cubes; 256x256 |
-| Ben Grimm | `doom:ben_grimm` | The same sweater-style suit as First Steps. | Charge, slam, boulder, fastball | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 29 cubes; 512x256 |
-| Gambit | `doom:gambit` | In the announced cast. | Card fan, ace, staff vault | Movie-confirmed / Comic reference | [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview) | 29 cubes; 512x256 |
-| Shuri | `doom:shuri` | In the announced cast as Black Panther. | Claws, pounce, stored kinetic burst | Movie-confirmed / Comic reference | [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview) | 35 cubes; 256x256 |
+| Steve Rogers | `doom:steve_rogers` | Black T-shirt with Mjolnir on his poster. | Shield (comics); rally, hammerfall, shield rush, Stand Together, punch strings | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 22 cubes; 128x64 |
+| Thor | `doom:thor` | Sleeveless armor and red cape on his poster. Reported: loses Stormbreaker, fights bare-handed, prays and receives the Odin-Force. | Three phases built on that report; stormcall, skyfall, cleave | Movie-confirmed / Reported movie detail | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 36 cubes; 128x128 |
+| Cyclops | `doom:cyclops` | Blue and gold suit and visor. | Optic sweep, barrage, marked-target tactics, Ricochet with Steve | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 19 cubes; 128x64 |
+| Magneto | `doom:magneto` | Deep red suit, cape and helmet. Reported: pulls off Doom's mask. | Iron Grip unmasks Doom; scrap volley, iron rain, iron wall, crushing Sentinels | Movie-confirmed / Reported movie detail | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | 33 cubes; 128x64 |
+| Reed Richards | `doom:reed_richards` | White jacket. | Analyse, elastic snare, whip sweep | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 24 cubes; 128x64 |
+| Sue Storm | `doom:sue_storm` | Reported: tries to suffocate Doom until two witches break it with a portal. | Suffocate is a bubble the coven can break; shield ally, vanish, force spikes | Reported movie detail | [MCU wiki: Emerald](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Emerald) | 15 cubes; 64x64 |
+| Johnny Storm | `doom:johnny_storm` | In the cast as part of the First Steps team. | Fire lane, fireballs, dive, nova, Pressure Cooker with Sue | Movie-confirmed / Comic reference | [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview) | 22 cubes; 128x64 |
+| Ben Grimm | `doom:ben_grimm` | The same sweater-style suit as First Steps. | Charge, slam, boulder, punch strings, slingshot with Reed | Movie-confirmed / Comic reference | [9to5Marvel: every suit on the posters](https://www.9to5marvel.com/avengers-doomsday-costumes-every-suit-posters/) | 22 cubes; 128x64 |
+| Gambit | `doom:gambit` | In the announced cast. | Card fan, ace, staff vault and strings, Charged Iron with Magneto | Movie-confirmed / Comic reference | [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview) | 36 cubes; 128x128 |
+| Shuri | `doom:shuri` | In the announced cast as Black Panther. | Claws, pounce, stored kinetic burst, Launch Pad with Steve | Movie-confirmed / Comic reference | [Marvel.com cast preview](https://www.marvel.com/articles/movies/avengers-doomsday-cast-preview) | 20 cubes; 64x64 |
 
 Test status for every hero: server logic passed on bedrock dedicated server; look and sound not verified in a client.
 
@@ -105,15 +129,16 @@ Test status for every hero: server logic passed on bedrock dedicated server; loo
 
 | Ability | Label | Basis | Source | Effect | Mobile cost |
 |---|---|---|---|---|---|
-| Emerald Ray | Movie-confirmed | Reviews describe green magical rays from Doom. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Beam model from the gauntlet, 3 s channel | 1 beam entity, a few sparks per tick |
-| Sovereign Halt | Movie-confirmed | The trailer shows Doom stopping Stormbreaker with a raised hand. | [CBR: Doom's powers](https://www.cbr.com/doctor-doom-powers-explained/) | Hand-forward block, 0.65 s window, green shock ring | 1 ring, 1 burst |
-| Arcane Ward | Movie-confirmed | Doom raises magical shields. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Rune-latticed dome that cracks as it fails, then bursts | 1 dome model |
-| Unmaking | Movie-confirmed | Doom undoes heroes' powers. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Green implosion, then a ground sigil | 1 sigil, 1 burst per target |
+| Emerald Ray | Movie-confirmed | Reviews describe green magical rays from Doom. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Beam from the gauntlet, 2.5 s channel, forks to nearby foes, closing blast | 1 beam entity, a few sparks per tick |
+| Sovereign Halt | Movie-confirmed | The trailer shows Doom stopping Stormbreaker with a raised hand. | [CBR: Doom's powers](https://www.cbr.com/doctor-doom-powers-explained/) | Hand-forward block, 0.7 s window, green shock ring; seizes a foe when nothing is stopped | 1 ring, 1 burst |
+| Arcane Ward | Movie-confirmed | Doom raises magical shields. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Rune-latticed dome that cracks as it fails, strikes back, then bursts | 1 dome model |
+| Unmaking | Movie-confirmed | Doom undoes heroes' powers. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Green implosion, ground sigil and a pillar over each target | 1 sigil, 1 burst per target |
 | Raise the Sentinels | Movie-confirmed | Doom gestures at the ground and Sentinels rise. | [official Special Look, described](https://avengerscountdown.com/articles/avengers-doomsday-special-look-doom-sentinel-army) | Hand to the earth, spreading green rings, the machine climbs out | 1 sigil, dust |
-| Gauntlet Repulse | Comic reference | Concussive gauntlet blast. | [9to5Marvel: Doom's powers](https://www.9to5marvel.com/doctor-doom-powers-weakness-explained/) | Cyan cone and ring; turns projectiles back | 1 ring, 1 burst |
-| Gauntlet Missiles | Comic reference | Wrist missiles. | [9to5Marvel: Doom's powers](https://www.9to5marvel.com/doctor-doom-powers-weakness-explained/) | Six homing shots with green trails | 6 projectiles, at most 28 in the world |
+| Gauntlet Repulse | Comic reference | Concussive gauntlet blast. | [9to5Marvel: Doom's powers](https://www.9to5marvel.com/doctor-doom-powers-weakness-explained/) | Two cyan waves in a cone; turns projectiles back; a dive when used in flight | 1 ring, 1 burst |
+| Gauntlet Missiles | Comic reference | Wrist missiles. | [9to5Marvel: Doom's powers](https://www.9to5marvel.com/doctor-doom-powers-weakness-explained/) | Twelve homing shots in three salvos | 12 projectiles, at most 40 in the world |
 | Flight | Comic reference | Boot thrusters. | [CBR: Doom's powers](https://www.cbr.com/doctor-doom-powers-explained/) | Two thruster trails, hover pose | 2 particles every other tick |
-| Rune Step | Gameplay adaptation | Short blink. The film's portals belong to the witches. | [MCU wiki: Emerald](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Emerald) | Portal left behind detonates | 1 portal model |
-| Incursion | Gameplay adaptation | Named after the film's collapsing universes. Doom does not cast it on screen as far as sources say. | [Nerdist: ending explained](https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/) | Red sky tear, ground warning, single blast | 1 large model, capped flash |
+| Rune Step | Gameplay adaptation | Short blink. The film's portals belong to the witches. | [MCU wiki: Emerald](https://marvelcinematicuniverse.fandom.com/wiki/Haazareth_Emerald) | Cuts along the path; portal left behind detonates | 1 portal model |
+| Emerald Storm, Tyrant's Crush, Iron Grip | Gameplay adaptation | Stronger versions while sneaking, built from the green magic and telekinetic hold above. | [SlashFilm: Doom's powers](https://www.slashfilm.com/2348250/doctor-doom-powers-abilities-avengers-doomsday-explained/) | Lightning strikes; gathering vortex and slam; lift and slam | 1 sigil, 1 bolt every 5 ticks |
+| Incursion | Gameplay adaptation | Named after the film's collapsing universes. Doom does not cast it on screen as far as sources say. | [Nerdist: ending explained](https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/) | Red sky tear, ground warning, pulses, then the rift falls | 1 large model, capped flash |
 
 All warning shapes are shown at every quality profile.

@@ -1,0 +1,85 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.doom.vehicle.hover": {
+   "loop": true,
+   "bones": {
+    "hull": {
+     "rotation": [
+      "q.property('doom:pitch')",
+      0,
+      "q.property('doom:bank') + math.sin(q.life_time * 40) * 1.2"
+     ],
+     "position": [
+      0,
+      "math.sin(q.life_time * 80) * .8",
+      0
+     ]
+    },
+    "ramp": {
+     "rotation": [
+      "v.ramp * v.ramp_angle",
+      0,
+      0
+     ]
+    },
+    "rotor_r": {
+     "rotation": [
+      0,
+      "q.life_time * 1900",
+      0
+     ]
+    },
+    "rotor_l": {
+     "rotation": [
+      0,
+      "q.life_time * -1900",
+      0
+     ]
+    },
+    "fan_r": {
+     "rotation": [
+      "q.property('doom:pitch') * -.8",
+      0,
+      0
+     ]
+    },
+    "fan_l": {
+     "rotation": [
+      "q.property('doom:pitch') * -.8",
+      0,
+      0
+     ]
+    },
+    "flame_r": {
+     "scale": [
+      "v.thrust * (1 + math.sin(q.life_time * 1300) * .12)",
+      "v.thrust * (1 + math.sin(q.life_time * 1700) * .25)",
+      "v.thrust * (1 + math.sin(q.life_time * 1500) * .2)"
+     ]
+    },
+    "flame_l": {
+     "scale": [
+      "v.thrust * (1 + math.sin(q.life_time * 1470) * .12)",
+      "v.thrust * (1 + math.sin(q.life_time * 1890) * .25)",
+      "v.thrust * (1 + math.sin(q.life_time * 1630) * .2)"
+     ]
+    },
+    "jet_r": {
+     "scale": [
+      "v.thrust * (1 + math.sin(q.life_time * 1640) * .12)",
+      "v.thrust * (1 + math.sin(q.life_time * 2080) * .25)",
+      "v.thrust * (1 + math.sin(q.life_time * 1760) * .2)"
+     ]
+    },
+    "jet_l": {
+     "scale": [
+      "v.thrust * (1 + math.sin(q.life_time * 1810) * .12)",
+      "v.thrust * (1 + math.sin(q.life_time * 2270) * .25)",
+      "v.thrust * (1 + math.sin(q.life_time * 1890) * .2)"
+     ]
+    }
+   }
+  }
+ }
+}

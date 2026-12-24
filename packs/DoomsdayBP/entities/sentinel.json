@@ -33,6 +33,24 @@
      "type": "bool",
      "default": false,
      "client_sync": true
+    },
+    "doom:act": {
+     "type": "int",
+     "range": [
+      0,
+      255
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "doom:mood": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
     }
    }
   },

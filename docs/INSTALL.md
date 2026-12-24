@@ -4,11 +4,13 @@
 
 ## Phone or tablet
 
-1. Download `Doomsday-1.0.0.mcaddon` from the `dist` folder. On GitHub, open the file and tap the download icon.
+1. Download `Doomsday-1.1.0.mcaddon` from the `dist` folder. On GitHub, open the file and tap the download icon.
 2. **Android:** open the file from Downloads or the Files app and choose Minecraft. **iPhone and iPad:** open it in Files, tap Share, then Minecraft.
 3. Wait for both "Import Successful" messages: one for the behavior pack, one for the resource pack.
 4. Create a world, or edit one **after making a copy of it**. Under **Behavior Packs > Available**, activate *Doomsday*. The resource pack is added with it; check that it appears under **Resource Packs**.
 5. Enter the world. The Mantle of Doom arrives after about three seconds.
+
+**Updating from 1.0.0:** delete both old Doomsday packs first (Settings > Storage), then import the new file and activate it in the world again. Your progress is stored in the world and stays. Otherwise the game may keep showing the old models.
 
 If the file opens as a zip, rename it so that it ends in `.mcaddon`. If a pack fails to import, use the two `.mcpack` files instead.
 
@@ -26,7 +28,7 @@ Double-click the `.mcaddon` file and continue from step 3.
 - Difficulty **Normal**. Peaceful turns the invasions off.
 - **Survival.** Enemies ignore Creative players.
 - On an older phone: render distance of 8 to 10 chunks and **Grimoire > Settings > Performance**.
-- Turn on **Reduced motion** there to remove camera shake and cinematic cameras.
+- Turn on **Reduced motion** there to remove camera shake and cinematic cameras, or switch off **Cutscenes** alone. Any cutscene can be skipped with Sneak or Jump.
 
 ## Commands
 

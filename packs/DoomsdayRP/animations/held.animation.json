@@ -7,29 +7,63 @@
     "focus": {
      "position": [
       0,
-      -4,
-      3
-     ],
-     "rotation": [
-      20,
-      -30,
-      0
-     ],
-     "scale": 0.8
+      0,
+      1
+     ]
     },
     "orb": {
      "rotation": [
+      "math.sin(q.life_time * 60) * 14",
       "q.life_time * 90",
-      "q.life_time * 130",
       0
      ],
-     "scale": "1 + math.sin(q.life_time * 220) * .06"
+     "position": [
+      0,
+      "math.sin(q.life_time * 130) * .35",
+      0
+     ]
     },
     "halo": {
      "rotation": [
       0,
-      "q.life_time * -160",
+      "q.life_time * -140",
       0
+     ]
+    }
+   }
+  },
+  "animation.doom.held.book_first": {
+   "loop": true,
+   "bones": {
+    "focus": {
+     "position": [
+      0,
+      0,
+      1
+     ]
+    },
+    "halo": {
+     "rotation": [
+      0,
+      "q.life_time * 200",
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(q.life_time * 130) * .5",
+      0
+     ]
+    },
+    "orb": {
+     "rotation": [
+      -64,
+      24,
+      14
+     ],
+     "position": [
+      0,
+      -1,
+      1
      ]
     }
    }
@@ -37,27 +71,74 @@
   "animation.doom.held.third": {
    "loop": true,
    "bones": {
+    "gauntlet": {
+     "scale": 0
+    },
     "focus": {
      "position": [
       0,
-      0,
+      1.5,
       0
      ],
-     "scale": 0.7
+     "scale": 0.8
     },
     "orb": {
      "rotation": [
+      "math.sin(q.life_time * 60) * 14",
       "q.life_time * 90",
-      "q.life_time * 130",
       0
      ],
-     "scale": "1 + math.sin(q.life_time * 220) * .06"
+     "position": [
+      0,
+      "math.sin(q.life_time * 130) * .35",
+      0
+     ]
     },
     "halo": {
      "rotation": [
       0,
-      "q.life_time * -160",
+      "q.life_time * -140",
       0
+     ]
+    }
+   }
+  },
+  "animation.doom.held.book_third": {
+   "loop": true,
+   "bones": {
+    "gauntlet": {
+     "scale": 0
+    },
+    "focus": {
+     "position": [
+      0,
+      1.5,
+      0
+     ],
+     "scale": 0.8
+    },
+    "halo": {
+     "rotation": [
+      0,
+      "q.life_time * 200",
+      0
+     ],
+     "position": [
+      0,
+      "math.sin(q.life_time * 130) * .5",
+      0
+     ]
+    },
+    "orb": {
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      1,
+      -2
      ]
     }
    }

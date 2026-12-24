@@ -24,11 +24,11 @@ export async function trio() {
   const p = await player("Victor", 0, 0), o = { ...p.location }; await become(p); tough(p);
   cmd(p, "doom:haazareth summon"); await until(() => coven().length === 3, 160); await wait(40);
   check("trio arrives, one of each", W.every((t) => count(t) === 1), W.map(count));
-  check("trio forms up beside and behind Doom", coven().every((w) => dist(w.location, p.location) < 5), coven().map((w) => dist(w.location, p.location).toFixed(1)));
+  check("trio forms up beside and behind Doom", coven().every((w) => dist(w.location, p.location) < 7), coven().map((w) => dist(w.location, p.location).toFixed(1)));
   cmd(p, "doom:haazareth summon"); await wait(60); check("second summon is refused", coven().length === 3 && W.every((t) => count(t) === 1), W.map(count));
-  p.teleport({ x: o.x + 20, y: o.y, z: o.z }); await wait(90); check("trio follows", coven().every((w) => dist(w.location, p.location) < 6), coven().map((w) => dist(w.location, p.location).toFixed(1)));
+  p.teleport({ x: o.x + 20, y: o.y, z: o.z }); await wait(90); check("trio follows", coven().every((w) => dist(w.location, p.location) < 13), coven().map((w) => dist(w.location, p.location).toFixed(1)));
   cmd(p, "doom:haazareth hold"); await wait(8); const h = { ...p.location }; p.teleport({ x: o.x, y: o.y, z: o.z }); await wait(70); check("hold keeps their ground", coven().every((w) => flat(w.location, h) < 8), coven().map((w) => flat(w.location, h).toFixed(1)));
-  cmd(p, "doom:haazareth follow"); await wait(90); check("follow recalls them", coven().every((w) => dist(w.location, p.location) < 6), coven().map((w) => dist(w.location, p.location).toFixed(1)));
+  cmd(p, "doom:haazareth follow"); await wait(90); check("follow recalls them", coven().every((w) => dist(w.location, p.location) < 13), coven().map((w) => dist(w.location, p.location).toFixed(1)));
   const m = dummy(o.x, o.y, o.z + 12); await wait(200); check("coven attacks a threat", !m.isValid || hp(m) < 60, m.isValid ? hp(m) : "dead"); clearMobs(); await wait(20);
   const cow = dim().spawnEntity("minecraft:cow", { x: o.x + 3, y: o.y, z: o.z + 5 }); await wait(80); check("bystanders are ignored", cow.isValid && hp(cow) === 10); clearMobs();
   const w0 = coven()[0]; p.removeEffect("regeneration"); p.applyDamage(6, { cause: "entityAttack", damagingEntity: w0 }); await wait(2); check("witches cannot hurt Doom", hp(p) === 40, hp(p));
@@ -45,7 +45,7 @@ export async function sentinel_raise() {
   check("it serves Doom and is awake", S()[0].hasTag("doom_side") && !dorm(S()[0])); check("it is the size of a building", S()[0].getAABB().extent.y * 2 > 8.5);
   cmd(p, "doom:raise standard"); await wait(40); p.teleport({ x: o.x, y: o.y, z: o.z - 12 }); await wait(10); cmd(p, "doom:raise heavy"); await wait(90); check("variants have distinct health", new Set(S().map(hp)).size === 3, S().map((e) => [e.getProperty("doom:variant"), hp(e)]));
   cmd(p, "doom:raise standard"); await wait(40); check("cap of three holds", S().length === 3, S().length);
-  p.teleport({ x: o.x + 36, y: o.y, z: o.z }); const d0 = S().map((e) => flat(e.location, p.location)); await wait(170); const d1 = S().map((e) => flat(e.location, p.location)); check("Sentinels march after Doom", d1.every((d) => d < 16), { before: d0.map(Math.round), after: d1.map(Math.round) });
+  p.teleport({ x: o.x + 36, y: o.y, z: o.z }); const d0 = S().map((e) => flat(e.location, p.location)); await wait(170); const d1 = S().map((e) => flat(e.location, p.location)); check("Sentinels march after Doom", d1.every((d) => d < 24), { before: d0.map(Math.round), after: d1.map(Math.round) });
   const w = dummy(p.location.x, o.y, p.location.z + 20); await wait(200); check("Sentinels engage a threat", !w.isValid || hp(w) < 60, w.isValid ? hp(w) : "dead"); clearMobs();
   cmd(p, "doom:sentinels guard"); await wait(5); const g = { ...p.location }; p.teleport(o); await wait(80); check("guard holds the post", S().every((e) => flat(e.location, g) < 18), S().map((e) => Math.round(flat(e.location, g))));
   await report();
@@ -73,4 +73,15 @@ export async function flight() {
   set("fly", 0); await wait(70); check("landing is safe", p.isOnGround && hp(p) === 40, [p.isOnGround, hp(p)]);
   set("fly", 1); await wait(10); set("power", 1); await wait(20); s = (await ask("state")).players[0]; check("empty thrusters end flight", !s.fly, s);
   await report();
+}
+/** Idle duties, every spell in all three books, and the answer to Doom's own casting. */
+export async function covenant() {
+  const p = await player("Victor", 0, 0), o = { ...p.location }; await become(p); cmd(p, "doom:haazareth summon"); await until(() => coven().length === 3, 160);
+  const seen = {}, place = coven().map(() => []); for (let i = 0; i < 90; i++) { await wait(10); set("power", 40); coven().forEach((w, j) => { place[j]?.push({ ...w.location }); const a = w.getProperty("doom:act") % 64; if (a) seen[a] = (seen[a] ?? 0) + 1; }); if ((await ask("moves"))["duty.ritual"] && i > 60) break; }
+  const span = place.map((l) => Math.round(Math.max(...l.map((q) => dist(q, l[0]))))); check("idle witches move with purpose around a still Doom", span.every((d) => d > 4), span); check("they gesture, bow and cast while idle", Object.keys(seen).length >= 3, seen); check("a ritual is held", !!(await ask("moves"))["duty.ritual"]); check("they never abandon him", coven().every((w) => dist(w.location, p.location) < 22), coven().map((w) => Math.round(dist(w.location, p.location))));
+  tough(p); p.addEffect("resistance", 99999, { amplifier: 4, showParticles: false }); const foe = () => [[-3, 13], [3, 13], [0, 17]].map(([x, z]) => { const e = dim().spawnEntity("minecraft:warden", { x: o.x + x, y: o.y, z: o.z + z }); e.addEffect("slowness", 99999, { amplifier: 10, showParticles: false }); e.addEffect("weakness", 99999, { amplifier: 10, showParticles: false }); return e; });
+  let l = foe(), t = 0, dealt = 0; const books = () => ask("moves").then((m) => ["emerald", "amethyst", "heliodor"].map((n) => Object.keys(m).filter((k) => k.startsWith(n + ".")).map((k) => k.split(".")[1])));
+  for (; t < 700; t += 20) { await wait(20); if (t % 200 === 100) { set("power", 100); p.lookAtEntity(l.find((e) => e.isValid) ?? p); await use(p, "emerald_ray"); } if (l.every((e) => !e.isValid || hp(e) <= 0)) { dealt += 1500; l = foe(); } }
+  dealt += l.reduce((a, e) => a + (e.isValid ? 500 - hp(e) : 500), 0); const b = await books(); check("every witch uses her whole book", b.every((x, i) => x.length >= [5, 5, 4][i]), b); check("they answer Doom's ray", b.every((x) => x.includes("answer")), b.map((x) => x.includes("answer"))); check("the coven is a real force", dealt / (t / 20) > 14, { dps: +(dealt / (t / 20)).toFixed(1) });
+  clearMobs(); await report();
 }

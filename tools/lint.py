@@ -65,7 +65,9 @@ for f in glob.glob(BP + "/scripts/**/*.js", recursive=True):
     s = open(f, encoding="utf-8").read()
     for x in re.findall(r'"((?:doom\.(?:doom|haaz|hero|sentinel|ui|world|guard)|music\.doom)\.[a-z_0-9]+)"', s): need("sound", x, f, snd)
     for x in re.findall(r'(?:burst|glow)\([^,()]+(?:\([^)]*\))?, "([a-z]+)"', s): need("particle", "doom:" + x, f, part)
-    for x in re.findall(r'\banim\([^,]+, "([a-z_.]+[a-z])"', s): need("animation", "animation.doom." + x, f, anim)
+    for x in re.findall(r'\banim\([^,]+, "([a-z_.]+[a-z])"', s):
+        if x.endswith(".sig") and any(a.startswith("animation.doom." + x + "_") for a in anim): continue  # one act slot, one signature pose per hero
+        need("animation", "animation.doom." + x, f, anim)
     for x in re.findall(r'"(animation\.doom\.[a-z_.]+)"', s): need("animation", x, f, anim)
     for x in re.findall(r'"textures/[a-z_/]+"', s): need("texture", x.strip('"') , f, tex | {"textures/items/"})
     for x in re.findall(r'triggerEvent\("(doom:[a-z_]+)"\)', s): need("entity event", x, f, {e for b in bents.values() for e in b.get("events", {})})

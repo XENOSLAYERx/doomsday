@@ -141,6 +141,26 @@ def sfx():
     t = T(.5); add("ui/warn", (np.sin(TAU * 660 * t) + np.sin(TAU * 990 * t) * .4) * env(t, .004, .14) + np.where(t > .16, np.sin(TAU * 660 * t) * env(np.clip(t - .16, 0, None), .004, .14), 0), .5)
     t = T(.9); add("ui/ready", verb(clang(t, 523, (1, 1.26, 1.5, 2), .8), .8, .35), .35)
     t = T(3.0); add("ui/bell", verb(clang(t, 98, (1, 2.0, 2.4, 3.0, 4.5, 5.33), 2.4), 2.4, .4), .85)
+    # --- 1.1: arrivals, speech and the heavier Doom abilities
+    t = T(2.4); lq = lambda f: np.sin(TAU * np.round(f * 2.4) / 2.4 * t)      # jet turbines, seamless
+    x = filt(noise(len(t)), 90, 1900, wrap=True) * 1.2 + (lq(118) + lq(236) * .6 + lq(119.6) * .7) * .35 + lq(1870) * .10 + lq(1882) * .10
+    S["hero/jet"] = np.tanh(x / np.abs(x).max() * 1.6) * .6
+    def murmur(f, d, a, b, grit=0.):     # one wordless syllable gliding between two vowels; strung together they read as speech without words
+        t = T(d); g = f * (1 + .10 * np.sin(np.pi * t / d)) * (1 - .08 * t / d); src = sum(osc(g * k, t, saw) for k in (.996, 1, 1.005)) + grit * osc(g * .5, t, saw)
+        m = np.clip(t / d * 1.4 - .2, 0, 1); v = lambda q: sum(filt(src, p * .82, p * 1.2) * w for p, w in zip(q, (1, .7, .25)))
+        return (v(a) * (1 - m) + v(b) * m) * np.clip(t / .012, 0, 1) * np.clip((d - t) / .05, 0, 1)
+    V = dict(ah=(710, 1150, 2450), oh=(480, 850, 2400), eh=(540, 1750, 2500), ee=(310, 2150, 2900), uh=(600, 1100, 2400))
+    for i, (a, b) in enumerate((("ah", "uh"), ("oh", "ah"), ("eh", "ee"), ("uh", "oh"))): add(f"hero/voice{i + 1}", murmur(126, .15, V[a], V[b]), .5, .02)
+    for i, (a, b) in enumerate((("oh", "uh"), ("ah", "oh"), ("eh", "uh"))):
+        x = murmur(78, .19, V[a], V[b], .8); t = T(.19); add(f"doom/voice{i + 1}", verb(x * (1 + .35 * np.sin(TAU * 62 * t)) + filt(x, 1800, 6000) * .5, .35, .3), .6, .03)
+    t = T(1.8); add("hero/portal", verb(filt(noise(len(t)), 500, 5200) * env(t, .5, .9) * (1 + .6 * np.sin(TAU * 13 * t)) + sum(np.sin(TAU * f * (1 + .15 * t) * t) for f in (174, 261, 349)) * env(t, .4, 1.1) * .4 + boom(t, 100, 48, .5) * .7, 1.2, .4), .7)
+    t = T(1.5); x = np.zeros(len(t))
+    for _ in range(34):
+        k = int(rng.uniform(0, 1.1) * SR); q = t[:len(t) - k]; x[k:] += filt(noise(len(q)), 900, 9000) * np.exp(-q * rng.uniform(40, 120)) * rng.uniform(.3, 1)
+    add("doom/storm", verb(x + osc(62, t, saw) * env(t, .3, 1.0) * .3 + boom(t, 120, 30, 1.0) * .9, 1.4, .4), .85)
+    t = T(1.4); up = np.clip(t / 1.25, 0, 1); add("doom/grip", verb(osc(70 + 150 * up ** 2, t, saw) * .3 * np.sin(np.pi * np.clip(t / 1.35, 0, 1)) + sum(np.sin(TAU * f * (1 + .4 * up) * t) for f in (110, 165, 233)) * np.sin(np.pi * np.clip(t / 1.35, 0, 1)) * .5, 1.0, .4), .7)
+    t = T(1.6); add("doom/crash", verb(boom(t, 150, 24, 1.1) * 2 + filt(noise(len(t)), 60, 3200) * env(t, .002, .6) * 1.3 + clang(t, 160, d=.3) * .5, 1.5, .4, 3000))
+    t = T(.9); add("sentinel/roar", verb(filt(sum(osc(f * (1 - .25 * t), t, saw) for f in (58, 87, 116.5, 233)), 40, 1700) * env(t, .06, .8, 1.6) * (1 + .4 * np.sin(TAU * 27 * t)) + boom(t, 90, 40, .5), 1.4, .4), .9)
     return S
 
 
@@ -272,8 +292,8 @@ def build(music=True):
     for k in S: group.setdefault(k.rstrip("0123456789"), []).append(k)
     for k, files in group.items():
         fam = k.split("/")[0]
-        far = 64 if fam == "sentinel" else 48 if k in ("hero/thunder", "hero/arrive", "doom/raise", "doom/incursion", "doom/unmake", "ui/bell", "haaz/arrive") else 32
-        cat = "player" if fam == "doom" else "ui" if k in ("ui/command", "ui/deny", "ui/ready") else "hostile" if fam in ("hero", "sentinel") else "neutral"
+        far = 64 if fam == "sentinel" else 48 if k in ("hero/thunder", "hero/arrive", "hero/jet", "doom/raise", "doom/storm", "doom/crash", "doom/incursion", "doom/unmake", "ui/bell", "haaz/arrive") else 32
+        cat = "player" if fam == "doom" else "ui" if k in ("ui/command", "ui/deny", "ui/ready", "hero/voice", "doom/voice") else "hostile" if fam in ("hero", "sentinel") else "neutral"
         defs["doom." + k.replace("/", ".")] = {"category": cat, "min_distance": 8.0 if fam == "sentinel" else 4.0, "max_distance": float(far), "sounds": [{"name": "sounds/doomsday/" + f, "load_on_low_memory": True} for f in files]}
     for m in ("throne", "invasion", "boss", "final", "victory", "defeat"):
         defs["music.doom." + m] = {"category": "music", "sounds": [{"name": "sounds/doomsday/music/" + m, "stream": True, "volume": .7, "load_on_low_memory": True}]}

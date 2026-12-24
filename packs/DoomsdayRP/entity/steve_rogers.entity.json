@@ -13,23 +13,69 @@
     "default": "geometry.doom.steve_rogers"
    },
    "animations": {
-    "idle": "animation.doom.hero.idle",
+    "arrive": "animation.doom.hero.arrive",
+    "punch": "animation.doom.hero.punch",
+    "hook": "animation.doom.hero.hook",
+    "uppercut": "animation.doom.hero.uppercut",
+    "kick": "animation.doom.hero.kick",
+    "slam": "animation.doom.hero.slam",
+    "throw": "animation.doom.hero.throw",
+    "volley": "animation.doom.hero.volley",
+    "cast": "animation.doom.hero.cast",
+    "channel": "animation.doom.hero.channel",
+    "grip": "animation.doom.hero.grip",
+    "crush": "animation.doom.hero.crush",
+    "guard": "animation.doom.hero.guard",
+    "spin": "animation.doom.hero.spin",
+    "pounce": "animation.doom.hero.pounce",
+    "rush": "animation.doom.hero.rush",
+    "ascend": "animation.doom.hero.ascend",
+    "rally": "animation.doom.hero.rally",
+    "boost": "animation.doom.hero.boost",
+    "catch": "animation.doom.hero.catch",
+    "summon": "animation.doom.hero.summon",
+    "hurt": "animation.doom.hero.hurt",
+    "stagger": "animation.doom.hero.stagger",
+    "defeat": "animation.doom.hero.defeat",
+    "talk": "animation.doom.hero.talk",
+    "point": "animation.doom.hero.point",
+    "defy": "animation.doom.hero.defy",
+    "sig": "animation.doom.hero.sig_steve_rogers",
+    "calm": "animation.doom.hero.calm_steve_rogers",
+    "fight": "animation.doom.hero.fight_steve_rogers",
+    "run": "animation.doom.hero.run",
     "look": "animation.doom.hero.look",
-    "move": "animation.doom.hero.move",
-    "air": "animation.doom.hero.air"
+    "hover": "animation.doom.hero.hover_sue",
+    "acts": "controller.animation.doom.act_steve_rogers"
    },
    "scripts": {
+    "initialize": [
+     "v.act = 0; v.busy = 0; v.busy_to = 0; v.fight = 0; v.air = 0; v.glow = 0; v.run = 0;"
+    ],
+    "pre_animation": [
+     "v.busy = v.busy + ((v.busy_to) - v.busy) * math.min(q.delta_time * 14, 1);",
+     "v.fight = v.fight + ((q.property('doom:mood') == 1) - v.fight) * math.min(q.delta_time * 10, 1);",
+     "v.glow = v.glow + ((q.property('doom:charged')) - v.glow) * math.min(q.delta_time * 10, 1);",
+     "v.air = v.air + ((q.property('doom:airborne')) - v.air) * math.min(q.delta_time * 10, 1);",
+     "v.run = v.run + ((math.clamp(q.modified_move_speed * 1.25, 0, 1) * (1 - v.air)) - v.run) * math.min(q.delta_time * 12, 1);"
+    ],
     "animate": [
      {
-      "idle": "!q.property('doom:airborne')"
-     },
-     "look",
-     {
-      "move": "!q.property('doom:airborne')"
+      "look": "1 - v.busy * .5"
      },
      {
-      "air": "q.property('doom:airborne')"
-     }
+      "calm": "(1 - v.busy) * (1 - v.fight) * (1 - v.air) * (1 - v.run)"
+     },
+     {
+      "fight": "(1 - v.busy) * v.fight * (1 - v.air) * (1 - v.run)"
+     },
+     {
+      "run": "v.run * (1 - v.busy * .75)"
+     },
+     {
+      "hover": "v.air * (1 - v.busy * .8)"
+     },
+     "acts"
     ]
    },
    "render_controllers": [
