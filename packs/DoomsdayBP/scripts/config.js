@@ -53,7 +53,7 @@ export const SENTINEL = {
 
 /** Escorts hold the line against heroes; Doom's own blows decide the battle. */
 export const ALLY_VS_HERO = 0.45;
-export const LIMIT = { heroes: 5, projectiles: 28, fx: 26, heavyTokens: 1, attackTokens: 2, guards: 12 };
+export const LIMIT = { heroes: 4, projectiles: 28, fx: 26, heavyTokens: 1, attackTokens: 2, guards: 12 };
 
 // §9: only cosmetics scale. `minTelegraph`-style values deliberately do not exist here.
 export const QUALITY = {

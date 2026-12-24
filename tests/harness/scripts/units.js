@@ -1,11 +1,21 @@
-import { world } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { ask, become, check, clearMobs, cmd, count, dim, dist, dummy, hp, log, near, player, report, set, tough, until, use, wait } from "./lib.js";
-export async function probe() {
-  const p = await player("Victor", 0, 0), o = { ...p.location }; await become(p);
-  world.beforeEvents.playerInteractWithEntity.subscribe((v) => log("before interact", v.target.typeId)); world.afterEvents.playerInteractWithEntity.subscribe((v) => log("after interact", v.target.typeId));
-  const e = dim().spawnEntity("doom:sentinel", { x: o.x + 4, y: o.y, z: o.z }); await wait(12); log("state", e.getProperty("doom:allegiance"), dorm(e), JSON.stringify(e.location), p.getTags());
-  for (let i = 0; i < 3; i++) { p.lookAtEntity(e); await wait(4); log("returned", p.interactWithEntity(e)); await wait(8); log("then", e.getProperty("doom:allegiance"), dorm(e)); p.teleport({ x: o.x + 1 + i * 0.5, y: o.y, z: o.z }); }
-  p.selectedSlotIndex = 8; p.setItem(undefined, 8, true); await wait(3); log("empty hand", p.interactWithEntity(e), p.interact()); await wait(8); log("then", e.getProperty("doom:allegiance"), dorm(e));
+/** Walk the Grimoire one path at a time: "press" queues button indexes, "pages" returns what was built. */
+export async function menus() {
+  const p = await player("Victor", 0, 0); const walk = async (keys, w = 12) => { system.sendScriptEvent("doom:debug", "press " + keys); cmd(p, "doom:grimoire"); await wait(w); return ask("pages"); };
+  let g = await walk("0", 60); check("without the armor the book offers only the Mantle", g.length === 1 && g[0].buttons.length === 1, g.map((x) => x.buttons)); check("that button suits you up", p.hasTag("doom_player"));
+  g = await walk("x"); const root = g[0]; check("root page fits one thumb", root.buttons.length === 7, root.buttons);
+  g = await walk("0 0", 120); check("summon the coven from the menu", (await ask("state")).trio.out, g.map((x) => x.title)); for (const [i, o] of [[0, "follow"], [1, "guard"], [2, "attack"], [3, "hold"]]) { await walk("0 " + i); const s = await ask("state"); check("coven order button: " + o, s.trio.order === o, s.trio.order); }
+  g = await walk("0 5 x"); check("back returns to the root page", g.length === 3 && g[2].title === root.title, g.map((x) => x.title));
+  set("power", 100); g = await walk("1 0 1", 110); check("raise a Sentinel from the menu", count("doom:sentinel") === 1, g.map((x) => x.title)); g = await walk("1 x"); log("sentinel page", JSON.stringify(g[1].buttons)); check("Sentinel page has orders, raise, allegiance, sleep", g[1].buttons.length === 8, g[1].buttons);
+  for (const [i, o] of [[1, "guard"], [2, "attack"], [3, "hold"], [0, "follow"]]) { await walk("1 " + i); const s = await ask("state"); check("Sentinel order button: " + o, s.sentinels === o, s.sentinels); }
+  for (const [b, i, a] of [[5, 1, 1], [1, 2, 2], [1, 0, 0]]) { await walk(`1 ${b} ${i}`); check("allegiance button " + i, dim().getEntities({ type: "doom:sentinel" })[0].getProperty("doom:allegiance") === a); } await walk("1 6"); await wait(4); check("sleep button", dim().getEntities({ type: "doom:sentinel" })[0].getProperty("doom:dormant") === true);
+  g = await walk("2 4 x"); check("invasion frequency cycles", g.length === 3 && g[1].buttons[4] !== g[2].buttons[4], g.map((x) => x.buttons[4])); g = await walk("2 0 0", 60); check("invasion asks first, then starts", (await ask("state")).battle?.id === "scouts", g.map((x) => x.title)); g = await walk("2 0", 60); check("the same page calls it off", !(await ask("state")).battle, g[1].buttons);
+  g = await walk("3 0 1"); check("founding warns and can be declined", !(await ask("state")).keep && g[2].buttons[1] === "Not yet", g.map((x) => x.title)); await walk("4"); await wait(4); check("flight button", (await ask("state")).players[0].fly === true); await walk("4");
+  g = await walk("5 x"); const n = g[1].buttons.length - 1; let ok = n > 3; for (let i = 0; i < n; i++) { const c = await walk(`5 ${i} x`, 6); ok &&= c.length === 3 && c[2].body > 60; } check("every Codex page opens", ok, n);
+  g = await walk("6 0"); check("settings save", p.isValid && g[1].title === "Settings"); await walk("6 off"); await wait(5); check("settings can take the armor off", !p.hasTag("doom_player"));
+  world.afterEvents.playerButtonInput.subscribe((e) => log("button event", e.button, e.newButtonState)); p.jump(); await wait(4); log("simulated jump done");
+  await report();
 }
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const W = ["emerald", "amethyst", "heliodor"].map((n) => "doom:haazareth_" + n);

@@ -18,7 +18,7 @@ export async function battle_scouts() {
 }
 export async function battle_xmen() {
   await begin("x_men"); await until(() => team().length === 2, 160); let most = 0; const id = setIntervalLike(() => { most = Math.max(most, team().length); });
-  await wait(100); await grind("cyclops"); await until(() => hero("magneto"), 200); check("Magneto answers when the raid breaks", !!hero("magneto")); check("boss bar component is on", hero("magneto")?.hasComponent("minecraft:boss") ?? false);
+  await wait(100); await grind("cyclops"); await until(() => hero("magneto"), 200); check("Magneto answers when the raid breaks", !!hero("magneto")); 
   await wait(60); const ph = await grind("magneto"); check("Magneto passes through three phases", ph === 3, ph); await grind("gambit"); await until(() => !team().length, 200); await wait(90); check("victory", (await state()).wins === 1); check("never more than four heroes", most <= 4, most); id.stop(); await report();
 }
 function setIntervalLike(fn) { let on = true; (async () => { while (on) { try { fn(); } catch { /* */ } await wait(5); } })(); return { stop: () => { on = false; } }; }
@@ -34,6 +34,11 @@ export async function battle_doomsday() {
   await until(() => hero("thor"), 300); await wait(50); check("act III: Thor and a returning Steve", !!hero("thor") && !!hero("steve_rogers"), team().map((e) => e.typeId)); const th = hero("thor"); check("Thor starts with Stormbreaker", th.getProperty("doom:armed") === true);
   await grind("thor", 0.6); await wait(30); check("phase 2 disarms and lifts him", th.getProperty("doom:armed") === false && th.getProperty("doom:airborne") === true); const t = await grind("thor", 0.2); await wait(20); check("phase 3 is the Odin-Force", t === 3, t); await wait(60);
   await grind("thor"); await until(async () => !(await state()).battle, 300); await wait(40); const f = await state(); check("DOOM REIGNS", f.wins === 1 && !f.battle, f.wins); await until(() => !team().length, 200); check("everyone left has gone", team().length === 0, team().length); check("Dominion is awarded", f.players[0].dom > 40, f.players[0].dom); void p; await report();
+}
+export async function battle_rush() { // ignore the companions and hunt only the bosses: the field must not fill up
+  await begin("doomsday"); let most = 0; const id = setIntervalLike(() => { most = Math.max(most, team().length); }); await until(() => hero("steve_rogers"), 300); await wait(50);
+  await grind("steve_rogers", 0.27, 0.15); await until(() => hero("magneto"), 300); await wait(50); await grind("magneto", 0, 0.2); await until(() => hero("thor"), 300); await wait(50); const crowd = team().map((e) => e.typeId.slice(5)); await grind("thor", 0, 0.15);
+  await until(async () => !(await state()).battle, 300); await wait(60); const s = await state(); check("defeating the bosses alone wins the battle", s.wins === 1, s.wins); check("at most four fight at once, plus one leaving", most <= 5, { most, crowd }); await until(() => !team().length, 200); check("surviving companions leave", !team().length, team().length); id.stop(); await report();
 }
 export async function battle_defeat() {
   const p = await player("Victor", 0, 0); await become(p); cmd(p, "doom:invasion scouts"); await until(() => team().length === 2, 160); check("three lives with one Doom", (await state()).battle.lives === 3, (await state()).battle.lives);

@@ -18,11 +18,11 @@ await p.evaluate(async ({ pal, COL }) => {
     for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) for (let z = 0; z < D; z++) {
       const i = at(x, y, z); if (i <= 0 || !inb(x, y, z) || pal[i] === 'air') continue; const n = pal[i]; if (n === 'ladder') continue;
       const h = /slab/.test(n) ? .5 : 1;
-      for (const [dx, dy, dz] of F) { if (op(at(x + dx, y + dy, z + dz)) && inb(x + dx, y + dy, z + dz)) continue; c.set(COL[n] ?? '#ff00ff'); const j = 0.93 + ((x * 7 + y * 13 + z * 5) % 5) * .035; if (/lantern|froglight|glass/.test(n)) c.multiplyScalar(1.25); else c.multiplyScalar(j);
+      for (const [dx, dy, dz] of F) { if (op(at(x + dx, y + dy, z + dz)) && inb(x + dx, y + dy, z + dz)) continue; c.set(COL[n] ?? '#ff00ff'); const j = (0.93 + ((x * 7 + y * 13 + z * 5) % 5) * .035) * (dy > 0 ? 2.1 : dy < 0 ? .7 : dz ? 1.65 : 1.2); if (/lantern|froglight|glass/.test(n)) c.multiplyScalar(1.25); else c.multiplyScalar(j);
         const u = [dy || dz ? 1 : 0, dx ? 1 : 0, 0], w = [0, dz ? 1 : 0, dx || dy ? 1 : 0]; if (dz) { u[1] = 0; } if (dx) { u[0] = 0; } const o = [x + (dx > 0 ? 1 : 0), y + (dy > 0 ? h : 0), z + (dz > 0 ? 1 : 0)]; const q = (a, b2) => [o[0] + u[0] * a + w[0] * b2, o[1] + (u[1] * a + w[1] * b2) * h, o[2] + u[2] * a + w[2] * b2];
         for (const [a, b2] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { pos.push(...q(a, b2)); col.push(c.r, c.g, c.b); nrm.push(dx, dy, dz); } }
     }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nrm, 3)); s.add(new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })));
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nrm, 3)); s.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })));
     const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1500, 1000); document.body.replaceChildren(r.domElement); const k = new T.PerspectiveCamera(fov, 1.5, .1, 500); k.position.set(...cam); k.lookAt(...look); r.render(s, k); const n = pos.length / 18; r.dispose(); return n;
   };
 }, { pal, COL });

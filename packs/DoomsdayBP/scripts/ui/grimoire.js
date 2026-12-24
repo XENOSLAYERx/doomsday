@@ -3,6 +3,7 @@ import { system } from "@minecraft/server";
 import { QUALITY_ORDER, SENTINEL } from "../config.js";
 import { get, patch, pref, setPref } from "../core/store.js";
 import { hp, report, say } from "../core/util.js";
+import { pages, pressed } from "../core/debug.js";
 import { profileName, setQuality, status } from "../core/quality.js";
 import { aim } from "../doom/abilities.js";
 import { toggleFlight } from "../doom/flight.js";
@@ -20,8 +21,9 @@ import { CODEX } from "./codex.js";
 async function menu(p, title, body, items) {
   const list = items.filter(Boolean), f = new ActionFormData().title(title).body(body);
   for (const i of list) f.button(i[0], i[2]);
+  pages.push({ title, body: body.length, buttons: list.map((i) => i[0]) }); if (pages.length > 40) pages.shift();
   for (let tries = 0; tries < 12; tries++) {
-    const r = await f.show(p);
+    const r = pressed() ?? await f.show(p);
     if (r.cancelationReason === FormCancelationReason.UserBusy) { await system.waitTicks(5); continue; }
     if (r.canceled || r.selection === undefined) return;
     try { const no = await list[r.selection][1](); if (typeof no === "string") { note(p, "§c" + no, 80); say(p, "§c" + no); p.playSound("doom.ui.deny"); } } catch (e) { report("menu " + title, e); }
@@ -84,7 +86,7 @@ function warMenu(p) {
     back(p),
   ]);
 }
-async function confirm(p, title, body, yes, fn) { const r = await new MessageFormData().title(title).body(body).button1(yes).button2("Not yet").show(p); return r.selection === 0 ? fn() : undefined; }
+async function confirm(p, title, body, yes, fn) { const f = new MessageFormData().title(title).body(body).button1(yes).button2("Not yet"); pages.push({ title, body: body.length, buttons: [yes, "Not yet"] }); const r = pressed() ?? await f.show(p); return r.selection === 0 ? fn() : undefined; }
 function keepMenu(p) {
   const k = keep(), br = Object.keys(get("keep").breached);
   if (!k) return menu(p, "Latveria", "§7Doomstadt has not been founded.\n\nIt covers §f96 x 96 blocks§7 directly §fnorth§7 of where you stand and rises 72 blocks. Stand just south of open, explored land.", [
@@ -99,11 +101,13 @@ function keepMenu(p) {
 function codex(p) { return menu(p, "Codex", "§7What is from the film, what is from the comics, and what this add-on made up.", [...CODEX.map((c) => [c.title, () => menu(p, c.title, c.text, [["§8Back", () => codex(p)]])]), back(p)]); }
 async function settings(p) {
   const q = ["auto", ...QUALITY_ORDER], cur = String(pref(p, "quality", "auto")), s = status();
-  const r = await new ModalFormData().title("Settings")
+  const f = new ModalFormData().title("Settings")
     .dropdown(`Visual profile (now: ${profileName(p)}, server ${s.tps} TPS)\n§8Changes effects only. Warnings, hits and AI never change.`, q.map((x) => x[0].toUpperCase() + x.slice(1)), { defaultValueIndex: Math.max(0, q.indexOf(cur)) })
     .toggle("Reduced motion (no shake or cinematic camera)", { defaultValue: pref(p, "reducedMotion", false) === true })
     .toggle("Status display above the hotbar", { defaultValue: pref(p, "hud", true) !== false })
-    .toggle("§cTake off the armor", { defaultValue: false }).submitButton("Done").show(p);
+    .toggle("§cTake off the armor", { defaultValue: false }).submitButton("Done");
+  pages.push({ title: "Settings", body: 0, buttons: [] });
+  const r = pressed() ?? await f.show(p);
   if (r.canceled || !r.formValues) return;
   setQuality(p, q[Number(r.formValues[0])]); setPref(p, "reducedMotion", r.formValues[1]); setPref(p, "hud", r.formValues[2]);
   if (r.formValues[3]) doff(p);

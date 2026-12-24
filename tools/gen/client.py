@@ -58,8 +58,10 @@ def entities():
     for h in ROSTER:
         an = dict(idle="hero.idle", look="hero.look", move="hero.move", air="hero.air", cape="hero.cape", hover="hero.hover", **{e: "hero." + e for e in extra.get(h, ())})
         air = "hover" if h in FLYERS else "air"
+        cape = ["cape"] if h in ("thor", "magneto", "gambit") else []
+        if not cape: an.pop("cape")
         an.pop("air" if air == "hover" else "hover")
-        client(h, f"geometry.doom.{h}", f"textures/entity/hero_{h}", an, [{"idle": "!q.property('doom:airborne')"}, "look", "cape", {"move": "!q.property('doom:airborne')"}, {air: "q.property('doom:airborne')"}, *extra.get(h, ())], "controller.render.doom." + ("armed" if h in ("thor", "steve_rogers") else "unit"), hero_eggs[h])
+        client(h, f"geometry.doom.{h}", f"textures/entity/hero_{h}", an, [{"idle": "!q.property('doom:airborne')"}, "look", *cape, {"move": "!q.property('doom:airborne')"}, {air: "q.property('doom:airborne')"}, *extra.get(h, ())], "controller.render.doom." + ("armed" if h in ("thor", "steve_rogers") else "unit"), hero_eggs[h])
     client("latverian_guard", "geometry.doom.latverian_guard", "textures/entity/latverian_guard", dict(idle="hero.idle", look="hero.look", move="hero.move", stance="guard.stance"), ["idle", "look", "move", "stance"], "controller.render.doom.unit", ("#2b4a35", "#5a646a"))
     client("throne", "geometry.doom.throne", "textures/entity/throne", {}, [], "controller.render.doom.basic")
     client("fx", None, None, {k: "fx." + k for k in ("scale", "telegraph", "sigil", "portal", "dome", "incursion", "beam")},

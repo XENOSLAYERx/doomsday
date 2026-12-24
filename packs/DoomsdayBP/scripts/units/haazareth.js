@@ -1,4 +1,4 @@
-import { world } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { COL, HUE, KIND, SIDE, TRIO, WITCH } from "../config.js";
 import { get, patch, save } from "../core/store.js";
 import { V, after, alive, chest, every, face, foes, free, ground, heal, hp, hurt, nearest, now, report, sight } from "../core/util.js";
@@ -165,7 +165,7 @@ class Witch extends Unit {
       after(13, () => { if (!this.e.isValid) return; bolt(dim, V.up(g, 11), g, COL.heliodor, 0.5, 2); impact(dim, V.up(g, 0.5), COL.heliodor, 1, "doom.hero.fire"); for (const f of foes(dim, g, 2.5, "doom")) hurt(f, 9, this.e, { from: g, push: 0.5, lift: 0.3, kind: "magic" }); });
     });
   }
-  onHurt(ev, info, src) { super.onHurt(ev, info, src); if (ev.damage > 5 && !this.busy) this.wince = true; return true; }
+  onHurt(ev, info, src) { super.onHurt(ev, info, src); if (ev.damage > 5 && !this.busy && now() > (this.wince ?? 0)) { this.wince = now() + 24; system.run(() => this.e.isValid && !this.falling && !this.busy && anim(this.e, "haazareth.hit")); } return true; }
   fall() {
     this.gone();
     const e = this.e, dim = e.dimension, col = this.cfg.col;

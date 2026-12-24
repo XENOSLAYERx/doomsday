@@ -17,7 +17,6 @@
     "look": "animation.doom.hero.look",
     "move": "animation.doom.hero.move",
     "air": "animation.doom.hero.air",
-    "cape": "animation.doom.hero.cape",
     "visor": "animation.doom.hero.visor"
    },
    "scripts": {
@@ -26,7 +25,6 @@
       "idle": "!q.property('doom:airborne')"
      },
      "look",
-     "cape",
      {
       "move": "!q.property('doom:airborne')"
      },

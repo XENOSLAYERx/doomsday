@@ -66,6 +66,7 @@ def run(a, spec, i):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("suites", nargs="+"); ap.add_argument("--bds", required=True); ap.add_argument("--work", default=os.path.join(ROOT, "build/tests")); ap.add_argument("--timeout", type=int, default=170); ap.add_argument("-v", action="store_true"); a = ap.parse_args()
+    if a.suites == ["all"]: a.suites = "doom menus flight trio sentinel_raise sentinel_side heroes_a heroes_b heroes_c battle_scouts battle_xmen battle_family battle_doomsday battle_rush battle_defeat battle_natural multi perf persist:2 keep_found keep_siege wild_keep".split()
     for f in [os.path.join(r, x) for t in ("tests/harness/scripts", "packs/DoomsdayBP/scripts") for r, _, fs in os.walk(os.path.join(ROOT, t)) for x in fs]:
         c = subprocess.run(["node", "--input-type=module", "--check"], stdin=open(f), capture_output=True, text=True)
         if c.returncode: sys.exit(f + "\n" + c.stderr[:600])

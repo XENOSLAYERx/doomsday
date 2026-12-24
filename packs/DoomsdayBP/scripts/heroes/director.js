@@ -1,5 +1,5 @@
 import { WeatherType, world } from "@minecraft/server";
-import { COL, HUE } from "../config.js";
+import { COL, HUE, LIMIT } from "../config.js";
 import { get, patch, save } from "../core/store.js";
 import { V, after, alive, every, foes, free, ground, heal, hp, hurt, now, pick, players, rand, report, say } from "../core/util.js";
 import { anim, burst, impact, model, prop, shake, sound, telegraph } from "../core/fx.js";
@@ -42,7 +42,8 @@ export function start(id, p, auto = false) {
 }
 function entry(b, i, n) {
   const k = keep();
-  if (b.home && k.routes.length) { const r = k.routes[(b.act + (b.act > 0 ? 0 : Math.floor(i / 2))) % k.routes.length]; const g = ground(b.dim, V.add(r, { x: rand(-2.5, 2.5), y: 2, z: rand(-2.5, 2.5) }), 24, 4); if (g) return g; }
+  if (b.home && k.routes.length) { // Heroes come in where Doom is not: routes beside a Doom are skipped unless there is no other.
+    const gap = (r) => Math.min(...dooms().filter((p) => p.dimension.id === b.dim.id).map((p) => V.flat(p.location, r)), 999), open = k.routes.filter((r) => gap(r) > 28), l = open.length ? open : [k.routes.reduce((x, r) => (gap(r) > gap(x) ? r : x))], r = l[(b.act + (b.act > 0 ? 0 : Math.floor(i / 2))) % l.length]; const g = ground(b.dim, V.add(r, { x: rand(-2.5, 2.5), y: 2, z: rand(-2.5, 2.5) }), 24, 4); if (g) return g; }
   const p = sovereign() ?? dooms()[0], c = p?.location ?? b.center, base = p ? p.getRotation().y : 0;
   for (let t = 0; t < 14; t++) {
     const a = V.fromYaw(base + ((i - (n - 1) / 2) * 34 + (t % 2 ? 1 : -1) * t * 11)), g = ground(b.dim, V.mad(c, a, 17 - t * 0.6), 14, 9);
@@ -55,7 +56,10 @@ function might() { const w = get("realm").wins, d = world.getDifficulty(); retur
 const tough = () => 1 + 0.35 * Math.max(0, dooms().length - 1);
 function enter(b, ids, o = {}) {
   const out = [];
+  // A boss always gets in; companions wait outside while four heroes are already fighting. Someone on the way out does not count.
+  let room = LIMIT.heroes - standing(b).filter((h) => !h.goal?.stubborn).length - (o.boss ? 1 : 0);
   ids.forEach((id, i) => {
+    if (id !== o.boss && --room < 0) return;
     const at = entry(b, i, ids.length), h = spawnHero(id, b.dim, at, { squad: b.squad, might: might(), tough: tough(), boss: id === o.boss, yaw: 0 });
     if (!h) return;
     b.team.push(h); out.push(h);
