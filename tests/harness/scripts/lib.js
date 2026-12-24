@@ -6,7 +6,7 @@ export function check(name, ok, detail = "") { ok ? pass++ : fail++; log(ok ? "P
 export const done = () => log("DONE", `${pass} passed ${fail} failed`);
 export const wait = (t) => system.waitTicks(Math.max(1, Math.round(t)));
 export const dim = () => world.getDimension("overworld");
-export async function until(fn, max = 200, step = 2) { for (let t = 0; t <= max; t += step) { let v; try { v = fn(); } catch { v = undefined; } if (v) return v; await wait(step); } return undefined; }
+export async function until(fn, max = 200, step = 2) { for (let t = 0; t <= max; t += step) { let v; try { v = await fn(); } catch { v = undefined; } if (v) return v; await wait(step); } return undefined; }
 const boxes = {};
 system.afterEvents.scriptEventReceive.subscribe((ev) => {
   if (!ev.id.startsWith("doomtest:")) return;

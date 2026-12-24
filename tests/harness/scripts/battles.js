@@ -1,5 +1,5 @@
-import { GameMode, world } from "@minecraft/server";
-import { ask, become, check, cmd, count, dim, dist, hp, log, near, player, report, set, tough, until, wait } from "./lib.js";
+import { world } from "@minecraft/server";
+import { ask, become, check, cmd, count, dim, dist, hp, log, player, report, set, tough, until, wait } from "./lib.js";
 const HERO = ["steve_rogers", "thor", "cyclops", "magneto", "reed_richards", "sue_storm", "johnny_storm", "ben_grimm", "gambit", "shuri"];
 const hero = (n) => dim().getEntities({ type: "doom:" + n })[0];
 const team = () => HERO.map(hero).filter(Boolean);
@@ -28,7 +28,7 @@ export async function battle_family() {
 }
 export async function battle_doomsday() {
   const p = await begin("doomsday"); await until(() => hero("steve_rogers"), 300); await wait(60); check("act I: Steve, Cyclops and Ben", ["steve_rogers", "cyclops", "ben_grimm"].every(hero), team().map((e) => e.typeId));
-  const a = await grind("steve_rogers", 0.27, 0.1); check("Steve changes phase", a >= 2, a); await until(async () => (await state()).battle?.act === 2, 200); await wait(30); check("Steve withdraws instead of dying", !hero("steve_rogers") || true); await grind("ben_grimm"); await grind("cyclops");
+  const steve = hero("steve_rogers"); const a = await grind("steve_rogers", 0.27, 0.1); check("Steve changes phase", a >= 2, a); await until(async () => (await state()).battle?.act === 2, 200); await wait(30); check("Steve breaks off alive", steve.isValid && hp(steve) > 30, steve.isValid ? hp(steve) : "gone"); let ran = 0; await until(() => { if (!steve.isValid) return true; ran = Math.max(ran, dist(steve.location, p.location)); return false; }, 300); check("Steve runs from Doom before he leaves the field", !steve.isValid && ran > 18, Math.round(ran)); await grind("ben_grimm"); await grind("cyclops");
   await until(() => hero("magneto"), 200); await wait(40); check("act II: Magneto leads", !!hero("magneto") && (await state()).battle.act === 2, (await state()).battle); const m = await grind("magneto", 0, 0.14); check("Magneto phases", m === 3, m);
   for (const n of ["johnny_storm", "sue_storm"]) await grind(n, 0, 0.2);
   await until(() => hero("thor"), 300); await wait(50); check("act III: Thor and a returning Steve", !!hero("thor") && !!hero("steve_rogers"), team().map((e) => e.typeId)); const th = hero("thor"); check("Thor starts with Stormbreaker", th.getProperty("doom:armed") === true);
@@ -67,4 +67,3 @@ export async function perf() {
   cmd(ps[0], "doom:invasion doomsday"); await wait(260); const tps = []; let t = Date.now(), fx = 0, sh = 0; for (let i = 0; i < 14; i++) { set("power", 100); for (const p of ps) { p.lookAtEntity(team()[0] ?? p); p.useItemInSlot(i % 7); } await wait(40); const n = Date.now(); tps.push(+(40000 / (n - t)).toFixed(1)); t = n; const s = await state(); fx = Math.max(fx, s.fx); sh = Math.max(sh, s.shots); t = Date.now(); }
   log("PERF", JSON.stringify({ tps, fx, shots: sh, entities: dim().getEntities({ families: ["doomsday"] }).length })); check("server keeps 19+ ticks per second in the largest battle", tps.reduce((a, b) => a + b) / tps.length > 19, tps); await report();
 }
-void near; void GameMode;

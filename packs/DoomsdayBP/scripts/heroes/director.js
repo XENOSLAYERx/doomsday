@@ -1,7 +1,7 @@
 import { WeatherType, world } from "@minecraft/server";
 import { COL, HUE, LIMIT } from "../config.js";
 import { get, patch, save } from "../core/store.js";
-import { V, after, alive, every, foes, free, ground, heal, hp, hurt, now, pick, players, rand, report, say } from "../core/util.js";
+import { V, after, alive, every, foes, free, ground, heal, hp, hurt, nearest, now, pick, players, rand, report, say } from "../core/util.js";
 import { anim, burst, impact, model, prop, shake, sound, telegraph } from "../core/fx.js";
 import { addDominion, note, st } from "../doom/state.js";
 import { dooms, isDoom } from "../doom/suit.js";
@@ -119,8 +119,12 @@ function sabotage(b, h, n, z) {
   });
 }
 function retreat(b, h) {
-  const at = entry(b, 0, 1);
-  h.setGoal({ mark: goal(b.dim, at), at, r: 4, limit: 400, stubborn: true, arrive: () => { say_(b, `§7${h.cfg.name} slips away.`); h.leave(1); } });
+  // Run from the nearest Doom, trying wider angles when the way is blocked, and only then extract.
+  const from = nearest(dooms().filter((p) => p.dimension.id === b.dim.id), h.e.location)?.location ?? b.center, o = h.e.location, yaw = V.yaw(V.sub(o, from));
+  let at;
+  for (const [a, d] of [[0, 20], [35, 20], [-35, 20], [70, 18], [-70, 18], [0, 12], [120, 16], [-120, 16]]) { const g = ground(b.dim, V.mad(o, V.fromYaw(yaw + a), d), 14, 9); if (g && free(b.dim, g, 3)) { at = g; break; } }
+  at ??= entry(b, 0, 1);
+  h.setGoal({ mark: goal(b.dim, at), at, r: 3, limit: 240, stubborn: true, arrive: () => { say_(b, `§7${h.cfg.name} slips away.`); h.leave(1); } });
 }
 const say_ = (b, t) => { for (const p of audience(b)) say(p, t); };
 
