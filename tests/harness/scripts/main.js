@@ -8,7 +8,8 @@ import * as battles from "./battles.js";
 import * as keep from "./keep.js";
 import * as sky from "./sky.js";
 import * as forms from "./forms.js";
-const S = { ...doom, ...units, ...heroes, ...battles, ...keep, ...sky, ...forms };
+import * as ajar from "./ajar.js";
+const S = { ...doom, ...units, ...heroes, ...battles, ...keep, ...sky, ...forms, ...ajar };
 world.afterEvents.worldLoad.subscribe(async () => {
   await system.waitTicks(40);
   try { world.gameRules.doMobSpawning = false; world.gameRules.showDeathMessages = false; world.gameRules.sendCommandFeedback = false; world.gameRules.doDayLightCycle = false; world.gameRules.commandBlockOutput = false; } catch (e) { log("rules", e.message); }

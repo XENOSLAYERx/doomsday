@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "ajar:ring",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "ajar:ring",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.ajar:ring"
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:cooldown": {
+    "category": "ajar_ring",
+    "duration": 0.05
+   },
+   "minecraft:interact_button": "Key Ring",
+   "minecraft:allow_off_hand": false
+  }
+ }
+}

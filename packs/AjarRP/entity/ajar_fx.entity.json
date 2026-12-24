@@ -1,0 +1,64 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ajar:fx",
+   "materials": {
+    "default": "slime_outer"
+   },
+   "textures": {
+    "doom": "textures/entity/ajar_fx_doom",
+    "amethyst": "textures/entity/ajar_fx_amethyst",
+    "heliodor": "textures/entity/ajar_fx_heliodor",
+    "danger": "textures/entity/ajar_fx_danger",
+    "force": "textures/entity/ajar_fx_force",
+    "incursion": "textures/entity/ajar_fx_incursion"
+   },
+   "geometry": {
+    "telegraph": "geometry.ajar.fx_telegraph",
+    "portal": "geometry.ajar.fx_portal",
+    "dome": "geometry.ajar.fx_dome",
+    "incursion": "geometry.ajar.fx_incursion",
+    "sigil": "geometry.ajar.fx_sigil",
+    "beam": "geometry.ajar.fx_beam"
+   },
+   "animations": {
+    "scale": "animation.ajar.fx.scale",
+    "telegraph": "animation.ajar.fx.telegraph",
+    "sigil": "animation.ajar.fx.sigil",
+    "portal": "animation.ajar.fx.portal",
+    "dome": "animation.ajar.fx.dome",
+    "incursion": "animation.ajar.fx.incursion",
+    "beam": "animation.ajar.fx.beam"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "scale": "q.property('ajar:kind') != 5"
+     },
+     {
+      "telegraph": "q.property('ajar:kind') == 0"
+     },
+     {
+      "portal": "q.property('ajar:kind') == 1"
+     },
+     {
+      "dome": "q.property('ajar:kind') == 2"
+     },
+     {
+      "incursion": "q.property('ajar:kind') == 3"
+     },
+     {
+      "sigil": "q.property('ajar:kind') == 4"
+     },
+     {
+      "beam": "q.property('ajar:kind') == 5"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ajar.fx"
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "resource_pack_name": "ajar",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "ajar:latchkey": {
+   "textures": "textures/items/ajar_latchkey"
+  },
+  "ajar:doorstep": {
+   "textures": "textures/items/ajar_doorstep"
+  },
+  "ajar:exile": {
+   "textures": "textures/items/ajar_exile"
+  },
+  "ajar:answer": {
+   "textures": "textures/items/ajar_answer"
+  },
+  "ajar:slam": {
+   "textures": "textures/items/ajar_slam"
+  },
+  "ajar:knock": {
+   "textures": "textures/items/ajar_knock"
+  },
+  "ajar:ring": {
+   "textures": "textures/items/ajar_ring"
+  },
+  "ajar:hat": {
+   "textures": "textures/items/ajar_hat"
+  },
+  "ajar:coat": {
+   "textures": "textures/items/ajar_coat"
+  }
+ }
+}

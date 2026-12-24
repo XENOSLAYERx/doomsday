@@ -1,0 +1,57 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "ajar:projectile",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "ajar:kind": {
+     "type": "int",
+     "range": [
+      0,
+      4
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "ajar_kin",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.5,
+    "height": 0.5
+   },
+   "minecraft:physics": {
+    "has_gravity": false
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:projectile": {
+    "gravity": 0.0,
+    "inertia": 1.0,
+    "liquid_inertia": 1.0,
+    "power": 1.0,
+    "uncertainty_base": 0.0,
+    "uncertainty_multiplier": 0.0,
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "on_hit": {
+     "remove_on_hit": {}
+    }
+   }
+  }
+ }
+}

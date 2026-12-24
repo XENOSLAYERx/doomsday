@@ -1,0 +1,234 @@
+{
+ "format_version": "1.20.20",
+ "sound_definitions": {
+  "ajar.fx.burst": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/burst",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.hammer": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/hammer",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.whoosh": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/whoosh",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.punch": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/punch",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.clank": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/clank",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.arrive": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 56.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/arrive",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.hurt": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/hurt",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.command": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/command",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.deny": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/deny",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.warn": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/warn",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.bell": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 56.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/bell",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.voice": {
+   "category": "ui",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/voice1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/ajar/voice2",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/ajar/voice3",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/ajar/voice4",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.open": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/open1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/ajar/open2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.shut": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 56.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/shut1",
+     "load_on_low_memory": true
+    },
+    {
+     "name": "sounds/ajar/shut2",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.bleat": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/bleat",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.bees": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/bees",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.stone": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 56.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/stone",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.ice": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/ice",
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "ajar.fx.tick": {
+   "category": "neutral",
+   "min_distance": 4.0,
+   "max_distance": 32.0,
+   "sounds": [
+    {
+     "name": "sounds/ajar/tick",
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

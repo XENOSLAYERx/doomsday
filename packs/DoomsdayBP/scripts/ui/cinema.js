@@ -1,7 +1,7 @@
 import { EasingType, InputButton, InputPermissionCategory, ButtonState } from "@minecraft/server";
 import { V, after, alive, benign, every, now, reach, report } from "../core/util.js";
 import { reduced } from "../core/quality.js";
-import { pref } from "../core/store.js";
+import { pref, setPref } from "../core/store.js";
 import { st } from "../doom/state.js";
 
 /** @type {Map<string, {until: number, stop: (skipped: boolean) => void}>} */
@@ -10,7 +10,7 @@ export const filming = (p) => (busy.get(p.id)?.until ?? 0) > now();
 /** End a player's scene early, whoever started it. */
 export const cut = (p) => busy.get(p.id)?.stop(true);
 /** Off with reduced motion or when cutscenes are switched off in Settings. Not tied to the quality profile: a camera costs a phone nothing. */
-export const wants = (p) => !reduced(p) && pref(p, "scenes", true) !== false && !filming(p) && alive(p);
+export const wants = (p) => !reduced(p) && pref(p, "scenes", true) !== false && !filming(p) && alive(p) && p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.LateralMovement); // someone else, or another add-on, already holds the camera
 const clear = (dim, look, cam) => { const d = V.sub(cam, look), l = V.len(d), k = reach(dim, look, V.norm(d), l); return k < l - 0.2 ? V.mad(look, V.norm(d), Math.max(1.2, k - 0.6)) : cam; };
 const val = (x) => (typeof x === "function" ? x() : x);
 
@@ -29,12 +29,12 @@ export function play(p, shots, done) {
   const stop = (skipped) => {
     if (!live) return;
     live = false; busy.delete(p.id);
-    try { if (p.isValid) { p.camera.clear(); lock(false); st(p).safe = Math.min(st(p).safe, now() + 20); } } catch (e) { if (!benign(e)) report("camera", e); }
+    try { if (p.isValid) { p.camera.clear(); lock(false); setPref(p, "filming", undefined); st(p).safe = Math.min(st(p).safe, now() + 20); } } catch (e) { if (!benign(e)) report("camera", e); }
     done?.(skipped);
   };
   busy.set(p.id, { until: t0 + total + 6, stop });
   const cam = (at, look, time, ease) => p.camera.setCamera("minecraft:free", { location: clear(dim, look, at), facingLocation: look, ...(time ? { easeOptions: { easeTime: time, easeType: ease } } : {}) });
-  lock(true);
+  lock(true); setPref(p, "filming", true);
   every(1, () => {
     if (!live) return false;
     if (!p.isValid) { live = false; busy.delete(p.id); done?.(true); return false; }

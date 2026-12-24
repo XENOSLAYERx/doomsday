@@ -1,0 +1,120 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.ajar.basic": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.ajar.unit": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": "1.0",
+    "g": "0.75",
+    "b": "0.35",
+    "a": "q.property('ajar:charged') ? 0.18 + 0.16 * math.sin(q.life_time * 900) : 0"
+   }
+  },
+  "controller.render.ajar.door": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skins[q.property('ajar:kind')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.skins": [
+      "Texture.oak",
+      "Texture.frost",
+      "Texture.black",
+      "Texture.thorn",
+      "Texture.stone",
+      "Texture.brass"
+     ]
+    }
+   },
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "far": "v.open > .02"
+    }
+   ]
+  },
+  "controller.render.ajar.shot": {
+   "geometry": "Array.kinds[q.property('ajar:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "arrays": {
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.masonry",
+      "Geometry.bee",
+      "Geometry.burr",
+      "Geometry.cog",
+      "Geometry.wool"
+     ]
+    }
+   }
+  },
+  "controller.render.ajar.fx": {
+   "geometry": "Array.kinds[q.property('ajar:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.hues[q.property('ajar:hue')]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.hues": [
+      "Texture.doom",
+      "Texture.amethyst",
+      "Texture.heliodor",
+      "Texture.danger",
+      "Texture.force",
+      "Texture.incursion"
+     ]
+    },
+    "geometries": {
+     "Array.kinds": [
+      "Geometry.telegraph",
+      "Geometry.portal",
+      "Geometry.dome",
+      "Geometry.incursion",
+      "Geometry.sigil",
+      "Geometry.beam"
+     ]
+    }
+   },
+   "ignore_lighting": true
+  }
+ }
+}

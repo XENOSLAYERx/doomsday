@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Cross-reference check over both packs: every id that one file mentions must be defined by another. Exit code 1 on any problem."""
+"""Cross-reference check: every id that one file mentions must be defined by another. usage: tools/lint.py [Doomsday|Ajar]. Exit code 1 on any problem."""
 import glob, json, os, re, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BP, RP = R + "/packs/DoomsdayBP", R + "/packs/DoomsdayRP"
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); NAME = sys.argv[1] if len(sys.argv) > 1 else "Doomsday"; NS = {"Doomsday": "doom", "Ajar": "ajar"}[NAME]; BP, RP = f"{R}/packs/{NAME}BP", f"{R}/packs/{NAME}RP"
 bad = []; used = {}
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def files(d): return [f for f in glob.glob(d + "/**/*.json", recursive=True)]
 def need(kind, ident, where, have):
     used.setdefault(kind, set()).add(ident)
     if ident not in have: bad.append(f"{kind} '{ident}' missing, used by {os.path.relpath(where, R)}")
-for f in files(R + "/packs"): J(f)
+for f in files(BP) + files(RP): J(f)
 geo = {g["description"]["identifier"]: {b["name"] for b in g.get("bones", [])} for f in files(RP + "/models") for g in J(f)["minecraft:geometry"]}
 size = {g["description"]["identifier"]: (g["description"]["texture_width"], g["description"]["texture_height"]) for f in files(RP + "/models") for g in J(f)["minecraft:geometry"]}
 anim = {k: v for f in files(RP + "/animations") for k, v in J(f)["animations"].items()}
@@ -38,7 +38,7 @@ def client(d, f):
     for c in d.get("render_controllers", []): need("render controller", c if isinstance(c, str) else next(iter(c)), f, rc)
     a = d.get("animations", {}); s = d.get("scripts", {})
     for n, i in a.items():
-        if i.startswith("animation.doom") or i.startswith("controller.animation.doom"): need("animation", i, f, {**anim, **ctrl})
+        if i.startswith("animation." + NS) or i.startswith("controller.animation." + NS): need("animation", i, f, {**anim, **ctrl})
         ab = set(anim.get(i, {}).get("bones", {}))  # shared animations may name optional bones, but one that moves nothing is a mistake
         if bones and ab and not ab & bones: bad.append(f"{i} moves nothing on {os.path.basename(f)}")
         for st in ctrl.get(i, {}).get("states", {}).values():
@@ -63,20 +63,27 @@ for k, v in snd.items():
 for f in files(RP + "/particles"): need("texture", J(f)["particle_effect"]["description"]["basic_render_parameters"]["texture"], f, tex | {"textures/particle/particles"})
 for f in glob.glob(BP + "/scripts/**/*.js", recursive=True):
     s = open(f, encoding="utf-8").read()
-    for x in re.findall(r'"((?:doom\.(?:doom|haaz|hero|sentinel|ui|world|guard)|music\.doom)\.[a-z_0-9]+)"', s): need("sound", x, f, snd)
-    for x in re.findall(r'(?:burst|glow)\([^,()]+(?:\([^)]*\))?, "([a-z]+)"', s): need("particle", "doom:" + x, f, part)
+    for x in re.findall(r'"((?:doom\.(?:doom|haaz|hero|sentinel|ui|world|guard)|music\.doom|ajar\.fx)\.[a-z_0-9]+)"', s): need("sound", x, f, snd)
+    for x in re.findall(r'(?:burst|glow)\([^,()]+(?:\([^)]*\))?, "([a-z]+)"', s): need("particle", NS + ":" + x, f, part)
     for x in re.findall(r'\banim\([^,]+, "([a-z_.]+[a-z])"', s):
-        if x.endswith(".sig") and any(a.startswith("animation.doom." + x + "_") for a in anim): continue  # one act slot, one signature pose per hero
-        need("animation", "animation.doom." + x, f, anim)
-    for x in re.findall(r'"(animation\.doom\.[a-z_.]+)"', s): need("animation", x, f, anim)
-    for x in re.findall(r'"textures/[a-z_/]+"', s): need("texture", x.strip('"') , f, tex | {"textures/items/"})
-    for x in re.findall(r'triggerEvent\("(doom:[a-z_]+)"\)', s): need("entity event", x, f, {e for b in bents.values() for e in b.get("events", {})})
-    for x in re.findall(r'(?:prop\([^,]+, |[gs]etProperty\("doom:)"?([a-z_]+)"', s): need("entity property", "doom:" + x, f, {p for b in bents.values() for p in b["description"].get("properties", {})})
+        if x.endswith(".sig") and any(a.startswith(f"animation.{NS}.{x}_") for a in anim): continue  # one act slot, one signature pose per hero
+        need("animation", f"animation.{NS}.{x}", f, anim)
+    for x in re.findall(r'"(animation\.(?:doom|ajar)\.[a-z_.]+)"', s): need("animation", x, f, anim)
+    for x in re.findall(r'"textures/[a-z_/]+"', s): need("texture", x.strip('"') , f, tex | {"textures/items/", "textures/items/ajar_"})
+    for x in re.findall(r'triggerEvent\("((?:doom|ajar):[a-z_]+)"\)', s): need("entity event", x, f, {e for b in bents.values() for e in b.get("events", {})})
+    for x in re.findall(r'(?:prop\([^,]+, |[gs]etProperty\("(?:doom|ajar):)"?([a-z_]+)"', s): need("entity property", NS + ":" + x, f, {p for b in bents.values() for p in b["description"].get("properties", {})})
     for x in re.findall(r'(?:from|import) "(\.[^"]+)"', s):
         if not os.path.exists(os.path.join(os.path.dirname(f), x)): bad.append(f"{f} imports missing {x}")
 lang = open(RP + "/texts/en_US.lang", encoding="utf-8").read()
 for i, v in bents.items():
     if f"entity.{i}.name=" not in lang: bad.append(f"no name for {i}")
     if v["description"].get("is_spawnable") and f"item.spawn_egg.entity.{i}.name=" not in lang: bad.append(f"no egg name for {i}")
+other = "ajar" if NS == "doom" else "doom"
+for f in glob.glob(BP + "/**/*", recursive=True) + glob.glob(RP + "/**/*", recursive=True):
+    if f.endswith((".json", ".js", ".lang")) and re.search(rf'"(?:{other}:|{other}\.|(?:animation|geometry|controller\.\w+)\.{other}\.)|triggerEvent\("{other}', open(f, encoding="utf-8").read()): bad.append(f"{os.path.relpath(f, R)} mentions {other}")
+if NS == "ajar":
+    mine = {os.path.relpath(f, RP) for f in glob.glob(RP + "/**/*.*", recursive=True)}; theirs = {os.path.relpath(f, R + "/packs/DoomsdayRP") for f in glob.glob(R + "/packs/DoomsdayRP/**/*.*", recursive=True)}
+    for f in sorted(mine & theirs):
+        if os.path.basename(f) not in ("manifest.json", "pack_icon.png", "sounds.json", "sound_definitions.json", "item_texture.json", "en_US.lang", "languages.json"): bad.append(f"both add-ons ship {f}; one would hide the other")
 print({k: len(v) for k, v in sorted(used.items())}); print("unused sounds:", sorted(set(snd) - used.get("sound", set()))); print("unused animations:", sorted(set(anim) - used["animation"]))
 print("\n".join(sorted(set(bad))) or "no broken references"); sys.exit(bool(bad))

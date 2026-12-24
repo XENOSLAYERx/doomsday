@@ -1,0 +1,575 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.ajar.act": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "arrive": "math.mod(q.property('ajar:act'), 64) == 1 && q.property('ajar:act') != v.act"
+      },
+      {
+       "punch": "math.mod(q.property('ajar:act'), 64) == 2 && q.property('ajar:act') != v.act"
+      },
+      {
+       "hook": "math.mod(q.property('ajar:act'), 64) == 3 && q.property('ajar:act') != v.act"
+      },
+      {
+       "uppercut": "math.mod(q.property('ajar:act'), 64) == 4 && q.property('ajar:act') != v.act"
+      },
+      {
+       "kick": "math.mod(q.property('ajar:act'), 64) == 5 && q.property('ajar:act') != v.act"
+      },
+      {
+       "slam": "math.mod(q.property('ajar:act'), 64) == 6 && q.property('ajar:act') != v.act"
+      },
+      {
+       "throw": "math.mod(q.property('ajar:act'), 64) == 7 && q.property('ajar:act') != v.act"
+      },
+      {
+       "volley": "math.mod(q.property('ajar:act'), 64) == 8 && q.property('ajar:act') != v.act"
+      },
+      {
+       "cast": "math.mod(q.property('ajar:act'), 64) == 10 && q.property('ajar:act') != v.act"
+      },
+      {
+       "burst": "math.mod(q.property('ajar:act'), 64) == 12 && q.property('ajar:act') != v.act"
+      },
+      {
+       "channel": "math.mod(q.property('ajar:act'), 64) == 13 && q.property('ajar:act') != v.act"
+      },
+      {
+       "guard": "math.mod(q.property('ajar:act'), 64) == 18 && q.property('ajar:act') != v.act"
+      },
+      {
+       "spin": "math.mod(q.property('ajar:act'), 64) == 19 && q.property('ajar:act') != v.act"
+      },
+      {
+       "pounce": "math.mod(q.property('ajar:act'), 64) == 20 && q.property('ajar:act') != v.act"
+      },
+      {
+       "vault": "math.mod(q.property('ajar:act'), 64) == 21 && q.property('ajar:act') != v.act"
+      },
+      {
+       "rush": "math.mod(q.property('ajar:act'), 64) == 22 && q.property('ajar:act') != v.act"
+      },
+      {
+       "ascend": "math.mod(q.property('ajar:act'), 64) == 23 && q.property('ajar:act') != v.act"
+      },
+      {
+       "claw": "math.mod(q.property('ajar:act'), 64) == 24 && q.property('ajar:act') != v.act"
+      },
+      {
+       "rally": "math.mod(q.property('ajar:act'), 64) == 25 && q.property('ajar:act') != v.act"
+      },
+      {
+       "boost": "math.mod(q.property('ajar:act'), 64) == 26 && q.property('ajar:act') != v.act"
+      },
+      {
+       "catch": "math.mod(q.property('ajar:act'), 64) == 27 && q.property('ajar:act') != v.act"
+      },
+      {
+       "summon": "math.mod(q.property('ajar:act'), 64) == 28 && q.property('ajar:act') != v.act"
+      },
+      {
+       "hurt": "math.mod(q.property('ajar:act'), 64) == 29 && q.property('ajar:act') != v.act"
+      },
+      {
+       "stagger": "math.mod(q.property('ajar:act'), 64) == 30 && q.property('ajar:act') != v.act"
+      },
+      {
+       "defeat": "math.mod(q.property('ajar:act'), 64) == 31 && q.property('ajar:act') != v.act"
+      },
+      {
+       "talk": "math.mod(q.property('ajar:act'), 64) == 32 && q.property('ajar:act') != v.act"
+      },
+      {
+       "point": "math.mod(q.property('ajar:act'), 64) == 33 && q.property('ajar:act') != v.act"
+      },
+      {
+       "defy": "math.mod(q.property('ajar:act'), 64) == 34 && q.property('ajar:act') != v.act"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "arrive": {
+     "animations": [
+      "arrive"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "punch": {
+     "animations": [
+      "punch"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hook": {
+     "animations": [
+      "hook"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "uppercut": {
+     "animations": [
+      "uppercut"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "kick": {
+     "animations": [
+      "kick"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "slam": {
+     "animations": [
+      "slam"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "throw": {
+     "animations": [
+      "throw"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "volley": {
+     "animations": [
+      "volley"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "cast": {
+     "animations": [
+      "cast"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "burst": {
+     "animations": [
+      "burst"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "channel": {
+     "animations": [
+      "channel"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "spin": {
+     "animations": [
+      "spin"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "pounce": {
+     "animations": [
+      "pounce"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "vault": {
+     "animations": [
+      "vault"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rush": {
+     "animations": [
+      "rush"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "ascend": {
+     "animations": [
+      "ascend"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "claw": {
+     "animations": [
+      "claw"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "rally": {
+     "animations": [
+      "rally"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "boost": {
+     "animations": [
+      "boost"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "catch": {
+     "animations": [
+      "catch"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "hurt": {
+     "animations": [
+      "hurt"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "stagger": {
+     "animations": [
+      "stagger"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defeat": {
+     "animations": [
+      "defeat"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0"
+      }
+     ]
+    },
+    "talk": {
+     "animations": [
+      "talk"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "point": {
+     "animations": [
+      "point"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    },
+    "defy": {
+     "animations": [
+      "defy"
+     ],
+     "on_entry": [
+      "v.act = q.property('ajar:act'); v.busy_to = 1;"
+     ],
+     "on_exit": [
+      "v.busy_to = 0;"
+     ],
+     "blend_transition": 0.18,
+     "transitions": [
+      {
+       "none": "q.property('ajar:act') != v.act && q.property('ajar:act') != 0 || q.any_animation_finished"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -11,8 +11,9 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RP = os.path.join(ROOT, "packs", "DoomsdayRP")
-BP = os.path.join(ROOT, "packs", "DoomsdayBP")
+PACK = os.environ.get("PACK", "Doomsday")      # the same tools build both add-ons
+RP = os.path.join(ROOT, "packs", PACK + "RP")
+BP = os.path.join(ROOT, "packs", PACK + "BP")
 FACES = ("north", "south", "east", "west", "up", "down")
 SHADE = {"north": 1.0, "south": .93, "east": .9, "west": .9, "up": 1.12, "down": .62}
 GLOW = 4 / 255.0

@@ -1,0 +1,35 @@
+{
+ "format_version": "1.20.10",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "ajar:latchkey"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " G ",
+   "GDG",
+   " I "
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:gold_ingot"
+   },
+   "D": {
+    "item": "minecraft:wooden_door"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:gold_ingot"
+   }
+  ],
+  "result": {
+   "item": "ajar:latchkey"
+  }
+ }
+}

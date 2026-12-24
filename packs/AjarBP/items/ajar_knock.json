@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "ajar:knock",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": "ajar:knock",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.ajar:knock"
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:cooldown": {
+    "category": "ajar_knock",
+    "duration": 0.05
+   },
+   "minecraft:interact_button": "Knock",
+   "minecraft:allow_off_hand": false
+  }
+ }
+}

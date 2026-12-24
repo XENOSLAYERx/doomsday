@@ -1,0 +1,59 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "ajar:trail",
+   "basic_render_parameters": {
+    "material": "particles_add",
+    "texture": "textures/particle/ajar_fx"
+   }
+  },
+  "components": {
+   "minecraft:emitter_rate_instant": {
+    "num_particles": "v.count"
+   },
+   "minecraft:emitter_lifetime_once": {
+    "active_time": 0.1
+   },
+   "minecraft:emitter_shape_sphere": {
+    "radius": 0.12,
+    "direction": "outwards",
+    "surface_only": false
+   },
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": "math.random(.18, .36)"
+   },
+   "minecraft:particle_initial_speed": 0.2,
+   "minecraft:particle_motion_dynamic": {
+    "linear_drag_coefficient": 1
+   },
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "(.2 - .14 * (v.particle_age / v.particle_lifetime)) * v.size",
+     "(.2 - .14 * (v.particle_age / v.particle_lifetime)) * v.size"
+    ],
+    "facing_camera_mode": "lookat_xyz",
+    "uv": {
+     "texture_width": 128,
+     "texture_height": 128,
+     "uv": [
+      0,
+      0
+     ],
+     "uv_size": [
+      32,
+      32
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": [
+     "v.color.r",
+     "v.color.g",
+     "v.color.b",
+     "1 - v.particle_age / v.particle_lifetime"
+    ]
+   }
+  }
+ }
+}

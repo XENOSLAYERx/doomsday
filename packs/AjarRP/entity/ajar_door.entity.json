@@ -1,0 +1,40 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ajar:door",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "oak": "textures/entity/ajar_door_oak",
+    "frost": "textures/entity/ajar_door_frost",
+    "black": "textures/entity/ajar_door_black",
+    "thorn": "textures/entity/ajar_door_thorn",
+    "stone": "textures/entity/ajar_door_stone",
+    "brass": "textures/entity/ajar_door_brass"
+   },
+   "geometry": {
+    "default": "geometry.ajar.door"
+   },
+   "animations": {
+    "stand": "animation.ajar.door.stand"
+   },
+   "scripts": {
+    "initialize": [
+     "v.open = 0; v.size = .05;"
+    ],
+    "pre_animation": [
+     "v.open = v.open + ((q.property('ajar:open')) - v.open) * math.min(q.delta_time * 9, 1);",
+     "v.size = v.size + ((q.property('ajar:size')) - v.size) * math.min(q.delta_time * 12, 1);"
+    ],
+    "animate": [
+     "stand"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ajar.door"
+   ]
+  }
+ }
+}

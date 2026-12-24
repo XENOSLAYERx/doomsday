@@ -1,0 +1,104 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "ajar:fx",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "ajar:kind": {
+     "type": "int",
+     "range": [
+      0,
+      5
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ajar:hue": {
+     "type": "int",
+     "range": [
+      0,
+      5
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ajar:radius": {
+     "type": "float",
+     "range": [
+      0.0,
+      40.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "ajar:length": {
+     "type": "float",
+     "range": [
+      0.0,
+      80.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "ajar:yaw": {
+     "type": "float",
+     "range": [
+      -180.0,
+      180.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    },
+    "ajar:pitch": {
+     "type": "float",
+     "range": [
+      -90.0,
+      90.0
+     ],
+     "default": 0.0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "ajar_kin",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.02,
+    "height": 0.02
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   }
+  }
+ }
+}

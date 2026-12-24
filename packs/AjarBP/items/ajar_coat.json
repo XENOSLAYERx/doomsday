@@ -1,0 +1,24 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "ajar:coat",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "ajar:coat",
+   "minecraft:max_stack_size": 1,
+   "minecraft:display_name": {
+    "value": "item.ajar:coat"
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:wearable": {
+    "slot": "slot.armor.chest",
+    "protection": 6
+   },
+   "minecraft:rarity": "rare"
+  }
+ }
+}

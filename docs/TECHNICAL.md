@@ -8,11 +8,13 @@
 | `packs/DoomsdayRP` | Resource pack: models, textures, animations, particles, sounds, text |
 | `packs/DoomsdayBP/scripts/config.js` | Every tunable number |
 | `scripts/core` | Combat rules, effects, projectiles, quality profiles, saved data |
-| `scripts/doom` | Suit, abilities, flight |
+| `scripts/doom` | Suit, abilities, flight, the other rulers' armor (`forms.js`, `formpowers.js`) |
 | `scripts/units` | Shared unit brain, coven, Sentinels, orders |
 | `scripts/heroes` | Roster, move library, battle director, arrivals (`arrival.js`), dialogue (`lines.js`) |
-| `scripts/world` | Doomstadt placement, garrison, throne |
+| `scripts/heroes/strikes.js` | Attack building blocks used by both add-ons |
+| `scripts/world` | Doomstadt placement, garrison, throne, the Convergence |
 | `scripts/ui` | Grimoire, status bar, cinematics, Codex |
+| `packs/AjarBP`, `packs/AjarRP` | The second add-on, Ajar |
 | `tools/gen` | Python generators for every model, texture, animation, sound and structure |
 | `tests` | Dev-only harness for Bedrock Dedicated Server. Never shipped |
 
@@ -31,6 +33,16 @@ Target: `@minecraft/server` 2.6.0 and `@minecraft/server-ui` 2.0.0, both stable.
 - **Projectiles** are real entities steered at constant speed, with a proximity fuse. The cap is 40.
 - **Fortress.** 18 structure files: nine foundation pieces, skipped where the world floor is too close, and nine main pieces.
 
+- **The Convergence.** `world/convergence.js` runs one clock for the whole event. The worlds are scaled entities on a path above the player, so they cost three models, not terrain. The laws are game rules, fog and effects, stored in `doom:cosmos`.
+
+## Ajar
+
+- **Built from the same tools, shares nothing at run time.** `tools/gen/ajar.py` (run with `PACK=Ajar`) draws its own models, icons and sounds, copies the general script modules out of Doomsday, and renames every identifier and file. The copied files say so in their first line; edit the originals.
+- **Hand-written parts:** `scripts/config.js`, `main.js`, `wright/` (role, doors, powers), `units/kin.js` and `moves.js`, `rules/` (combat, the Watch, diagnostics) and `ui/ring.js`.
+- **Kept apart by a check.** `tools/lint.py` fails if either add-on names an identifier of the other, or if both ship a resource file with the same path.
+- **How they still meet.** The Watch carries the ordinary `monster` family, which is all Doomsday needs to see an enemy. Ajar remembers for 30 seconds who struck a Doorwright and treats them as an enemy, whatever pack they come from.
+- **Shared camera and movement lock.** A scene starts only if nobody else holds the player still. Each add-on marks the lock it sets, and after a crash releases only its own.
+
 ## Quality profiles
 
 `Performance`, `Balanced`, `High` and `Cinematic` change particle counts, effect distance, shake and ambient effects. They never change damage, hit detection, warnings, AI, controls or cutscenes, which have their own switch. Auto picks from memory tier, platform and graphics mode, and steps down if the server slows.
@@ -41,11 +53,13 @@ Target: `@minecraft/server` 2.6.0 and `@minecraft/server-ui` 2.0.0, both stable.
 npm install                              # typings and preview renderer
 python3 tools/build.py                   # regenerate every asset, write dist/
 npx tsc -p .                             # type-check scripts against the 2.6.0 API
-python3 tools/lint.py                    # cross-reference check
+python3 tools/lint.py; python3 tools/lint.py Ajar   # cross-reference checks
 python3 tools/gen/evidence.py            # rewrite docs/REFERENCE_LOG.md
 python3 tests/run.py --bds <server> all  # real-server suites, in parallel
 ```
 
 `tests/run.py` needs a Bedrock Dedicated Server folder with a world named `base`. It works on hard-linked copies and does not change that folder. The harness uses the beta API and GameTest, which is why it lives in its own pack.
 
-Operators can run `/scriptevent doom:debug <state|moves|units|errors>` to have the add-on report its internal state as a script event.
+Suites named `ajar_*` load only Ajar, `both_*` load both add-ons, and the rest load only Doomsday.
+
+Operators can run `/scriptevent doom:debug <state|moves|units|errors>` or the same with `ajar:debug` to have the add-on report its internal state as a script event.

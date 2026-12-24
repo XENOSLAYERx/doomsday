@@ -1,0 +1,46 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "pack.name",
+  "description": "pack.description",
+  "uuid": "e27d9b44-3c58-4e7f-8d16-90b4f2a7c204",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   10
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "7a61c0d3-5e2f-4a9b-b7c8-2e4d8f1b6205",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "5f0c1f8e-2b7a-4b0e-9a55-6a3f1c7de201",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "Doomsday add-on contributors"
+  ],
+  "license": "Original characters, code and assets.",
+  "product_type": "addon"
+ }
+}

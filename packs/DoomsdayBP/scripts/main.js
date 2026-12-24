@@ -2,6 +2,7 @@ import { CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, sy
 import { ABILITY, DOOM, FORM } from "./config.js";
 import { after, alive, failures, now, players, report, say } from "./core/util.js";
 import { startDebug } from "./core/debug.js";
+import { pref, setPref } from "./core/store.js";
 import { sweepOrphans } from "./core/fx.js";
 import { startProjectiles } from "./core/projectiles.js";
 import { forget, setQuality, startGovernor, status } from "./core/quality.js";
@@ -53,7 +54,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   startGovernor(); startTrio(); startSentinels(); startHeroes(); startLatveria(); startShardlings(); startConvergence(); startUnits();
   startCombat(); startProjectiles(); startAbilities(); startSuit(); startFlight(); startDirector();
   startForms(); setImmune(shrug); startDebug(); startHud(); after(20, sweepOrphans);
-  for (const p of players()) restoreInput(p);
+  for (const p of players()) if (pref(p, "filming", false)) { restoreInput(p); setPref(p, "filming", undefined); } // only undo a lock this add-on left behind
 
   world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
     const id = itemStack.typeId;
@@ -63,7 +64,7 @@ world.afterEvents.worldLoad.subscribe(() => {
     if (k === "grimoire") { if (p.isSneaking && isDoom(p)) incursion(p); else void openGrimoire(p); return; }
     if (known(k) && k in ABILITY) { if (isDoom(p)) cast(p, k); else note(p, "§cOnly Doom may wield this"); }
   });
-  world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => { if (initialSpawn) restoreInput(player); });
+  world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => { if (initialSpawn && pref(player, "filming", false)) { restoreInput(player); setPref(player, "filming", undefined); } });
   world.beforeEvents.playerLeave.subscribe(({ player }) => { const id = player.id; try { if (isDoom(player)) saveDominion(player); } catch { /* leaving */ } system.run(() => { forgetState(id); forget(id); dropHud(id); }); });
 
   system.runInterval(() => {

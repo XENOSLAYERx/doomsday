@@ -1,0 +1,92 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ajar:blackfleece",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/ajar_blackfleece"
+   },
+   "geometry": {
+    "default": "geometry.ajar.blackfleece"
+   },
+   "animations": {
+    "arrive": "animation.ajar.hero.arrive",
+    "punch": "animation.ajar.hero.punch",
+    "hook": "animation.ajar.hero.hook",
+    "uppercut": "animation.ajar.hero.uppercut",
+    "kick": "animation.ajar.hero.kick",
+    "slam": "animation.ajar.hero.slam",
+    "throw": "animation.ajar.hero.throw",
+    "volley": "animation.ajar.hero.volley",
+    "cast": "animation.ajar.hero.cast",
+    "burst": "animation.ajar.hero.burst",
+    "channel": "animation.ajar.hero.channel",
+    "guard": "animation.ajar.hero.guard",
+    "spin": "animation.ajar.hero.spin",
+    "pounce": "animation.ajar.hero.pounce",
+    "vault": "animation.ajar.hero.vault",
+    "rush": "animation.ajar.hero.rush",
+    "ascend": "animation.ajar.hero.ascend",
+    "claw": "animation.ajar.hero.claw",
+    "rally": "animation.ajar.hero.rally",
+    "boost": "animation.ajar.hero.boost",
+    "catch": "animation.ajar.hero.catch",
+    "summon": "animation.ajar.hero.summon",
+    "hurt": "animation.ajar.hero.hurt",
+    "stagger": "animation.ajar.hero.stagger",
+    "defeat": "animation.ajar.hero.defeat",
+    "talk": "animation.ajar.hero.talk",
+    "point": "animation.ajar.hero.point",
+    "defy": "animation.ajar.hero.defy",
+    "calm": "animation.ajar.hero.calm_blackfleece",
+    "fight": "animation.ajar.hero.fight_blackfleece",
+    "run": "animation.ajar.hero.run",
+    "look": "animation.ajar.hero.look",
+    "hover": "animation.ajar.hero.hover_shepherd",
+    "live": "animation.ajar.hero.wool",
+    "acts": "controller.animation.ajar.act"
+   },
+   "scripts": {
+    "initialize": [
+     "v.act = 0; v.busy = 0; v.busy_to = 0; v.fight = 0; v.air = 0; v.glow = 0; v.run = 0;"
+    ],
+    "pre_animation": [
+     "v.busy = v.busy + ((v.busy_to) - v.busy) * math.min(q.delta_time * 14, 1);",
+     "v.fight = v.fight + ((q.property('ajar:mood') == 1) - v.fight) * math.min(q.delta_time * 10, 1);",
+     "v.glow = v.glow + ((q.property('ajar:charged')) - v.glow) * math.min(q.delta_time * 10, 1);",
+     "v.air = v.air + ((q.property('ajar:airborne')) - v.air) * math.min(q.delta_time * 10, 1);",
+     "v.run = v.run + ((math.clamp(q.modified_move_speed * 1.25, 0, 1) * (1 - v.air)) - v.run) * math.min(q.delta_time * 12, 1);"
+    ],
+    "animate": [
+     {
+      "look": "1 - v.busy * .5"
+     },
+     {
+      "calm": "(1 - v.busy) * (1 - v.fight) * (1 - v.air) * (1 - v.run)"
+     },
+     {
+      "fight": "(1 - v.busy) * v.fight * (1 - v.air) * (1 - v.run)"
+     },
+     {
+      "run": "v.run * (1 - v.busy * .75)"
+     },
+     {
+      "hover": "v.air * (1 - v.busy * .8)"
+     },
+     "acts",
+     "live"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ajar.unit"
+   ],
+   "spawn_egg": {
+    "base_color": "#23202a",
+    "overlay_color": "#d8a53a"
+   }
+  }
+ }
+}

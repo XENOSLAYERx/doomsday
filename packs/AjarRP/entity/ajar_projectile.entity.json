@@ -1,0 +1,36 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ajar:projectile",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/ajar_shots"
+   },
+   "geometry": {
+    "masonry": "geometry.ajar.p_masonry",
+    "bee": "geometry.ajar.p_bee",
+    "burr": "geometry.ajar.p_burr",
+    "cog": "geometry.ajar.p_cog",
+    "wool": "geometry.ajar.p_wool"
+   },
+   "animations": {
+    "aim": "animation.ajar.fx.aim",
+    "spin": "animation.ajar.fx.spin_y"
+   },
+   "scripts": {
+    "animate": [
+     "aim",
+     {
+      "spin": "q.property('ajar:kind') == 3"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ajar.shot"
+   ]
+  }
+ }
+}

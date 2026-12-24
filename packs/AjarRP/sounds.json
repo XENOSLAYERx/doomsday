@@ -1,0 +1,94 @@
+{
+ "entity_sounds": {
+  "entities": {
+   "ajar:bellwether": {
+    "volume": 1.0,
+    "pitch": [
+     0.95,
+     1.1
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:winterfold": {
+    "volume": 1.0,
+    "pitch": [
+     0.95,
+     1.1
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:blackfleece": {
+    "volume": 1.0,
+    "pitch": [
+     0.95,
+     1.1
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:thistledown": {
+    "volume": 1.0,
+    "pitch": [
+     1.4,
+     1.6
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:old_ram": {
+    "volume": 1.0,
+    "pitch": [
+     0.55,
+     0.65
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:clockfold": {
+    "volume": 1.0,
+    "pitch": [
+     0.95,
+     1.1
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:pell_quarry": {
+    "volume": 1.0,
+    "pitch": [
+     0.8,
+     0.9
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   },
+   "ajar:mother_tansy": {
+    "volume": 1.0,
+    "pitch": [
+     0.95,
+     1.1
+    ],
+    "events": {
+     "hurt": "ajar.fx.hurt",
+     "death": "ajar.fx.hurt"
+    }
+   }
+  }
+ }
+}

@@ -111,6 +111,39 @@
      "death": "doom.hero.hurt"
     }
    },
+   "doom:quellan": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:brasswick": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
+   "doom:saffra_wren": {
+    "volume": 1.0,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "doom.hero.hurt",
+     "death": "doom.hero.hurt"
+    }
+   },
    "doom:haazareth_emerald": {
     "volume": 1.0,
     "pitch": 1.05,

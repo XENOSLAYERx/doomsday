@@ -1,0 +1,276 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "ajar:winterfold",
+   "is_spawnable": true,
+   "is_summonable": true,
+   "properties": {
+    "ajar:charged": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "ajar:airborne": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "ajar:act": {
+     "type": "int",
+     "range": [
+      0,
+      255
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "ajar:mood": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "ajar_kin",
+     "ajar_unit"
+    ]
+   },
+   "minecraft:health": {
+    "value": 180,
+    "max": 180
+   },
+   "minecraft:collision_box": {
+    "width": 0.6,
+    "height": 1.9
+   },
+   "minecraft:physics": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 0.8,
+    "max": 1
+   },
+   "minecraft:persistent": {},
+   "minecraft:breathable": {
+    "total_supply": 15,
+    "suffocate_time": 0,
+    "breathes_water": true,
+    "breathes_lava": true
+   },
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:movement.basic": {},
+   "minecraft:movement": {
+    "value": 0.27
+   },
+   "minecraft:jump.static": {},
+   "minecraft:follow_range": {
+    "value": 48,
+    "max": 64
+   },
+   "minecraft:nameable": {
+    "allow_name_tag_renaming": false,
+    "always_show": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "contact",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fly_into_wall",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:scale": {
+    "value": 1
+   },
+   "minecraft:attack": {
+    "damage": 1
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:navigation.walk": {
+    "can_path_over_water": true,
+    "avoid_damage_blocks": true,
+    "can_open_doors": true,
+    "can_pass_doors": true,
+    "can_open_iron_doors": true,
+    "avoid_water": false
+   },
+   "minecraft:annotation.open_door": {},
+   "minecraft:behavior.open_door": {
+    "priority": 5,
+    "close_door_after": true
+   },
+   "minecraft:behavior.float": {
+    "priority": 0
+   },
+   "minecraft:behavior.look_at_target": {
+    "priority": 6
+   },
+   "minecraft:behavior.random_look_around": {
+    "priority": 9
+   },
+   "minecraft:behavior.nearest_attackable_target": {
+    "priority": 2,
+    "must_see": false,
+    "reselect_targets": true,
+    "within_radius": 44,
+    "scan_interval": 10,
+    "entity_types": [
+     {
+      "filters": {
+       "any_of": [
+        {
+         "test": "has_tag",
+         "subject": "other",
+         "value": "ajar_watch_side"
+        },
+        {
+         "all_of": [
+          {
+           "test": "is_family",
+           "subject": "other",
+           "value": "monster"
+          },
+          {
+           "test": "has_tag",
+           "subject": "other",
+           "value": "ajar_wright_side",
+           "operator": "!="
+          }
+         ]
+        }
+       ]
+      },
+      "max_dist": 44
+     }
+    ]
+   },
+   "minecraft:behavior.hurt_by_target": {
+    "priority": 3,
+    "entity_types": [
+     {
+      "filters": {
+       "test": "has_tag",
+       "subject": "other",
+       "value": "ajar_wright_side",
+       "operator": "!="
+      }
+     }
+    ]
+   }
+  },
+  "component_groups": {
+   "ajar:chase": {
+    "minecraft:behavior.melee_box_attack": {
+     "priority": 4,
+     "track_target": true,
+     "speed_multiplier": 1.25,
+     "horizontal_reach": 0.1,
+     "cooldown_time": 3,
+     "random_stop_interval": 0
+    }
+   },
+   "ajar:ground": {
+    "minecraft:physics": {}
+   },
+   "ajar:air": {
+    "minecraft:physics": {
+     "has_gravity": false
+    }
+   },
+   "ajar:boss": {
+    "minecraft:boss": {
+     "hud_range": 72,
+     "name": "Winterfold",
+     "should_darken_sky": false
+    }
+   }
+  },
+  "events": {
+   "ajar:chase_on": {
+    "add": {
+     "component_groups": [
+      "ajar:chase"
+     ]
+    }
+   },
+   "ajar:chase_off": {
+    "remove": {
+     "component_groups": [
+      "ajar:chase"
+     ]
+    }
+   },
+   "ajar:take_off": {
+    "remove": {
+     "component_groups": [
+      "ajar:ground",
+      "ajar:chase"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "ajar:air"
+     ]
+    },
+    "set_property": {
+     "ajar:airborne": true
+    }
+   },
+   "ajar:touch_down": {
+    "remove": {
+     "component_groups": [
+      "ajar:air"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "ajar:ground"
+     ]
+    },
+    "set_property": {
+     "ajar:airborne": false
+    }
+   },
+   "ajar:boss_on": {
+    "add": {
+     "component_groups": [
+      "ajar:boss"
+     ]
+    }
+   },
+   "ajar:boss_off": {
+    "remove": {
+     "component_groups": [
+      "ajar:boss"
+     ]
+    }
+   }
+  }
+ }
+}

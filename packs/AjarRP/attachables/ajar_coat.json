@@ -1,0 +1,25 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:attachable": {
+  "description": {
+   "identifier": "ajar:coat",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "enchanted": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/ajar_wright",
+    "enchanted": "textures/misc/enchanted_item_glint"
+   },
+   "geometry": {
+    "default": "geometry.ajar.coat"
+   },
+   "scripts": {
+    "parent_setup": "variable.chest_layer_visible = 0.0;"
+   },
+   "render_controllers": [
+    "controller.render.ajar.basic"
+   ]
+  }
+ }
+}

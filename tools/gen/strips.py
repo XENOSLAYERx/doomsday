@@ -6,10 +6,11 @@ from heroes import HIDE
 
 N = lambda n: "animation.doom." + n
 CLOTH = {"thor", "magneto", "reed_richards", "gambit"}
+LIVE = dict(quellan="panes", brasswick="coat", saffra_wren="kite")
 
 
 def cell(model, name, t, **k):
-    q = {"glow": 0, "run": 0, "air": 0, "busy": 1, "life_time": 1 + t, **k.pop("q", {})}
+    q = {"health": 40, "max_health": 100, "glow": 0, "run": 0, "air": 0, "busy": 1, "life_time": 1 + t, **k.pop("q", {})}
     if model == "doom": return pv.item("models/entity/doom_suit.geo.json", "geometry.doom.suit", "textures/entity/doom_suit.png", [(N("suit.cloak"), t), (N("player." + name), t)], q=q, **k)
     if model in ("emerald", "amethyst", "heliodor"):
         if name in ("cast", "cast2", "channel", "invoke", "spectral", "conjure", "rite"): q["glow"] = 1
@@ -17,7 +18,7 @@ def cell(model, name, t, **k):
         return pv.item(f"models/entity/haazareth_{model}.geo.json", f"geometry.doom.haazareth_{model}", f"textures/entity/haazareth_{model}.png", base, q=q, **k)
     if model == "sentinel": return pv.item("models/entity/sentinel.geo.json", "geometry.doom.sentinel", "textures/entity/sentinel.png", [(N("sentinel." + name), t)], hide=["wreck"], q=q, **k)
     if model == "guard": return pv.item("models/entity/latverian_guard.geo.json", "geometry.doom.latverian_guard", "textures/entity/latverian_guard.png", [(N("guard." + name), t)], q=q, **k)
-    a = [(N("hero." + (f"sig_{model}" if name == "sig" else f"{name}_{model}" if name in ("calm", "fight") else name)), t)] + ([(N("hero.cloth_" + model), t)] if model in CLOTH else [])
+    a = [(N("hero." + (f"sig_{model}" if name == "sig" else f"{name}_{model}" if name in ("calm", "fight") else name)), t)] + ([(N("hero.cloth_" + model), t)] if model in CLOTH else []) + ([(N("hero." + LIVE[model]), t)] if model in LIVE else [])
     return pv.item(f"models/entity/hero_{model}.geo.json", f"geometry.doom.{model}", f"textures/entity/hero_{model}.png", a, hide=HIDE, q=q, **k)
 
 

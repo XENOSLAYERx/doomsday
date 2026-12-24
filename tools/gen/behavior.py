@@ -92,10 +92,12 @@ def entities():
            "minecraft:rideable": {"seat_count": 1, "family_types": ["player"], "interact_text": "Take the throne", "pull_in_entities": False, "seats": {"position": [0, .55, .1], "lock_rider_rotation": 100}}})
 
 
+def item(n, comps, cat="equipment", hidden=False):
+    d = {"identifier": f"doom:{n}", "menu_category": {"category": "none" if hidden else cat}}
+    write_json(os.path.join(BP, f"items/{n}.json"), {"format_version": "1.21.90", "minecraft:item": {"description": d, "components": {"minecraft:icon": f"doom:{n}", "minecraft:max_stack_size": 1, "minecraft:display_name": {"value": f"item.doom:{n}"}, "minecraft:can_destroy_in_creative": False, **comps}}})
+
+
 def items():
-    def item(n, comps, cat="equipment", hidden=False):
-        d = {"identifier": f"doom:{n}", "menu_category": {"category": "none" if hidden else cat}}
-        write_json(os.path.join(BP, f"items/{n}.json"), {"format_version": "1.21.90", "minecraft:item": {"description": d, "components": {"minecraft:icon": f"doom:{n}", "minecraft:max_stack_size": 1, "minecraft:display_name": {"value": f"item.doom:{n}"}, "minecraft:can_destroy_in_creative": False, **comps}}})
     cast = dict(emerald_ray="Emerald Ray", repulse="Repulse", missiles="Missiles", halt="Halt", ward="Ward", unmake="Unmake", rune_step="Rune Step", grimoire="Open Grimoire", mantle="Become Doom", **{"raise": "Raise Sentinels"})
     # The component only registers the category. Scripts start the real cooldown after a cast succeeds, so a refused cast costs nothing.
     for a in ABILITIES + ["grimoire"]:

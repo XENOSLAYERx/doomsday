@@ -46,11 +46,13 @@ def run(a, spec, i):
     subprocess.run(["cp", "-al", a.bds, s], check=True)
     for f in ("server.properties",): p = os.path.join(s, f); t = open(p).read(); os.unlink(p); t = re.sub(r"^level-name=.*$", "level-name=t", t, flags=re.M); t = re.sub(r"^server-port=.*$", f"server-port={19200 + i * 2}", t, flags=re.M); t = re.sub(r"^server-portv6=.*$", f"server-portv6={19201 + i * 2}", t, flags=re.M); open(p, "w").write(t)
     w = world(s, "t", not suite.startswith("wild"), 616)
-    for src, kind, n in ((f"{ROOT}/packs/DoomsdayBP", "behavior_packs", "doom"), (f"{ROOT}/tests/harness", "behavior_packs", "harness"), (f"{ROOT}/packs/DoomsdayRP", "resource_packs", "doom")): shutil.copytree(src, f"{w}/{kind}/{n}")
+    packs = ["Ajar"] if suite.startswith("ajar") else ["Doomsday", "Ajar"] if suite.startswith("both") else ["Doomsday"]
+    shutil.copytree(f"{ROOT}/tests/harness", f"{w}/behavior_packs/harness")
+    for n in packs: shutil.copytree(f"{ROOT}/packs/{n}BP", f"{w}/behavior_packs/{n}"); shutil.copytree(f"{ROOT}/packs/{n}RP", f"{w}/resource_packs/{n}")
     open(f"{w}/behavior_packs/harness/scripts/suite.js", "w").write(f'export const SUITE = "{suite}";\n')
     man = lambda p: json.load(open(p + "/manifest.json"))["header"]
     ent = lambda p: {"pack_id": man(p)["uuid"], "version": man(p)["version"]}
-    json.dump([ent(f"{w}/behavior_packs/harness"), ent(f"{w}/behavior_packs/doom")], open(f"{w}/world_behavior_packs.json", "w")); json.dump([ent(f"{w}/resource_packs/doom")], open(f"{w}/world_resource_packs.json", "w"))
+    json.dump([ent(f"{w}/behavior_packs/{n}") for n in ["harness", *packs]], open(f"{w}/world_behavior_packs.json", "w")); json.dump([ent(f"{w}/resource_packs/{n}") for n in packs], open(f"{w}/world_resource_packs.json", "w"))
     out = []; t0 = time.time()
     for boot in range(boots):
         p = subprocess.Popen(["./bedrock_server"], cwd=s, env={**os.environ, "LD_LIBRARY_PATH": "."}, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
@@ -66,14 +68,14 @@ def run(a, spec, i):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("suites", nargs="+"); ap.add_argument("--bds", required=True); ap.add_argument("--work", default=os.path.join(ROOT, "build/tests")); ap.add_argument("--timeout", type=int, default=170); ap.add_argument("-v", action="store_true"); a = ap.parse_args()
-    if a.suites == ["all"]: a.suites = "doom menus flight trio sentinel_raise sentinel_side heroes_a heroes_b heroes_c battle_scouts battle_xmen battle_family battle_doomsday battle_rush battle_defeat battle_natural multi perf persist:2 keep_found keep_siege wild_keep".split()
-    for f in [os.path.join(r, x) for t in ("tests/harness/scripts", "packs/DoomsdayBP/scripts") for r, _, fs in os.walk(os.path.join(ROOT, t)) for x in fs]:
+    if a.suites == ["all"]: a.suites = "doom menus flight trio sentinel_raise sentinel_side heroes_a heroes_b heroes_c battle_scouts battle_xmen battle_family battle_doomsday battle_rush battle_defeat battle_natural multi perf persist:2 keep_found keep_siege wild_keep sky_hold sky_merge sky_laws form_tide form_ash form_loom heroes_d combos_b battle_keepers ajar_role ajar_doors ajar_guests ajar_moves ajar_watch ajar_defeat both_apart both_fight".split()
+    for f in [os.path.join(r, x) for t in ("tests/harness/scripts", "packs/DoomsdayBP/scripts", "packs/AjarBP/scripts") for r, _, fs in os.walk(os.path.join(ROOT, t)) for x in fs]:
         c = subprocess.run(["node", "--input-type=module", "--check"], stdin=open(f), capture_output=True, text=True)
         if c.returncode: sys.exit(f + "\n" + c.stderr[:600])
     a.bds = os.path.abspath(a.bds); os.makedirs(a.work, exist_ok=True); bad = 0
     with ThreadPoolExecutor(6) as ex:
         for suite, out, dt in ex.map(lambda x: run(a, x[1], x[0]), enumerate(a.suites)):
-            t = [re.sub(r"^.*?\[T\] ", "", l) for l in out if "[T] " in l]; other = [l for l in out if re.search(r"ERROR|WARN|\[Scripting\]|\[Json\]|\[Molang\]|\[doom\]", l) and "[T] " not in l and "experimental" not in l.lower()]
+            t = [re.sub(r"^.*?\[T\] ", "", l) for l in out if "[T] " in l]; other = [l for l in out if re.search(r"ERROR|WARN|\[Scripting\]|\[Json\]|\[Molang\]|\[doom\]|\[ajar\]", l) and "[T] " not in l and "experimental" not in l.lower()]
             f = [l for l in t if l.startswith("FAIL")]; ok = any(l.startswith("DONE") for l in t); bad += len(f) + (not ok) + len(other)
             print(f"=== {suite} {dt:.0f}s {t[-1] if ok else 'DID NOT FINISH'}")
             for l in (t if a.v else [x for x in t if not x.startswith("PASS")]): print("  " + l[:1500])

@@ -16,7 +16,6 @@ def gen(names):
 
 def pack():
     dist = os.path.join(ROOT, "dist"); os.makedirs(dist, exist_ok=True)
-    v = ".".join(map(str, json.load(open(os.path.join(ROOT, "packs/DoomsdayBP/manifest.json")))["header"]["version"]))
     def files(p):
         for d, ds, fs in os.walk(os.path.join(ROOT, "packs", p)):
             ds.sort()
@@ -30,9 +29,10 @@ def pack():
                     i.compress_type = zipfile.ZIP_STORED if f.endswith((".ogg", ".png")) else zipfile.ZIP_DEFLATED
                     z.writestr(i, open(f, "rb").read())
         print(os.path.relpath(out, ROOT), f"{os.path.getsize(out) / 1e6:.2f} MB")
-    write(os.path.join(dist, f"Doomsday-{v}.mcaddon"), ["DoomsdayBP", "DoomsdayRP"], True)
-    write(os.path.join(dist, f"DoomsdayBP-{v}.mcpack"), ["DoomsdayBP"], False)
-    write(os.path.join(dist, f"DoomsdayRP-{v}.mcpack"), ["DoomsdayRP"], False)
+    for n in ("Doomsday", "Ajar"):
+        v = ".".join(map(str, json.load(open(os.path.join(ROOT, f"packs/{n}BP/manifest.json")))["header"]["version"]))
+        write(os.path.join(dist, f"{n}-{v}.mcaddon"), [n + "BP", n + "RP"], True)
+        for k in ("BP", "RP"): write(os.path.join(dist, f"{n}{k}-{v}.mcpack"), [n + k], False)
 
 
 if __name__ == "__main__":
@@ -40,4 +40,6 @@ if __name__ == "__main__":
     if "--pack-only" not in sys.argv:
         gen(["doom", "witches", "sentinel", "heroes", "vehicles", "worlds", "forms", "misc", "anims", "latveria"])
         gen(["client", "behavior"] + ([] if "--no-audio" in sys.argv else ["sound"]))
+        r = subprocess.run([sys.executable, "ajar.py"], cwd=GEN, capture_output=True, text=True, env={**os.environ, "PACK": "Ajar"})
+        if r.returncode: raise SystemExit("ajar failed\n" + r.stdout + r.stderr)
     pack()
